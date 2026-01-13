@@ -93,7 +93,7 @@ export default class Swiper extends HTMLElement {
                     }
                 }, 1500, function () {
                     _this.#updateScroll();
-                });
+                }).stop;
             }, 5000);
         };
         this.#updateScroll();

@@ -25,7 +25,7 @@ npm install --save ll-ui
 ### 全局引入
 
 ```js
-import LLUI from "ll-ui";
+import "ll-ui";
 ```
 
 ### 单独引入

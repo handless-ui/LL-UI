@@ -1,6 +1,6 @@
 {
   "name": "ll-ui",
-  "version": "0.1.0",
+  "version": "0.2.0-alpha.0",
   "description": "一个跨端的WebComponents组件库",
   "main": "src/index.js",
   "sideEffects": false,
@@ -25,6 +25,6 @@
   },
   "homepage": "https://github.com/handless-ui/LL-UI#readme",
   "dependencies": {
-    "oipage": "^1.2.0"
+    "oipage": "^1.5.0"
   }
 }

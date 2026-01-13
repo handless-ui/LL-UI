@@ -3,6 +3,5 @@
 .project
 node_modules
 package-lock.json
-importmap.json
 test
 docs
