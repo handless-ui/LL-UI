@@ -1,0 +1,56 @@
+[
+  {
+    "rel": "components/feedback/popup.html",
+    "title": "Popup 弹层",
+    "desc": "Popup 弹层的属性、显隐时序、内部结构与注意事项。",
+    "section": "components"
+  },
+  {
+    "rel": "components/form/switch.html",
+    "title": "Switch 开关",
+    "desc": "Switch 开关的属性、事件、内部结构与触发时机。",
+    "section": "components"
+  },
+  {
+    "rel": "components/index.html",
+    "title": "组件总览",
+    "desc": "LL-UI 组件清单：按表单 / 反馈 / 媒体三类归档。",
+    "section": "components"
+  },
+  {
+    "rel": "components/media/swiper.html",
+    "title": "Swiper 轮播",
+    "desc": "Swiper 轮播的属性、事件、拖拽与自动播放规则。",
+    "section": "components"
+  },
+  {
+    "rel": "guide/api.html",
+    "title": "API 规范",
+    "desc": "LL-UI 的命名、value 语义、事件时序、样式边界与 TypeScript 现状。新增组件按这一页落地。",
+    "section": "guide"
+  },
+  {
+    "rel": "guide/changelog.html",
+    "title": "更新日志",
+    "desc": "ll-ui 已发布版本的变更记录。",
+    "section": "guide"
+  },
+  {
+    "rel": "guide/installation.html",
+    "title": "安装与引入",
+    "desc": "LL-UI 的安装、全局/单独引入、import map 用法与本地开发方式。",
+    "section": "guide"
+  },
+  {
+    "rel": "guide/usage.html",
+    "title": "使用方式",
+    "desc": "LL-UI 自定义元素的属性、事件、shadow DOM 边界与布局要求。",
+    "section": "guide"
+  },
+  {
+    "rel": "index.html",
+    "title": "LL-UI · 跨端的 WebComponents 组件库",
+    "desc": "LL-UI 用浏览器原生的 customElements 提供组件：没有框架、没有构建产物、没有 CSS 文件。",
+    "section": "home"
+  }
+]

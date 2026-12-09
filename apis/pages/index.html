@@ -1,0 +1,132 @@
+<!--meta {"title": "LL-UI · 跨端的 WebComponents 组件库", "desc": "LL-UI 用浏览器原生的 customElements 提供组件：没有框架、没有构建产物、没有 CSS 文件。", "section": "home", "demos": true}-->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="kicker">Native Web Components</div>
+      <h1>浏览器原生的<br><span>组件库</span>。</h1>
+      <p class="lede">
+        用 <b>customElements</b> 写组件：没有框架、没有编译产物、没有 CSS 文件。
+        {{componentCount}} 个标签分在 {{categoryCount}} 类里，浏览器认得，React / Vue / 原生页面也认。
+      </p>
+      <div class="install">
+        <span class="dollar">$</span>
+        <code>npm install --save ll-ui</code>
+        <button data-copy="npm install --save ll-ui">复制</button>
+      </div>
+      <div class="hero-actions">
+        <a class="btn" href="{{base}}guide/installation.html">安装与引入</a>
+        <a class="btn btn-ghost" href="{{base}}components/index.html">浏览组件</a>
+      </div>
+      <div class="hero-meta">
+        <span><b>{{componentCount}}</b> elements</span>
+        <span><b>{{categoryCount}}</b> categories</span>
+        <span><b>0</b> build step</span>
+      </div>
+    </div>
+
+    <div class="hero-board" aria-hidden="true">
+      <div class="hb-panel">
+        <div class="hb-bar"><i></i><i></i><i></i><span>index.html</span><em>src/index.js</em></div>
+        <pre class="hb-code"><span class="hb-ln">01</span><span class="hb-tag">&lt;ui-switch</span> <span class="hb-attr">value</span>=<span class="hb-str">"on"</span><span class="hb-tag">&gt;&lt;/ui-switch&gt;</span>
+<span class="hb-ln">02</span><span class="hb-tag">&lt;ui-popup</span> <span class="hb-attr">value</span>=<span class="hb-str">"off"</span><span class="hb-tag">&gt;</span>…<span class="hb-tag">&lt;/ui-popup&gt;</span>
+<span class="hb-ln">03</span><span class="hb-tag">&lt;ui-swiper</span> <span class="hb-attr">value</span>=<span class="hb-str">"0"</span><span class="hb-tag">&gt;</span>…<span class="hb-tag">&lt;/ui-swiper&gt;</span></pre>
+        <div class="hb-live">
+          <div class="hb-live-cap"><span class="hb-live-dot"></span>LIVE PREVIEW<em>浏览器原生渲染</em></div>
+          <div class="hb-live-row">
+            <ui-switch value="on"></ui-switch>
+            <ui-swiper value="0" style="display:block;width:132px;height:46px;border-radius:9px;overflow:hidden">
+              <ui-swiper-item style="background:#1d4ed8;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;letter-spacing:.06em">01</ui-swiper-item>
+              <ui-swiper-item style="background:#0f766e;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;letter-spacing:.06em">02</ui-swiper-item>
+            </ui-swiper>
+          </div>
+        </div>
+      </div>
+      <div class="hb-float hb-f1"><span class="hb-dot"></span>{{componentCount}} elements · no build step</div>
+      <div class="hb-float hb-f2"><b>100%</b><span>native</span></div>
+    </div>
+  </div>
+
+  <div class="quicknav">
+    <a href="{{base}}guide/installation.html"><span>01</span>安装与引入<em>guide</em></a>
+    <a href="{{base}}guide/usage.html"><span>02</span>使用方式<em>guide</em></a>
+    <a href="{{base}}guide/api.html"><span>03</span>API 规范<em>guide</em></a>
+    <a href="{{base}}components/index.html"><span>04</span>组件总览<em>{{componentCount}} elements</em></a>
+    <a href="{{base}}guide/changelog.html"><span>05</span>更新日志<em>log</em></a>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="section">
+    <div class="section-head"><span class="no">01</span><h2>为什么用自定义元素</h2></div>
+    <div class="cards">
+      <div class="card">
+        <div class="label">Custom Elements</div>
+        <h3>标签即 API</h3>
+        <p>用 <code>customElements.define()</code> 注册，页面里写 <code>&lt;ui-switch value="on"&gt;</code>。
+           属性变化走 <code>attributeChangedCallback</code>，不需要任何框架的运行时。</p>
+      </div>
+      <div class="card">
+        <div class="label">Isolation</div>
+        <h3>该隔离的隔离</h3>
+        <p>Switch 把结构放进 <code>attachShadow({ mode: "open" })</code>，宿主 CSS 进不去；
+           Popup 与 Swiper 要承载你写的子元素，所以故意留在 light DOM 里。</p>
+      </div>
+      <div class="card">
+        <div class="label">Dependencies</div>
+        <h3>没有打包步骤</h3>
+        <p>三个组件都用 <code>oipage@1.5.0</code> 的 <code>setStyle</code> 与 <code>animation</code> 写样式与过渡；
+           包内只有 <code>src/</code>，引入的就是源码，没有 <code>dist/</code>。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><span class="no">02</span><h2>组件一览</h2></div>
+    <div class="table-wrap"><table class="spec">
+  <thead><tr><th>自定义元素</th><th>值</th><th>事件</th><th>说明</th></tr></thead>
+  <tbody>{{componentTable}}</tbody>
+</table></div>
+    <div class="note" style="margin-top:16px">
+      <b>{{componentCount}} 个组件，全部已实现。</b>
+      完整的分组说明在 <a href="{{base}}components/index.html">组件总览</a>；
+      值和事件的约定见 <a href="{{base}}guide/api.html">API 规范</a>。
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><span class="no">03</span><h2>跑起来看看</h2></div>
+    <div class="demo">
+      <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">真实自定义元素 · 真实 src</span></div>
+      <div class="demo-body" data-demo="home"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><span class="no">04</span><h2>三步接入</h2></div>
+    <div class="code">
+  <div class="code-head"><span class="file">terminal</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>npm install --save ll-ui</pre></div>
+</div>
+    <div style="height:14px"></div>
+    <div class="code">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre><span class="c">// 一次性注册全部自定义元素</span>
+import "ll-ui";</pre></div>
+</div>
+    <div style="height:14px"></div>
+    <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-switch value="on"&gt;&lt;/ui-switch&gt;
+
+&lt;ui-popup value="off"&gt;
+    &lt;div class="mask" data-close&gt;&lt;/div&gt;
+    &lt;div class="card"&gt;内容由你自己写&lt;/div&gt;
+&lt;/ui-popup&gt;
+
+&lt;ui-swiper value="0" style="display:block;height:180px"&gt;
+    &lt;ui-swiper-item&gt;1&lt;/ui-swiper-item&gt;
+    &lt;ui-swiper-item&gt;2&lt;/ui-swiper-item&gt;
+&lt;/ui-swiper&gt;</pre></div>
+</div>
+  </section>
+</div>

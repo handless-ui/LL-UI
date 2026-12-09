@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<!-- 本文件由 apis 生成，请勿直接编辑；改 apis 里的页面、模板或 site.json 后运行 npm run docs 重新生成。 -->
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>使用方式 · LL-UI 文档</title>
+<meta name="description" content="LL-UI 自定义元素的属性、事件、shadow DOM 边界与布局要求。">
+
+
+<link rel="stylesheet" href="../assets/css/docs.css?v=7ea132e0">
+<link rel="stylesheet" href="../assets/css/premium.css?v=7ea132e0">
+<link rel="icon" href="../assets/img/logo-mark.svg" type="image/svg+xml">
+</head>
+<body class="nd" data-base="../">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="rail">
+    <a class="brand" href="../index.html" aria-label="LL-UI 文档首页">
+  <img class="brand-mark" src="../assets/img/logo-mark.svg" width="34" height="34" alt="" aria-hidden="true">
+  <span class="brand-type"><b>LL-UI</b><i>Web Components</i></span>
+</a>
+
+    <nav class="rail-nav" aria-label="主导航">
+      <a href="../index.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="6" height="6" rx="1"/><rect x="11.5" y="2.5" width="6" height="6" rx="1"/><rect x="2.5" y="11.5" width="6" height="6" rx="1"/><rect x="11.5" y="11.5" width="6" height="6" rx="1"/></svg><em>概览</em></a>
+      <a href="../components/index.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="9" height="9" rx="1.2"/><rect x="8" y="8" width="9" height="9" rx="1.2"/></svg><em>组件</em></a>
+      <a href="../guide/installation.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3v3M13 3v3M5 6h10v3a5 5 0 0 1-10 0z"/><path d="M10 14v3"/></svg><em>安装</em></a>
+      <a href="../guide/usage.html" class="on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3.5h6.5A2 2 0 0 1 12.5 5.5v11H6a2 2 0 0 1-2-2z"/><path d="M12.5 5.5h3.5v11H6"/></svg><em>使用</em></a>
+      <a href="../guide/api.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5 3 10l4 5.5M13 4.5 17 10l-4 5.5"/></svg><em>API</em></a>
+      <a href="../guide/changelog.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h10v14H5z"/><path d="M8 7h4M8 10h4M8 13h2"/></svg><em>日志</em></a>
+    </nav>
+    <div class="nd-search" data-search>
+      <svg class="nd-search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4"/><path d="m12.6 12.6 4.2 4.2"/></svg>
+      <input id="nd-search-input" type="search" placeholder="搜索组件 / 文档" aria-label="搜索文档" autocomplete="off" spellcheck="false">
+      <kbd>/</kbd>
+      <div class="nd-search-pop" hidden></div>
+    </div>
+    <div class="rail-foot">
+      <a class="rail-gh" href="https://github.com/handless-ui/LL-UI" target="_blank" rel="noopener" title="GitHub 仓库"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4 3 10l4 6M13 4l4 6-4 6"/></svg></a>
+      <span class="rail-ver">v0.1.0</span>
+    </div>
+  </aside>
+
+<div class="mobiletop">
+    <a class="brand" href="../index.html" aria-label="LL-UI 文档首页">
+  <img class="brand-mark" src="../assets/img/logo-mark.svg" width="34" height="34" alt="" aria-hidden="true">
+  <span class="brand-type"><b>LL-UI</b><i>Web Components</i></span>
+</a>
+
+    <button class="m-burger" type="button" data-drawer="open" aria-controls="drawer" aria-expanded="false" aria-label="打开导航">
+      <i></i><i></i><i></i>
+    </button>
+  </div>
+<div class="scrim" data-drawer="close" hidden></div>
+  <div class="drawer" id="drawer" aria-hidden="true" hidden>
+    <div class="drawer-rail">
+      <button class="drawer-close" type="button" data-drawer="close" aria-label="关闭导航"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6l-12 12"/></svg></button>
+      <a class="rail-brand" href="../index.html" aria-label="LL-UI 文档首页"><img src="../assets/img/logo-mark.svg" alt="LL-UI" width="30" height="30"></a>
+      <nav class="rail-nav" aria-label="主导航">
+      <a href="../index.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="6" height="6" rx="1"/><rect x="11.5" y="2.5" width="6" height="6" rx="1"/><rect x="2.5" y="11.5" width="6" height="6" rx="1"/><rect x="11.5" y="11.5" width="6" height="6" rx="1"/></svg><em>概览</em></a>
+      <a href="../components/index.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="9" height="9" rx="1.2"/><rect x="8" y="8" width="9" height="9" rx="1.2"/></svg><em>组件</em></a>
+      <a href="../guide/installation.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3v3M13 3v3M5 6h10v3a5 5 0 0 1-10 0z"/><path d="M10 14v3"/></svg><em>安装</em></a>
+      <a href="../guide/usage.html" class="on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3.5h6.5A2 2 0 0 1 12.5 5.5v11H6a2 2 0 0 1-2-2z"/><path d="M12.5 5.5h3.5v11H6"/></svg><em>使用</em></a>
+      <a href="../guide/api.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5 3 10l4 5.5M13 4.5 17 10l-4 5.5"/></svg><em>API</em></a>
+      <a href="../guide/changelog.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h10v14H5z"/><path d="M8 7h4M8 10h4M8 13h2"/></svg><em>日志</em></a>
+    </nav>
+    </div>
+    <div class="drawer-tree">
+      <div class="drawer-tree-title">文档目录</div>
+      <aside class="tree">
+    <div class="group">开始</div><a href="../index.html" class=""><span class="n">00</span>概览</a><a href="../guide/installation.html" class=""><span class="n">01</span>安装与引入</a><a href="../guide/usage.html" class="on"><span class="n">02</span>使用方式</a><a href="../guide/api.html" class=""><span class="n">03</span>API 规范</a><a href="../guide/changelog.html" class=""><span class="n">04</span>更新日志</a>
+    <div class="group">组件</div><a href="../components/index.html"><span class="n">00</span>组件总览</a><div class="group sub">表单</div><a href="../components/form/switch.html"><span class="n">01</span>Switch 开关</a><div class="group sub">反馈</div><a href="../components/feedback/popup.html"><span class="n">01</span>Popup 弹层</a><div class="group sub">媒体</div><a href="../components/media/swiper.html"><span class="n">01</span>Swiper 轮播</a>
+  </aside>
+    </div>
+  </div>
+
+<div class="stage">
+<div class="shell">
+<aside class="tree">
+    <div class="group">开始</div><a href="../index.html" class=""><span class="n">00</span>概览</a><a href="../guide/installation.html" class=""><span class="n">01</span>安装与引入</a><a href="../guide/usage.html" class="on"><span class="n">02</span>使用方式</a><a href="../guide/api.html" class=""><span class="n">03</span>API 规范</a><a href="../guide/changelog.html" class=""><span class="n">04</span>更新日志</a>
+    <div class="group">组件</div><a href="../components/index.html"><span class="n">00</span>组件总览</a><div class="group sub">表单</div><a href="../components/form/switch.html"><span class="n">01</span>Switch 开关</a><div class="group sub">反馈</div><a href="../components/feedback/popup.html"><span class="n">01</span>Popup 弹层</a><div class="group sub">媒体</div><a href="../components/media/swiper.html"><span class="n">01</span>Swiper 轮播</a>
+  </aside>
+
+
+<main class="article">
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="../index.html">文档</a><span class="sep">/</span><span>指南</span><span class="sep">/</span><span>使用方式</span></div>
+<h1><em>Guide 02</em>使用方式</h1>
+<p class="lede">自定义元素的规矩和普通标签不一样：读写靠 attribute，通信靠事件，样式有各自的边界。这一页把四件事讲清楚。</p>
+<div class="badges"><span class="badge">attributes</span><span class="badge">events</span><span class="badge">shadow DOM</span><span class="badge">layout</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>标签即 API：用 attribute 控制</h2></div>
+  <div class="prose">
+  <p>组件只认 attribute。初始状态写在标签上，之后改状态也改标签：</p>
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-switch value="on"&gt;&lt;/ui-switch&gt;
+
+&lt;script type="module"&gt;
+    import "ll-ui";
+
+    const sw = document.querySelector("ui-switch");
+    sw.setAttribute("value", "off");        <span class="c">// 关闭</span>
+    console.log(sw.getAttribute("value"));  <span class="c">// "off"</span>
+&lt;/script&gt;</pre></div>
+</div>
+  <p style="margin-top:14px">组件内部实现了 <code>observedAttributes</code> 与 <code>attributeChangedCallback</code>，
+  所以外部改 <code>value</code> 会立刻反映到界面上；用户点击时组件也会把新值写回 attribute，形成双向同步。</p>
+  <div class="note" style="margin-top:14px">
+    <b>不要写 <code>el.value = …</code></b>。这个版本没有做属性反射（property 与 attribute 的桥接），
+    <code>el.value = 2</code> 只是在自己身上挂了个普通字段，界面不会动。统一用 <code>setAttribute</code> / <code>getAttribute</code>。
+  </div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>事件：input 与 change</h2></div>
+  <div class="prose">
+  <p>带 <code>value</code> 的组件在值变化时都会派发 <code>input</code> 和 <code>change</code>，值放在 <code>event.detail.value</code>。
+  Swiper 的 <code>detail</code> 还带 <code>count</code>。</p>
+  <div class="code">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>const sw = document.querySelector("ui-switch");
+
+sw.addEventListener("change", function (event) {
+    console.log(event.detail.value);  <span class="c">// "on" 或 "off"</span>
+});</pre></div>
+</div>
+  <div class="note warn" style="margin-top:16px">
+    <b>这两个事件不冒泡、也不穿透 shadow。</b>
+    组件里派发时用的是 <code>bubbles: false, composed: false</code>，
+    所以在 <code>document</code> 上监听收不到，必须挂在元素自己身上（或用 <code>shadowRoot.host</code> 转发）。
+  </div>
+  <p style="margin-top:14px"><b>外部 <code>setAttribute</code> 也会派发。</b>只要是值真的变了，无论来源是用户点击、自动轮播还是宿主写属性，都会走同一个派发点，所以在回调里再写属性要做等值判断。
+  Popup 没有用户交互，也<b>不派发任何事件</b>。</p>
+  <p>完整的事件时序与例外清单见 <a href="../guide/api.html">API 规范</a>。</p></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>样式：谁在 shadow DOM 里</h2></div>
+  <div class="prose">
+  <p>三个组件的样式都用 <code>oipage</code> 的 <code>setStyle</code> 写在 JS 里，包内没有 CSS 文件。隔离程度不一样：</p>
+  <ul>
+    <li><b>Switch</b> 在构造时 <code>attachShadow({ mode: "open" })</code>，内部节点在 shadow root 里。
+        宿主的全局 CSS 选不中它们，<code>.ui-switch { … }</code> 这类写法不会生效。</li>
+    <li><b>Popup 与 Swiper</b> 没有 shadow root（它们要承载你写的子元素），子元素由宿主完全控制，也会被宿主全局 CSS 影响。</li>
+    <li><code>mode: "open"</code> 意味着 Switch 仍能通过 <code>el.shadowRoot</code> 拿到内部节点，做应急调整。</li>
+  </ul>
+  <p style="margin-top:12px">这个版本<b>没有主题变量</b>：主色、圆角、尺寸都写死在组件的 <code>setStyle</code> 里。
+  要换外观，改 <code>src/&lt;Name&gt;/index.js</code>，或者在自己的构建里覆盖一份组件源码。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>布局：Swiper 必须给高度</h2></div>
+  <div class="prose">
+  <p>Swiper 自己是 <code>position: relative; overflow: hidden</code>，子项被设成 <code>absolute; width: 100%; height: 100%</code>。
+  内部没有任何高度，所以<b>宿主必须给它一个高度</b>，否则会塌成一条线：</p>
+  <div class="code">
+  <div class="code-head"><span class="file">app.css</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>ui-swiper {
+    display: block;   <span class="c">/* 自定义元素默认是 inline */</span>
+    height: 180px;    <span class="c">/* 必须有 */</span>
+}</pre></div>
+</div>
+  <p style="margin-top:14px">Popup 相反，它是 <code>position: fixed</code> 的全屏层，不需要宿主给尺寸。
+  Switch 自带 <code>50 × 30</code> 的固定尺寸，用 <code>display: inline-block</code> 参与排版即可。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>在 React / Vue 里用</h2></div>
+  <div class="prose">
+  <p>自定义元素和框架无关，注册之后框架把它当普通标签渲染即可。</p>
+  <div class="code">
+  <div class="code-head"><span class="file">Panel.jsx</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre><span class="c">// React</span>
+import "ll-ui";
+
+export function Panel() {
+    return &lt;ui-switch value="on"
+        onInput={e =&gt; console.log(e.detail.value)} /&gt;;
+}</pre></div>
+</div>
+  <div class="code">
+  <div class="code-head"><span class="file">Panel.vue</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre><span class="c">&lt;!-- Vue --&gt;</span>
+&lt;script setup&gt;
+import "ll-ui";
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;ui-switch value="on" @input="e =&gt; console.log(e.detail)" /&gt;
+&lt;/template&gt;</pre></div>
+</div>
+  <p style="margin-top:14px">框架里传事件用原生 listener 语法（React 的 <code>onInput</code>、Vue 的 <code>@input</code>）；
+  写在 HTML 标签上的 <code>onChange="..."</code> 属性不会被当成事件处理器，建议统一用 <code>addEventListener</code>。</p>
+</div>
+</section>
+
+<nav class="pager">
+<a href="../guide/installation.html"><span class="dir">← 上一页</span><span class="name">安装与引入</span></a>
+<a class="next" href="../guide/api.html"><span class="dir">下一页 →</span><span class="name">API 规范</span></a>
+  </nav>
+</main>
+
+</div>
+</div>
+<footer class="foot">
+    <div class="foot-inner">
+      <div class="col">
+        <h4>文档</h4>
+        <a href="../index.html">概览</a>
+        <a href="../guide/installation.html">安装与引入</a>
+        <a href="../guide/usage.html">使用方式</a>
+        <a href="../guide/api.html">API 规范</a>
+        <a href="../guide/changelog.html">更新日志</a>
+      </div>
+      <div class="col">
+        <h4>组件</h4>
+        <a href="../components/index.html">组件总览（3 个）</a><a href="../components/form/switch.html">Switch 开关</a><a href="../components/feedback/popup.html">Popup 弹层</a><a href="../components/media/swiper.html">Swiper 轮播</a>
+      </div>
+      <div class="col">
+        <h4>资源</h4>
+        <a href="https://github.com/handless-ui/LL-UI" target="_blank" rel="noopener">GitHub 仓库</a>
+        <a href="https://www.npmjs.com/package/ll-ui" target="_blank" rel="noopener">npm 包</a>
+        <a href="https://zxl20070701.github.io/toolbox/#/npm-download?packages=ll-ui&interval=7" target="_blank" rel="noopener">下载统计</a>
+        <a href="https://github.com/oi-contrib/OIPage" target="_blank" rel="noopener">oipage</a>
+      </div>
+      <div class="sign">
+        <b>LL-UI</b> — 跨端的 WebComponents 组件库<br>
+        MIT License · Copyright (c) <a href="https://zxl20070701.github.io/notebook/home.html" target="_blank" rel="noopener">zxl20070701</a>
+      </div>
+    </div>
+  </footer>
+
+<script src="../assets/js/vendor/shader.min.js?v=7ea132e0"></script>
+<script src="../assets/js/docs.js?v=7ea132e0"></script>
+<script src="../assets/js/shader-init.js?v=7ea132e0"></script>
+
+
+</body>
+</html>

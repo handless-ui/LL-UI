@@ -1,0 +1,21 @@
+<aside class="rail">
+    {{> brand}}
+    <nav class="rail-nav" aria-label="主导航">
+      <a href="{{base}}index.html" class="{{active:index.html}}"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="6" height="6" rx="1"/><rect x="11.5" y="2.5" width="6" height="6" rx="1"/><rect x="2.5" y="11.5" width="6" height="6" rx="1"/><rect x="11.5" y="11.5" width="6" height="6" rx="1"/></svg><em>概览</em></a>
+      <a href="{{base}}components/index.html" class="{{in:components}}"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="9" height="9" rx="1.2"/><rect x="8" y="8" width="9" height="9" rx="1.2"/></svg><em>组件</em></a>
+      <a href="{{base}}guide/installation.html" class="{{active:guide/installation.html}}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3v3M13 3v3M5 6h10v3a5 5 0 0 1-10 0z"/><path d="M10 14v3"/></svg><em>安装</em></a>
+      <a href="{{base}}guide/usage.html" class="{{active:guide/usage.html}}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3.5h6.5A2 2 0 0 1 12.5 5.5v11H6a2 2 0 0 1-2-2z"/><path d="M12.5 5.5h3.5v11H6"/></svg><em>使用</em></a>
+      <a href="{{base}}guide/api.html" class="{{active:guide/api.html}}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5 3 10l4 5.5M13 4.5 17 10l-4 5.5"/></svg><em>API</em></a>
+      <a href="{{base}}guide/changelog.html" class="{{active:guide/changelog.html}}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h10v14H5z"/><path d="M8 7h4M8 10h4M8 13h2"/></svg><em>日志</em></a>
+    </nav>
+    <div class="nd-search" data-search>
+      <svg class="nd-search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4"/><path d="m12.6 12.6 4.2 4.2"/></svg>
+      <input id="nd-search-input" type="search" placeholder="搜索组件 / 文档" aria-label="搜索文档" autocomplete="off" spellcheck="false">
+      <kbd>/</kbd>
+      <div class="nd-search-pop" hidden></div>
+    </div>
+    <div class="rail-foot">
+      <a class="rail-gh" href="{{repo}}" target="_blank" rel="noopener" title="GitHub 仓库"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4 3 10l4 6M13 4l4 6-4 6"/></svg></a>
+      <span class="rail-ver">v{{version}}</span>
+    </div>
+  </aside>

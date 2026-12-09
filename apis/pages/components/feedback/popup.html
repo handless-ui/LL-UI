@@ -1,0 +1,87 @@
+<!--meta {"title": "Popup 弹层 · LL-UI 文档", "desc": "Popup 弹层的属性、显隐时序、内部结构与注意事项。", "section": "components", "demos": true}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><span>反馈</span><span class="sep">/</span><span>Popup 弹层</span></div>
+<h1><em>Component</em>Popup 弹层</h1>
+<p class="lede">全屏遮罩层，内容由你在标签里写，显隐由 <code>value</code> 控制。它没有 shadow DOM，所以结构、样式完全归宿主。</p>
+<div class="badges"><span class="badge">v0.1.0</span><span class="badge hi">on / off</span><span class="badge">position: fixed</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">真实自定义元素 · 真实 src</span></div>
+  <div class="demo-body" data-demo="popup"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>import "ll-ui";
+
+const pop = document.querySelector("ui-popup");
+pop.setAttribute("value", "on");   <span class="c">// 打开</span>
+pop.setAttribute("value", "off");  <span class="c">// 关闭</span>
+
+<span class="c">// 关闭按钮自己绑</span>
+pop.addEventListener("click", e =&gt; {
+    if (e.target.hasAttribute("data-close")) pop.setAttribute("value", "off");
+});</pre></div>
+</div>
+  <div class="code" style="margin-top:14px">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-popup value="off"&gt;
+    &lt;div class="my-mask" data-close&gt;&lt;/div&gt;
+    &lt;div class="my-card"&gt;内容由你自己写&lt;/div&gt;
+&lt;/ui-popup&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+  <tbody><tr><td>value</td><td><code>"on" | "off"</code></td><td><code>"off"</code></td><td>显隐开关。不改都行，缺省按关闭处理。</td></tr><tr><td>input / change</td><td>—</td><td>—</td><td>Popup 不派发任何事件，关闭逻辑由宿主自己绑在遮罩或按钮上。</td></tr><tr><td>默认插槽</td><td><code>HTMLElement</code></td><td>—</td><td>标签里的内容原样渲染，遮罩、卡片、关闭按钮都归你写。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>显隐时序</h2></div>
+  <div class="prose">
+  <p>组件只做两件事：把自己铺满视口，然后用 <code>display</code> + <code>opacity</code> 控制显隐。两个方向都隔了 50ms：</p>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>动作</th><th>第一步</th><th>50ms 后</th></tr></thead>
+  <tbody><tr><td>打开（<code>on</code>）</td><td><code>display: block</code></td><td><code>opacity: 1</code>（300ms 过渡淡入）</td></tr><tr><td>关闭（<code>off</code>）</td><td><code>opacity: 0</code></td><td><code>display: none</code></td></tr></tbody>
+</table></div>
+  <div class="note warn" style="margin-top:14px">
+    <b>首帧可能闪一下。</b>初始为 <code>off</code> 时也要等那 50ms 才 <code>display: none</code>，刷新瞬间内容会露出来。
+    在宿主 CSS 里补一条就能压住：
+  </div>
+  <div class="code" style="margin-top:10px">
+  <div class="code-head"><span class="file">app.css</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>ui-popup:not([value="on"]) &gt; * {
+    display: none;
+}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>关键参数</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>项</th><th>值</th></tr></thead>
+  <tbody><tr><td>定位</td><td><code>position: fixed</code>，<code>left: 0; top: 0; width: 100vw; height: 100vh</code></td></tr><tr><td>层级</td><td><code>z-index: 9999999</code></td></tr><tr><td>过渡</td><td><code>opacity 300ms ease-out</code></td></tr><tr><td>隐藏态</td><td><code>opacity: 0</code> + （50ms 后）<code>display: none</code></td></tr><tr><td>结构</td><td>无 shadow root，子节点就是你写的 DOM</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul><li><b>关闭要自己绑</b>：组件不管点击，<code>data-close</code> 这类按钮需要宿主写 <code>setAttribute("value", "off")</code>。</li><li><b>内容是 light DOM</b>：没有 shadow root，卡片可以用你的设计系统样式；反过来也会被宿主全局 CSS 影响。</li><li><b>遮罩要自己画</b>：组件不内置半透明背景，不写遮罩层就会直接盖在页面上、看不出层次。</li><li><b>层级固定且很高</b>：<code>z-index: 9999999</code>，宿主里再高的 <code>z-index</code> 也很难压过它，需要叠加弹层时请抬高对应的值。</li><li><b>语义自己补</b>：本版本不带 <code>role="dialog"</code>、不锁焦点、不响应 <code>Esc</code>；需要这些行为得由宿主实现。</li></ul>
+</div>
+</section>
+
+<nav class="pager">
+{{componentPager}}
+</nav>

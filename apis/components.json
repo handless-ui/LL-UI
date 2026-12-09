@@ -1,0 +1,57 @@
+{
+  "categories": [
+    {
+      "slug": "form",
+      "name": "表单",
+      "en": "Form",
+      "accent": "#1d4ed8",
+      "desc": "采集用户的输入与选择，状态都落在 value 上。"
+    },
+    {
+      "slug": "feedback",
+      "name": "反馈",
+      "en": "Feedback",
+      "accent": "#b45309",
+      "desc": "告诉用户发生了什么：弹层、遮罩、浮在上层的操作。"
+    },
+    {
+      "slug": "media",
+      "name": "媒体",
+      "en": "Media",
+      "accent": "#9f1239",
+      "desc": "承载图片、卡片流这类内容型组件。"
+    }
+  ],
+  "components": [
+    {
+      "slug": "switch",
+      "category": "form",
+      "name": "Switch 开关",
+      "tag": "ui-switch",
+      "status": "ready",
+      "value": "<code>\"on\"</code> / <code>\"off\"</code>",
+      "events": "<code>input</code> <code>change</code>",
+      "desc": "两个状态的开关，状态写在 value 属性上，界面放在 shadow DOM 里。"
+    },
+    {
+      "slug": "popup",
+      "category": "feedback",
+      "name": "Popup 弹层",
+      "tag": "ui-popup",
+      "status": "ready",
+      "value": "<code>\"on\"</code> / <code>\"off\"</code>",
+      "events": "—（无用户交互）",
+      "desc": "全屏遮罩层，只负责显隐；内容与关闭逻辑都留给宿主。"
+    },
+    {
+      "slug": "swiper",
+      "category": "media",
+      "name": "Swiper 轮播",
+      "tag": "ui-swiper / ui-swiper-item",
+      "status": "ready",
+      "value": "索引 <code>\"0\"</code>…",
+      "events": "<code>input</code> <code>change</code>",
+      "desc": "水平轮播，子元素是 ui-swiper-item，支持拖拽与 5 秒自动播放。"
+    }
+  ]
+}

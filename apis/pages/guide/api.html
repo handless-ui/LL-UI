@@ -1,0 +1,137 @@
+<!--meta {"title": "API 规范 · LL-UI 文档", "desc": "LL-UI 的命名、value 语义、事件时序、样式边界与 TypeScript 现状。新增组件按这一页落地。", "section": "guide", "demos": false}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><span>指南</span><span class="sep">/</span><span>API 规范</span></div>
+<h1><em>Guide 03</em>API 规范</h1>
+<p class="lede">组件库最容易烂的地方不是样式，而是「每个组件一套写法」。这一页把标签命名、value 语义、事件时序、样式边界和 TS 现状全部定下来——新组件照抄，老组件已经对齐。</p>
+<div class="badges"><span class="badge hi">value 两种语义</span><span class="badge">input + change</span><span class="badge">setStyle</span><span class="badge">.d.ts</span><span class="badge">a11y</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>命名与注册</h2></div>
+  <div class="prose">
+  <p>所有组件都是 <code>ui-</code> 前缀 + 短横线小写，一个组件一个标签；带子项的组件按「容器 + 子项」成对出现：</p>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>形态</th><th>示例</th><th>说明</th></tr></thead>
+  <tbody><tr><td>单标签</td><td><code>ui-switch</code> <code>ui-popup</code></td><td>一个组件一个标签，状态全在属性上。</td></tr><tr><td>容器 + 子项</td><td><code>ui-swiper</code> / <code>ui-swiper-item</code></td><td>容器管索引与位移，子项只管自己那份内容。</td></tr></tbody>
+</table></div>
+  <p style="margin-top:14px">注册走 <code>src/index.js</code>：</p>
+  <div class="code">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>import "ll-ui";                 <span class="c">// 一次性注册三个元素</span>
+
+<span class="c">// 只要一个：自己 define，路径要带 /index.js</span>
+import Switch from "ll-ui/src/Switch/index.js";
+customElements.define("ui-switch", Switch);</pre></div>
+</div>
+  <p style="margin-top:14px">注意 <code>customElements.define</code> 对同一个名字只能调用一次，重复注册会抛 <code>NotSupportedError</code>；同时引了全局入口又手动 define 就属于这种情况。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>value 的两种语义</h2></div>
+  <div class="prose">
+  <p>没有一个组件用布尔属性表达状态，一律用 <code>value</code> 这个字符串属性，分两种语义：</p>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>语义</th><th>取值</th><th>默认</th><th>组件</th></tr></thead>
+  <tbody><tr><td>开关型</td><td><code>"on"</code> / <code>"off"</code></td><td><code>"off"</code></td><td>Switch、Popup</td></tr><tr><td>索引型</td><td><code>"0"</code> <code>"1"</code> <code>"2"</code> …</td><td><code>"0"</code></td><td>Swiper</td></tr></tbody>
+</table></div>
+  <div class="note" style="margin-top:14px">
+    <b>为什么不用布尔属性：</b><code>value</code> 一个属性就能同时表达「有没有值」和「值是多少」，宿主读 <code>getAttribute("value")</code> 就够了；布尔属性在 <code>disabled="false"</code> 这种写法下还会翻车。
+  </div>
+  <p style="margin-top:14px">开关型里<b>除 <code>"on"</code> 之外的一切值都按关闭处理</b>（包括空串、不写、拼错），因此读取端只需要判断等不等 <code>"on"</code>。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>事件：input 与 change 同时派发</h2></div>
+  <div class="prose">
+  <p>值变化时同时派发 <code>input</code> 与 <code>change</code>，两个事件的 <code>detail</code> 完全一样，宿主任选一个监听：</p>
+  <div class="code">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>el.addEventListener("change", function (event) {
+    event.detail.value;      <span class="c">// 新值，类型见上一节</span>
+    event.detail.count;      <span class="c">// 只有 Swiper 有：子项总数</span>
+});</pre></div>
+</div>
+  <p style="margin-top:14px">时序上按组件分别记：</p>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>场景</th><th>Switch</th><th>Swiper</th><th>Popup</th></tr></thead>
+  <tbody><tr><td>用户交互</td><td><b>派发</b>（点击切换）</td><td><b>派发</b>（拖拽翻页）</td><td>无交互</td></tr><tr><td>外部 <code>setAttribute</code></td><td>值真的变了才派发</td><td>值真的变了才派发</td><td>不派发</td></tr><tr><td>构造时读初始值</td><td>初始为 <code>"on"</code> 时派发一次</td><td>首次定位必然派发一次</td><td>不派发</td></tr><tr><td>自动播放</td><td>—</td><td><b>派发</b></td><td>—</td></tr></tbody>
+</table></div>
+  <p style="margin-top:14px">事件统一 <code>bubbles: false, composed: false</code>：不冒泡、不穿 shadow，必须挂在元素自己身上。这个版本除值事件之外没有其它语义事件（没有 <code>confirm</code> / <code>cancel</code> / <code>close</code>）。</p>
+  <div class="note warn" style="margin-top:14px">
+    <b>受控写法要防环。</b>因为外部写属性也会派发，在 <code>change</code> 里再 <code>setAttribute</code> 一个不同的值会再次触发。回调里先比较新旧值。
+  </div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>样式与边界</h2></div>
+  <div class="prose">
+  <p>样式全部用 <code>oipage</code> 的 <code>setStyle(el, {…})</code> 写在 JS 里，包内没有 CSS 文件，也没有主题变量：</p>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>组件</th><th>结构</th><th>宿主能不能改样式</th></tr></thead>
+  <tbody><tr><td>Switch</td><td><code>attachShadow({ mode: "open" })</code>，内含轨道 / 填充 / 滑块三层 div</td><td>选不中内部节点，只能改源码</td></tr><tr><td>Popup</td><td>light DOM，子节点就是你写的内容</td><td>完全由宿主控制</td></tr><tr><td>Swiper</td><td>light DOM，子项会被设成绝对定位铺满</td><td>容器与子项样式由宿主控制，位移由组件写 <code>translateX</code></td></tr></tbody>
+</table></div>
+  <p style="margin-top:14px">改外观的标准做法是改组件源码里的 <code>setStyle</code> 参数，或者在构建时替换 <code>src/</code> 下的对应文件；本版本还没有 CSS 变量这一层。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>TypeScript</h2></div>
+  <div class="prose">
+  <p>v0.2.0 开始为组件补声明文件，<code>src/&lt;Name&gt;/index.d.ts</code> 与源码同目录：</p>
+  <div class="code">
+  <div class="code-head"><span class="file">Switch/index.d.ts</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>export default class Switch extends HTMLElement {
+
+}</pre></div>
+</div>
+  <div class="note warn" style="margin-top:14px">
+    <b>目前只是占位。</b>声明文件里还只有类本身，没有属性、<code>detail</code> 结构，也没有 <code>HTMLElementTagNameMap</code> 映射，
+    所以 <code>document.querySelector("ui-switch")</code> 拿到的仍是泛型 <code>Element</code>。在补齐之前，TS 项目里请自己断言类型：
+  </div>
+  <div class="code" style="margin-top:10px">
+  <div class="code-head"><span class="file">panel.ts</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>import "ll-ui";
+
+const sw = document.querySelector("ui-switch") as HTMLElement;
+sw.addEventListener("change", (e) =&gt; {
+    const { value } = (e as CustomEvent&lt;{ value: "on" | "off" }&gt;).detail;
+});</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>无障碍基线</h2></div>
+  <div class="prose">
+  <p>这个版本的三个组件都<b>没有内置无障碍语义</b>：没有 <code>role</code>、没有 <code>aria-*</code>、没有键盘操作、Popup 也不锁焦点。宿主如果要用在面向公众的页面上，至少要补上：</p>
+  <ul>
+    <li><b>语义</b>：Switch 补 <code>role="switch"</code> + <code>aria-checked</code>，Popup 补 <code>role="dialog"</code> + <code>aria-modal="true"</code>。</li>
+    <li><b>键盘</b>：给可交互元素 <code>tabindex="0"</code>，<code>Space</code> / <code>Enter</code> 触发；Popup 要能 <code>Esc</code> 关闭。</li>
+    <li><b>焦点</b>：Popup 打开时把焦点移进弹层，关闭时还回触发按钮。</li>
+    <li><b>命名</b>：给控件一个能说明用途的 <code>aria-label</code> 或相邻可见文字。</li>
+  </ul>
+  <p style="margin-top:12px">把这几条做进组件本身是后续版本的目标，届时这一节会改成「组件已内置，宿主只需命名」。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 07</span><h2>新增组件的落地清单</h2></div>
+  <div class="prose">
+  <p>按这六步走，产物与现有组件完全同构：</p>
+  <ol>
+    <li><code>src/&lt;Name&gt;/index.js</code>：继承 <code>HTMLElement</code>，用 <code>setStyle</code> 写样式，实现 <code>observedAttributes</code> 与 <code>attributeChangedCallback</code>。</li>
+    <li><code>src/&lt;Name&gt;/index.d.ts</code>：先按现有组件的形式放一个类声明。</li>
+    <li><code>src/index.js</code>：<code>customElements.define("ui-xxx", Xxx)</code>。</li>
+    <li><code>apis/components.json</code>：加一条（<code>category</code> 必须是已有分类之一）。</li>
+    <li><code>apis/pages/components/&lt;分类&gt;/&lt;slug&gt;.html</code>：按现有页面的结构写。</li>
+    <li><code>docs/assets/js/demos.js</code>：加一个 <code>mount('[data-demo="xxx"]', …)</code>，然后 <code>npm run docs</code>。</li>
+  </ol>
+  <p style="margin-top:12px">侧边栏、总览页、首页表格、上下页都由清单生成，不用手改；最后跑一次 <code>node apis/build.mjs --check</code> 查死链。</p>
+</div>
+</section>
+
+<nav class="pager">
+<a href="{{base}}guide/usage.html"><span class="dir">← 上一页</span><span class="name">使用方式</span></a>
+<a class="next" href="{{base}}guide/changelog.html"><span class="dir">下一页 →</span><span class="name">更新日志</span></a>
+  </nav>

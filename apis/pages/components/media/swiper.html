@@ -1,0 +1,87 @@
+<!--meta {"title": "Swiper 轮播 · LL-UI 文档", "desc": "Swiper 轮播的属性、事件、拖拽与自动播放规则。", "section": "components", "demos": true}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><span>媒体</span><span class="sep">/</span><span>Swiper 轮播</span></div>
+<h1><em>Component</em>Swiper 轮播</h1>
+<p class="lede">轮播容器，子元素是 <code>&lt;ui-swiper-item&gt;</code>。支持鼠标拖拽和自动轮播，当前索引写在 <code>value</code> 上。</p>
+<div class="badges"><span class="badge">v0.1.0</span><span class="badge hi">索引数字</span><span class="badge">auto play</span><span class="badge">drag</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">拖一下，或者等 5 秒</span></div>
+  <div class="demo-body" data-demo="swiper"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>import "ll-ui";
+
+const sw = document.querySelector("ui-swiper");
+
+sw.setAttribute("value", "2");   <span class="c">// 直接切到第 3 张</span>
+sw.addEventListener("change", e =&gt; {
+    console.log(e.detail.value, e.detail.count);
+});</pre></div>
+</div>
+  <div class="code" style="margin-top:14px">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre><span class="c">&lt;!-- 高度必须由宿主给，否则会塌成一条线 --&gt;</span>
+&lt;ui-swiper value="0" style="display:block;height:180px"&gt;
+    &lt;ui-swiper-item&gt;1&lt;/ui-swiper-item&gt;
+    &lt;ui-swiper-item&gt;2&lt;/ui-swiper-item&gt;
+    &lt;ui-swiper-item&gt;3&lt;/ui-swiper-item&gt;
+&lt;/ui-swiper&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+  <tbody><tr><td>value</td><td>数字字符串</td><td><code>0</code></td><td>当前显示第几项，从 0 开始。改这个属性会立即切换。</td></tr><tr><td>input</td><td><code>CustomEvent</code></td><td>—</td><td>索引变化时派发，<code>detail</code> 为 <code>{ value, count }</code>。</td></tr><tr><td>change</td><td><code>CustomEvent</code></td><td>—</td><td>与 <code>input</code> 同时派发，<code>detail</code> 相同。</td></tr><tr><td>ui-swiper-item</td><td>子元素</td><td>—</td><td>每一项的容器，未注册的自定义标签，内容与样式由宿主控制。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>拖拽与自动播放</h2></div>
+  <div class="prose">
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>行为</th><th>规则</th></tr></thead>
+  <tbody><tr><td>拖拽</td><td>在子项上按下鼠标（<code>mousedown</code>）记录起点，移动时按位移实时平移，松手（<code>mouseup</code>）结算</td></tr><tr><td>翻页阈值</td><td>拖动超过容器宽度的 <b>20%</b> 才翻页，否则回弹；首尾循环</td></tr><tr><td>自动播放</td><td>停留 <b>5 秒</b>后用 <b>1.5 秒</b>动画切到下一张，循环播放</td></tr><tr><td>拖拽期间</td><td>正在拖动时跳过自动播放的位移，松手后重新计时</td></tr></tbody>
+</table></div>
+  <p style="margin-top:14px">拖拽只监听鼠标事件（<code>mousedown</code> / <code>mousemove</code> / <code>mouseup</code>），<b>触屏上的滑动不会被识别</b>，移动端需要宿主补 touch 逻辑。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>内部结构</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-swiper value="0" style="height:180px"&gt;   <span class="c">&lt;!-- relative + overflow: hidden --&gt;</span>
+    &lt;ui-swiper-item&gt;1&lt;/ui-swiper-item&gt;
+    &lt;ui-swiper-item&gt;2&lt;/ui-swiper-item&gt;
+    &lt;ui-swiper-item&gt;3&lt;/ui-swiper-item&gt;
+&lt;/ui-swiper&gt;
+
+<span class="c">&lt;!-- 每个子项被设成： --&gt;</span>
+<span class="c">&lt;!-- position: absolute; left: 0; top: 0; width: 100%; height: 100% --&gt;</span>
+<span class="c">&lt;!-- 前一项 translateX(-100%)、当前项 0、后一项 100%、其余 200% --&gt;</span></pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul><li><b>宿主必须给高度</b>：组件内部没有任何高度，容器塌陷时子项的 <code>height: 100%</code> 就是 0，什么都看不到。</li><li><b>只认 attribute</b>：本版本没有 <code>value</code> 属性反射，写 <code>sw.value = 2</code> 不会生效，请用 <code>setAttribute("value", "2")</code>。</li><li><b>子项只在初始化时扫描</b>：<code>ui-swiper-item</code> 的列表在构造时读一次。之后动态增删子项，需要手动调用 <code>sw.updateView()</code> 让它重新收集并重启自动播放。</li><li><b>索引越界会白屏</b>：<code>value</code> 超出 <code>0 ~ count-1</code> 时没有子项落在可视位置，表现为空白。写值前先取 <code>count</code>。</li><li><b>不只是用户操作会派发</b>：自动轮播、外部 <code>setAttribute</code> 都会派发 <code>input</code> / <code>change</code>（构造阶段那次派发宿主还来不及监听，可以忽略）。回调里要能区分「轮播自己转的」和「用户拖的」。</li><li><b>事件不冒泡</b>：<code>bubbles: false, composed: false</code>，监听要挂在元素自己身上。</li></ul>
+</div>
+</section>
+
+<nav class="pager">
+{{componentPager}}
+</nav>

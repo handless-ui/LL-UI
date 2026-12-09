@@ -5,7 +5,9 @@
   "main": "src/index.js",
   "sideEffects": false,
   "scripts": {
-    "dev": "oipage-cli serve -p 20000"
+    "dev": "oipage-cli serve -p 20000",
+    "docs": "node apis/build.mjs",
+    "docs:dev": "node apis/build.mjs --serve"
   },
   "repository": {
     "type": "git",

@@ -1,0 +1,93 @@
+<!--meta {"title": "Switch 开关 · LL-UI 文档", "desc": "Switch 开关的属性、事件、内部结构与触发时机。", "section": "components", "demos": true}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><span>表单</span><span class="sep">/</span><span>Switch 开关</span></div>
+<h1><em>Component</em>Switch 开关</h1>
+<p class="lede">两个状态的开关。它就是 <code>&lt;ui-switch&gt;</code> 这个标签本身，状态写在 <code>value</code> 属性上，界面放在 shadow DOM 里。</p>
+<div class="badges"><span class="badge">v0.1.0</span><span class="badge hi">on / off</span><span class="badge">shadow DOM</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">真实自定义元素 · 真实 src</span></div>
+  <div class="demo-body" data-demo="switch"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>import "ll-ui";
+
+const sw = document.querySelector("ui-switch");
+
+<span class="c">// 读</span>
+console.log(sw.getAttribute("value")); <span class="c">// "on" | "off"</span>
+
+<span class="c">// 写（会立即反映到界面，并派发 input / change）</span>
+sw.setAttribute("value", "off");
+
+<span class="c">// 监听</span>
+sw.addEventListener("change", e =&gt; console.log(e.detail.value));</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+  <tbody><tr><td>value</td><td><code>"on" | "off"</code></td><td><code>"off"</code></td><td>当前状态。外部改这个属性会同步界面；用户点击时组件也会把新值写回它。</td></tr><tr><td>input</td><td><code>CustomEvent</code></td><td>—</td><td>状态变化时派发，<code>detail.value</code> 为新状态。</td></tr><tr><td>change</td><td><code>CustomEvent</code></td><td>—</td><td>与 <code>input</code> 同时派发，<code>detail.value</code> 相同。</td></tr><tr><td>click</td><td>原生事件</td><td>—</td><td>点击整个开关切换状态，宿主不需要再绑逻辑。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>什么时候派发事件</h2></div>
+  <div class="prose">
+  <p>这个版本的 <code>input</code> / <code>change</code> 由内部的 <code>updateView()</code> 统一派发，所以触发点比「只有用户点击」要多：</p>
+  <ul>
+    <li><b>用户点击</b>：切换状态、写回 <code>value</code>，然后派发。</li>
+    <li><b>外部 <code>setAttribute("value", …)</code></b>：属性值真的变了才派发，值没变（例如重复写入 <code>"on"</code>）不派发。</li>
+    <li><b>初始化</b>：只有初始就写成 <code>value="on"</code> 时才会派发一次；初始为 <code>off</code> 或不写属性则不派发。</li>
+  </ul>
+  <div class="note warn" style="margin-top:14px">
+    <b>受控写法要防环。</b>在 <code>change</code> 里再 <code>setAttribute</code> 一个不同的值，会再触发一次 <code>change</code>。
+    要么在回调里判断新旧值是否相同，要么只用其中一种方式驱动。
+  </div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>内部结构</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>#shadow-root (open)
+└─ div            <span class="c">&lt;!-- 轨道：50 × 30，圆角 15，1px 边框 --&gt;</span>
+   ├─ div         <span class="c">&lt;!-- 填充层：宽度随状态变化（开 52 / 关 32） --&gt;</span>
+   └─ div         <span class="c">&lt;!-- 滑块：30 × 30 白色圆形，开态 left: 20px --&gt;</span>
+
+<span class="c">&lt;!-- 宿主页面看到的是： --&gt;</span>
+&lt;ui-switch value="on"&gt;&lt;/ui-switch&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>关键参数</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>项</th><th>值</th></tr></thead>
+  <tbody><tr><td>轨道</td><td><code>50 × 30</code>，<code>border-radius: 15px</code>，边框 <code>1px solid #dfdfdf</code></td></tr><tr><td>填充层</td><td>高 32（比轨道多 2px，盖住边框），<code>#007aff</code>，开态宽 52、关态宽 32</td></tr><tr><td>滑块</td><td><code>30 × 30</code> 圆形，白色 + <code>0 1px 3px rgba(0,0,0,.4)</code> 阴影</td></tr><tr><td>位移</td><td>关态 <code>left: 0</code>，开态 <code>left: 20px</code></td></tr><tr><td>过渡</td><td><code>300ms</code>，作用于填充宽度与滑块 left</td></tr><tr><td>颜色</td><td>写死在组件里（<code>#007aff</code>），不接受外部主题</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 07</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul><li><b>状态只有 on / off</b>：<code>value</code> 不是布尔值。除 <code>"on"</code> 之外的任何值都按关闭处理，包括空字符串、<code>"true"</code> 和不写。</li><li><b>样式不能外部覆盖</b>：内部样式写在 shadow root 里，宿主 CSS 选不中；要换外观得改 <code>src/Switch/index.js</code> 的 <code>setStyle</code> 参数。</li><li><b>没有 disabled、没有键盘</b>：本版本既没有禁用态，也没有 <code>role="switch"</code> / <code>aria-checked</code> / 空格键切换。需要这些能力，请在宿主层用 <code>pointer-events: none</code> 与自定义 <code>aria</code> 补齐，或等后续版本。</li><li><b>事件不冒泡</b>：派发时用的是 <code>bubbles: false, composed: false</code>，在 <code>document</code> 上监听收不到，必须挂在元素自己身上（或做委托时逐层转发）。</li></ul>
+</div>
+</section>
+
+<nav class="pager">
+{{componentPager}}
+</nav>
