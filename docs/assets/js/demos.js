@@ -1,8 +1,12 @@
 /* LL-UI 文档 demo：真实自定义元素 + 真实事件
- * 组件已在 runtime 里通过 import "/src/index.js"（或 CDN）注册完毕。
+ * 组件已在 runtime 里通过同源 vendor（assets/vendor/ll-ui/src/index.js）注册完毕。
  */
 (function () {
     "use strict";
+
+    // 文档站部署在子路径（如 /LL-UI/），示例图片统一走构建同步进来的同源 vendor
+    var BASE = document.body.getAttribute("data-base") || "./";
+    function asset(p) { return BASE + p; }
 
     function mount(selector, html, setup) {
         var el = document.querySelector(selector);
@@ -1026,10 +1030,10 @@
         <div class="panel-title">图片预览</div>
         <div class="panel-sub">ui-image-preview · images / value / swipe</div>
         <div class="thumb-row">
-          <button class="thumb" data-i="0"><img src="/examples/assets/swiper1.jpeg" alt="封面"><span>封面</span></button>
-          <button class="thumb" data-i="1"><img src="/examples/assets/swiper2.jpeg" alt="细节"><span>细节</span></button>
-          <button class="thumb" data-i="2"><img src="/examples/assets/swiper3.jpeg" alt="场景"><span>场景</span></button>
-          <button class="thumb" data-i="3"><img src="/examples/assets/swiper4.jpeg" alt="结尾"><span>结尾</span></button>
+          <button class="thumb" data-i="0"><img src="${BASE}assets/vendor/examples/swiper1.jpeg" alt="封面"><span>封面</span></button>
+          <button class="thumb" data-i="1"><img src="${BASE}assets/vendor/examples/swiper2.jpeg" alt="细节"><span>细节</span></button>
+          <button class="thumb" data-i="2"><img src="${BASE}assets/vendor/examples/swiper3.jpeg" alt="场景"><span>场景</span></button>
+          <button class="thumb" data-i="3"><img src="${BASE}assets/vendor/examples/swiper4.jpeg" alt="结尾"><span>结尾</span></button>
         </div>
         <div class="readout">当前索引 = <b data-out="ip">—</b></div>
       </div>
@@ -1037,10 +1041,10 @@
         var preview = root.querySelector("ui-image-preview");
         var out = root.querySelector('[data-out="ip"]');
         preview.images = [
-            { src: "/examples/assets/swiper1.jpeg", alt: "封面" },
-            { src: "/examples/assets/swiper2.jpeg", alt: "细节" },
-            { src: "/examples/assets/swiper3.jpeg", alt: "场景" },
-            { src: "/examples/assets/swiper4.jpeg", alt: "结尾" }
+            { src: asset("assets/vendor/examples/swiper1.jpeg"), alt: "封面" },
+            { src: asset("assets/vendor/examples/swiper2.jpeg"), alt: "细节" },
+            { src: asset("assets/vendor/examples/swiper3.jpeg"), alt: "场景" },
+            { src: asset("assets/vendor/examples/swiper4.jpeg"), alt: "结尾" }
         ];
         root.querySelectorAll(".thumb").forEach(function (btn) {
             btn.addEventListener("click", function () {
@@ -1062,7 +1066,7 @@
         <div class="panel-title">视频播放器</div>
         <div class="panel-sub">ui-video · src / poster / ratio</div>
         <ui-video src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
-                  poster="/examples/assets/swiper1.jpeg" ratio="16:9" title="花"></ui-video>
+                  poster="${BASE}assets/vendor/examples/swiper1.jpeg" ratio="16:9" title="花"></ui-video>
         <div class="readout">状态：<b data-out="vd">待播放</b>　播放到 <b data-out="vt">0.0</b>s</div>
       </div>`, function (root) {
         var video = root.querySelector("ui-video");

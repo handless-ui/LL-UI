@@ -432,6 +432,25 @@ function build() {
     console.warn('缺少 @oipage/shader，且 vendor/shader.min.js 也不存在，代码块将无着色');
   }
 
+  // 文档站运行时本地化：GitHub Pages 只发布 docs/，构建时把运行时依赖同步进
+  // docs/assets/vendor/，runtime.js 用同源 import map 加载，避免外部 CDN 的版本漂移、
+  // CORS 与缓存问题；本地预览（服务器根=仓库根）与线上子路径 /LL-UI/ 行为一致。
+  const vendorRoot = path.join(OUT, 'assets', 'vendor');
+  // 浏览器只加载 .js；.d.ts 是类型声明，不进 vendor，减小发布体积
+  const skipDts = (p) => !p.endsWith('.d.ts');
+  const syncDir = (src, dest, options = {}) => {
+    if (!exists(src)) {
+      console.warn(`缺少 ${path.relative(ROOT, src)}，跳过同步到 ${path.relative(ROOT, dest)}`);
+      return;
+    }
+    fs.rmSync(dest, { recursive: true, force: true });
+    fs.mkdirSync(dest, { recursive: true });
+    fs.cpSync(src, dest, { recursive: true, filter: options.filter });
+  };
+  syncDir(path.join(ROOT, 'node_modules', 'oipage', 'web'), path.join(vendorRoot, 'oipage', 'web'), { filter: skipDts });
+  syncDir(path.join(ROOT, 'src'), path.join(vendorRoot, 'll-ui', 'src'), { filter: skipDts });
+  syncDir(path.join(ROOT, 'examples', 'assets'), path.join(vendorRoot, 'examples'));
+
   const assetVer = assetVersion();
   const generated = [];
   const searchEntries = [];

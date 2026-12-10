@@ -97,14 +97,14 @@ Toast.show("已保存");</pre></div>
 </section>
 
 <section class="block">
-  <div class="block-head"><span class="idx">§ 06</span><h2>docs 目录里的本地 / 线上切换</h2></div>
+  <div class="block-head"><span class="idx">§ 06</span><h2>文档站运行时：同源 vendor</h2></div>
   <div class="prose">
-  <p>这套文档的运行时（<code>docs/assets/js/runtime.js</code>）按访问地址决定依赖来源：</p>
+  <p>这套文档的演示运行时（<code>docs/assets/js/runtime.js</code>）不依赖外部 CDN：<code>npm run docs</code> 构建时会把 <code>node_modules/oipage/web</code>、仓库 <code>src/</code> 与示例图片同步到 <code>docs/assets/vendor/</code>，再用同源 import map 加载。</p>
   <div class="table-wrap"><table class="spec">
-  <thead><tr><th>访问方式</th><th>oipage 来源</th><th>ll-ui 来源</th></tr></thead>
-  <tbody><tr><td>localhost / 127.0.0.1</td><td><code>/node_modules/oipage/</code></td><td><code>/src/index.js</code></td></tr><tr><td>线上域名（或 <code>?cdn=1</code>）</td><td>unpkg → jsdelivr → npmmirror</td><td>unpkg → jsdelivr → npmmirror</td></tr></tbody>
+  <thead><tr><th>依赖</th><th>构建同步来源</th><th>文档站加载地址</th></tr></thead>
+  <tbody><tr><td>oipage（setStyle / animation）</td><td><code>node_modules/oipage/web</code></td><td><code>assets/vendor/oipage/web/…</code></td></tr><tr><td>ll-ui 组件源码</td><td><code>src/</code></td><td><code>assets/vendor/ll-ui/src/index.js</code></td></tr><tr><td>示例图片</td><td><code>examples/assets/</code></td><td><code>assets/vendor/examples/…</code></td></tr></tbody>
 </table></div>
-  <p style="margin-top:14px">本地用源码，线上用 CDN 上的最新正式版，两边都不留 vendor 副本。</p>
+  <p style="margin-top:14px">这样线上 GitHub Pages（子路径 <code>/LL-UI/</code>）与本地预览行为完全一致，也不会受 unpkg 版本漂移、CORS 或浏览器缓存影响。改了 <code>src/</code> 后重新跑 <code>npm run docs</code> 即可。</p>
 </div>
 </section>
 

@@ -1,14 +1,16 @@
 /* Runtime loader — LL-UI 文档
  *
  * LL-UI 是纯 ESM 的 WebComponents 库，浏览器里直接 import src 即可，没有构建产物。
- * 它依赖 oipage 的 setStyle / animation，因此必须用 import map 把裸模块名
- * "oipage/" 映射到真实地址：
- *   · 本地（localhost / 127.0.0.1）→ 项目自身的 node_modules，直接跑源码
- *   · 线上 → CDN（unpkg → jsdelivr → npmmirror 依次降级）
- *   · ?cdn=1 强制走 CDN
+ * 它依赖 oipage 的 setStyle / animation，因此用 import map 把裸模块名 "oipage/"
+ * 映射到文档站内置的同源 vendor（docs/assets/vendor/oipage/）。
+ *
+ * 为什么本地化：GitHub Pages 只发布 docs/ 目录，线上子路径为 /LL-UI/；
+ * 走 unpkg / jsdelivr 等外部 CDN 会受版本漂移、CORS、网络与浏览器缓存影响。
+ * 构建时 apis/build.mjs 会把 node_modules/oipage/web、仓库 src/、examples/assets/
+ * 同步到 docs/assets/vendor/，本地预览与线上行为完全一致。
  *
  * file:// 下浏览器不允许加载 ES module，所以这个站点需要静态服务器
- * （文档里的示例命令是 http://localhost:20000/docs/index.html）。
+ * （例如 npm run docs:dev，或在仓库根跑 python3 -m http.server 20001）。
  */
 (function () {
     "use strict";
@@ -17,32 +19,28 @@
     var base = (script && script.getAttribute("data-base")) || "";
     var demo = (script && script.getAttribute("data-demo")) || "assets/js/demos.js";
 
-    var isLocalHost = /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/.test(location.hostname);
-    var forceCdn = /[?&]cdn=1/.test(location.search);
-    var preferLocal = isLocalHost && !forceCdn;
-
-    /* oipage 版本锁 1.5.0：ll-ui 的依赖声明是 ^1.5.0，npm 上的 2.x 不兼容 */
-    var OIPAGE_VERSION = "1.5.0";
-
-    function oipageCandidates() {
-        return [
-            "https://unpkg.com/oipage@" + OIPAGE_VERSION + "/",
-            "https://cdn.jsdelivr.net/npm/oipage@" + OIPAGE_VERSION + "/",
-            "https://registry.npmmirror.com/oipage/" + OIPAGE_VERSION + "/files/"
-        ];
+    function abs(p) {
+        return new URL(base + p, document.baseURI).href;
     }
 
-    function entryCandidates() {
-        return [
-            "https://unpkg.com/ll-ui@latest/src/index.js",
-            "https://cdn.jsdelivr.net/npm/ll-ui@latest/src/index.js",
-            "https://registry.npmmirror.com/ll-ui/latest/files/src/index.js"
-        ];
+    // 从 runtime.js 自身的 ?v= 指纹取版本，透传给 demos.js，发布后自动破缓存
+    var ver = "";
+    if (script && script.src) {
+        try {
+            ver = new URL(script.src).searchParams.get("v") || "";
+        } catch (e) {
+            ver = "";
+        }
+    }
+    function withVer(url) {
+        if (!ver) return url;
+        return url + (url.indexOf("?") >= 0 ? "&" : "?") + "v=" + encodeURIComponent(ver);
     }
 
-    /* 本地：站点根就是项目根（oipage-cli serve / 任意静态服务器） */
-    var LOCAL_MAP = "/node_modules/oipage/";
-    var LOCAL_ENTRY = "/src/index.js";
+    // import map 前缀映射不能带 query（后缀会拼到 query 里），所以 oipage base 保持干净
+    var OIPAGE_BASE = abs("assets/vendor/oipage/");
+    var ENTRY_URL = withVer(abs("assets/vendor/ll-ui/src/index.js"));
+    var DEMO_URL = withVer(abs(demo));
 
     function banner(text) {
         var el = document.createElement("div");
@@ -54,55 +52,27 @@
 
     if (location.protocol === "file:") {
         banner("这个文档站需要在 HTTP 下运行：浏览器不允许 file:// 页面加载 ES module。" +
-            "在项目根目录起一个静态服务器（例如 oipage-cli serve -p 20000 或 python3 -m http.server 20000），" +
-            "然后打开 http://localhost:20000/docs/index.html。");
+            "在项目根目录起一个静态服务器（例如 npm run docs:dev 或 python3 -m http.server 20001），" +
+            "然后打开 http://localhost:20001/docs/index.html。");
         return;
     }
 
-    function pick(urls) {
-        var i = 0;
-        function next() {
-            if (i >= urls.length) return Promise.reject(urls[0]);
-            var url = urls[i++];
-            return fetch(url, { method: "GET", cache: "no-store" })
-                .then(function (res) {
-                    if (!res.ok) throw new Error(res.status);
-                    return url;
-                })
-                .catch(function () { return next(); });
-        }
-        return next();
-    }
-
-    function load(entryUrl, oipageBase) {
+    function load() {
+        // import map 必须在任何 module 加载前注入；本页其余脚本都是 classic script
         var map = document.createElement("script");
         map.type = "importmap";
-        map.textContent = JSON.stringify({ imports: { "oipage/": oipageBase } });
+        map.textContent = JSON.stringify({ imports: { "oipage/": OIPAGE_BASE } });
         document.head.appendChild(map);
 
-        /* classic script 里的 import() 以脚本自身 URL 为基准，
-           所以这里统一用 document.baseURI 解析成绝对地址 */
-        var demoUrl = new URL(base + demo, document.baseURI).href;
-
-        return import(new URL(entryUrl, document.baseURI).href)
-            .then(function () { return import(demoUrl); })
+        return import(ENTRY_URL)
+            .then(function () { return import(DEMO_URL); })
             .catch(function (err) {
                 console.error("[docs] module load failed:", err);
                 banner("组件没加载成功：" + (err && err.message ? err.message : err) +
-                    "。请确认页面通过 HTTP 访问，并且网络能取到 oipage 与 ll-ui。");
+                    "。请先在仓库根运行 npm run docs 重新生成 docs/assets/vendor，" +
+                    "并确认页面通过 HTTP 访问（不要直接双击打开 html）。");
             });
     }
 
-    if (preferLocal) {
-        load(LOCAL_ENTRY, LOCAL_MAP);
-    } else {
-        pick(oipageCandidates().map(function (u) { return u + "package.json"; }))
-            .then(function (pkgUrl) { return pkgUrl.replace(/package\.json$/, ""); })
-            .catch(function () { return oipageCandidates()[0]; })
-            .then(function (oipageBase) {
-                return pick(entryCandidates())
-                    .catch(function () { return entryCandidates()[0]; })
-                    .then(function (entryUrl) { load(entryUrl, oipageBase); });
-            });
-    }
+    load();
 })();

@@ -8,7 +8,7 @@
   "scripts": {
     "docs": "node apis/build.mjs",
     "docs:dev": "node apis/build.mjs --serve",
-    "dev": "oipage-cli serve -p 20000"
+    "dev": "oipage-cli serve -p 30000"
   },
   "repository": {
     "type": "git",

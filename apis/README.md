@@ -54,12 +54,12 @@ npm run docs:dev                  # 生成 + 本地预览：http://localhost:200
 node apis/build.mjs --check       # 只检查站内死链，不动文件
 ```
 
-预览必须以**仓库根目录**为服务器根：本地打开时页面里的 demo 会直接 import `/src/index.js`，
-裸模块名 `oipage/` 交给 import map 指到 `/node_modules/oipage/`，所以要先 `npm install`；
-服务根设在 `docs/` 只会拿到 404（若服务器再把 404 兜底成 HTML，控制台就会报 `Unexpected token '<'`）。
-地址加 `?cdn=1` 会改用 CDN 上的 `ll-ui@latest` 与 `oipage@1.5.0`，不需要本地依赖。
-`npm run docs:dev` 已经按这个前提起好了服务器；换工具的话，在仓库根跑 `oipage-cli serve -p 20001`
-或 `python3 -m http.server 20001`，再打开 `/docs/index.html` 也一样。
+预览必须以**仓库根目录**为服务器根：`npm run docs:dev` 已按这个前提起好服务器（http://localhost:20001/docs/）。
+文档站运行时已**本地化**：构建时 `build.mjs` 会把 `node_modules/oipage/web`、仓库 `src/`、`examples/assets/`
+同步到 `docs/assets/vendor/`，`runtime.js` 用同源 import map 加载，线上（GitHub Pages 子路径 `/LL-UI/`）
+与本地行为一致，不依赖外部 CDN；改了 `src/` 或 `node_modules/oipage` 后重新 `npm run docs` 即可。
+换工具的话，在仓库根跑 `node apis/build.mjs --serve --port 20001` 或 `python3 -m http.server 20001`，
+再打开 `/docs/index.html` 也一样（服务根设在 `docs/` 会让 `/docs/assets/vendor/...` 之外的仓库资源 404）。
 
 
 ## 页面写法
