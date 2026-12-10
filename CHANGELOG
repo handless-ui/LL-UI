@@ -6,7 +6,7 @@ v0.1.0:
         2、弹出层 Popup
         3、轮播 Swiper
 v0.2.0:
-    date:
+    date:2026-12-10
     changes:
       - 优化改造
         1、新增 TypeScript 声明（src/index.d.ts）
