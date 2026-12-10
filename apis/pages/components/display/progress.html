@@ -1,0 +1,53 @@
+<!--meta {"title": "Progress 进度条 · LL-UI 文档", "desc": "Progress 线性与环形进度的用法。", "section": "components", "demos": true}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><span>数据展示</span><span class="sep">/</span><span>Progress 进度条</span></div>
+<h1><em>Component</em>Progress 进度条</h1>
+<p class="lede">一个 <code>value</code>（0–100）就是全部状态。<code>shape="ring"</code> 换成环形，<code>show-text</code> 带出一行文案。</p>
+<div class="badges"><span class="badge">v0.2.0</span><span class="badge hi">value: 0–100</span><span class="badge">line / ring</span><span class="badge">aria-valuenow</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">真实自定义元素 · 真实 src</span></div>
+  <div class="demo-body" data-demo="progress"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-progress value="62" show-text label="正在同步"&gt;&lt;/ui-progress&gt;
+&lt;ui-progress value="100" status="success" show-text&gt;&lt;/ui-progress&gt;
+&lt;ui-progress value="68" shape="ring"&gt;&lt;/ui-progress&gt;</pre></div>
+</div>
+  <div class="code" style="margin-top:14px">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>const p = document.querySelector("ui-progress");
+
+p.value = 82;            <span class="c">// 数字属性，带过渡动画</span>
+p.setAttribute("status", "success");</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+  <tbody><tr><td>value</td><td><code>number</code></td><td><code>0</code></td><td>0–100，越界会被夹回。</td></tr><tr><td>label</td><td><code>string</code></td><td><code>""</code></td><td>左侧文案；<code>show-text</code> 时才出现。</td></tr><tr><td>show-text</td><td>布尔属性</td><td>—</td><td>显示文案行（左 label、右百分比）。</td></tr><tr><td>shape</td><td><code>string</code></td><td><code>"line"</code></td><td>line / ring。</td></tr><tr><td>status</td><td><code>string</code></td><td><code>""</code></td><td><code>success</code>：绿色，且没给 label 时默认「已完成」。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul>
+    <li><b>没有事件</b>：它是展示件，进度由业务自己算好写进 <code>value</code>。</li>
+    <li><b>环形是 SVG</b>：<code>stroke-dashoffset</code> 控制弧长，改尺寸要连 <code>width/height</code> 一起写。</li>
+    <li><b>读屏友好</b>：宿主自动带 <code>role="progressbar"</code> 与 <code>aria-valuenow</code>，不用额外补。</li>
+  </ul>
+</div>
+</section>
+
+{{componentPager}}

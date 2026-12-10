@@ -1,0 +1,57 @@
+<!--meta {"title": "Slider 滑块 · LL-UI 文档", "desc": "Slider 滑块的属性、事件与取值规则。", "section": "components", "demos": true}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><span>表单</span><span class="sep">/</span><span>Slider 滑块</span></div>
+<h1><em>Component</em>Slider 滑块</h1>
+<p class="lede">里面是原生 <code>&lt;input type="range"&gt;</code>，所以键盘、触摸、步进全都是浏览器自己的实现。外面只补了配色、填充条和右侧数值。</p>
+<div class="badges"><span class="badge">v0.2.0</span><span class="badge hi">value: number</span><span class="badge">原生 range</span><span class="badge">键盘可达</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">真实自定义元素 · 真实 src</span></div>
+  <div class="demo-body" data-demo="slider"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-slider value="40" show-value&gt;&lt;/ui-slider&gt;
+&lt;ui-slider min="0" max="1" step="0.1" value="0.5" format="percent"&gt;&lt;/ui-slider&gt;
+&lt;ui-slider value="20" disabled&gt;&lt;/ui-slider&gt;</pre></div>
+</div>
+  <div class="code" style="margin-top:14px">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>const s = document.querySelector("ui-slider");
+
+s.addEventListener("input", e =&gt; console.log(e.detail.value));   <span class="c">// "42"</span>
+
+<span class="c">// 属性是数字，property 也是数字</span>
+s.value = 80;
+console.log(s.getAttribute("value"));   <span class="c">// "80"</span></pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+  <tbody><tr><td>value</td><td><code>number</code></td><td><code>min</code></td><td>当前值，超出区间会被夹回 min / max。</td></tr><tr><td>min</td><td><code>number</code></td><td><code>0</code></td><td>下界。</td></tr><tr><td>max</td><td><code>number</code></td><td><code>100</code></td><td>上界。</td></tr><tr><td>step</td><td><code>number</code></td><td><code>1</code></td><td>步长，支持小数。</td></tr><tr><td>show-value</td><td>布尔属性</td><td>—</td><td>右侧显示当前值。</td></tr><tr><td>format</td><td><code>string</code></td><td><code>"value"</code></td><td><code>percent</code> 时右侧显示百分比而不是数值。</td></tr><tr><td>disabled</td><td>布尔属性</td><td>—</td><td>禁用。</td></tr><tr><td>input / change</td><td><code>CustomEvent</code></td><td>—</td><td>每次值变化同时派发，<code>detail.value</code> 为数字字符串。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul>
+    <li><b>拖动过程每次都派发</b>：与 Switch、Input 同一套约定（input 与 change 语义一致），不把 change 留到松手。</li>
+    <li><b>值永远是数字字符串</b>：<code>detail.value</code> 是 <code>"42"</code> 而不是 <code>42</code>，读的时候 <code>Number()</code> 一下。</li>
+    <li><b>填充条是 CSS 变量画的</b>：<code>--fill</code> 由组件内部写，不需要宿主计算百分比。</li>
+    <li><b>键盘</b>：方向键按 step 走，PageUp / PageDown 一次走一大格，都是原生行为。</li>
+  </ul>
+</div>
+</section>
+
+{{componentPager}}

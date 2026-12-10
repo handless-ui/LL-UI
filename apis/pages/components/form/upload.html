@@ -1,0 +1,57 @@
+<!--meta {"title": "Upload 上传 · LL-UI 文档", "desc": "Upload 的文件选择、拖拽、数量限制与文件列表。", "section": "components", "demos": true}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><span>表单</span><span class="sep">/</span><span>Upload 上传</span></div>
+<h1><em>Component</em>Upload 上传</h1>
+<p class="lede">只负责"选文件"这件事：点击、拖拽、数量上限、文件列表与移除。真正的上传请求留给宿主，组件不碰网络。</p>
+<div class="badges"><span class="badge">v0.2.0</span><span class="badge hi">select / remove</span><span class="badge">drag &amp; drop</span><span class="badge">max-count</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">真实自定义元素 · 真实 src</span></div>
+  <div class="demo-body" data-demo="upload"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-upload accept="image/*,.pdf" multiple max-count="3"&gt;&lt;/ui-upload&gt;</pre></div>
+</div>
+  <div class="code" style="margin-top:14px">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre><span class="c">// 选中文件只派事件，上传由你自己发起</span>
+upload.addEventListener("select", async (e) =&gt; {
+    const body = new FormData();
+    e.detail.files.forEach((file) =&gt; body.append("files", file));
+    await fetch("/api/upload", { method: "POST", body });
+});
+
+<span class="c">// 拖拽进页面也算：前提是别忘了 preventDefault</span>
+upload.add(fileList);</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+  <tbody><tr><td>accept</td><td><code>string</code></td><td>—</td><td>直通原生 <code>input</code> 的 accept，不写就什么都能选。</td></tr><tr><td>multiple</td><td>布尔属性</td><td>—</td><td>允许多选；不写时每次选择会替换旧列表。</td></tr><tr><td>max-count</td><td><code>number</code></td><td><code>0</code></td><td>文件数量上限，0 表示不限制。</td></tr><tr><td>disabled</td><td>布尔属性</td><td>—</td><td>禁用点击、拖拽与键盘。</td></tr><tr><td>files</td><td><code>File[]</code></td><td><code>[]</code></td><td>property，只读副本；写文件请用 <code>add()</code>。</td></tr><tr><td>add()</td><td>方法</td><td>—</td><td>手动塞入 <code>FileList</code> / <code>File[]</code>，走同一套校验。</td></tr><tr><td>clear()</td><td>方法</td><td>—</td><td>清空列表，不派事件。</td></tr><tr><td>select</td><td><code>CustomEvent</code></td><td>—</td><td>新增文件后派发，<code>detail = { files, count }</code>。</td></tr><tr><td>remove</td><td><code>CustomEvent</code></td><td>—</td><td>点文件行右侧 ×，<code>detail = { file, index, files, count }</code>。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul>
+    <li><b>没有 value</b>：File 对象没法写进 attribute，所以这里的"值"是 <code>files</code> property；这也是全库唯一不走 <code>value</code> 语义的例外。</li>
+    <li><b>不发请求</b>：组件不注入 upload URL，也不做进度条；网络层与失败重试都由宿主负责。</li>
+    <li><b>数量上限会静默截断</b>：超过 <code>max-count</code> 的文件不会进入列表，也不会派错；需要提示就自己比较 <code>files.length</code>。</li>
+    <li><b>拖拽需要宿主配合</b>：页面级拖拽遮罩请在外层监听 dragover 并 preventDefault，否则浏览器会打开文件。</li>
+  </ul>
+</div>
+</section>
+
+{{componentPager}}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LL-UI | ActionSheet 动作面板</title>
+<link rel="stylesheet" href="../assets/demo.css">
+<script type="importmap">{ "imports": { "oipage/": "../../node_modules/oipage/" } }</script>
+<script type="module" src="../../src/index.js"></script>
+</head>
+<body>
+<main class="shell">
+    <header class="pagehead">
+        <div class="crumb">Feedback · ActionSheet</div>
+        <h1>ActionSheet 动作面板</h1>
+        <p>从底部升起的操作菜单，选项写在 <code>option</code> 里；选中后自动收起并派 input / change。</p>
+    </header>
+
+    <section class="panel">
+        <h2>订单操作</h2>
+        <p class="sub">value="on" 打开 · 选中 / 取消 都会回填 readout</p>
+        <button class="mock-btn" id="open">打开操作菜单</button>
+        <div class="readout" id="out">还没有操作</div>
+    </section>
+</main>
+
+<ui-action-sheet id="sheet" title="选择对这条订单的操作" cancel-text="取消">
+    <option value="edit" data-desc="改地址、发票与备注">编辑订单</option>
+    <option value="share">分享给同事</option>
+    <option value="del" class="danger" data-desc="删除后不可恢复">删除订单</option>
+</ui-action-sheet>
+
+<script type="module">
+    const sheet = document.getElementById("sheet");
+    const out = document.getElementById("out");
+    document.getElementById("open").onclick = () => { sheet.value = "on"; };
+    sheet.addEventListener("change", (e) => {
+        out.textContent = `选中 ${e.detail.value}（${e.detail.label}），index=${e.detail.index}`;
+    });
+    sheet.addEventListener("cancel", (e) => {
+        out.textContent = `取消，reason=${e.detail.reason}`;
+    });
+</script>
+</body>
+</html>

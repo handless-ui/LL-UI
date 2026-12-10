@@ -1,5 +1,5 @@
 /* ==================================================================
-   LL-UI Docs · premium layer (v0.4)
+   LL-UI Docs · premium layer
    设计语言：纸白底 + 墨蓝字 + 电光钴蓝；1px 发丝线、20px 圆角、极轻阴影。
    只作用于 body.nd，覆盖 docs.css 的历史补丁层，不改组件自身样式。
    ================================================================== */
@@ -1448,7 +1448,7 @@ body.nd .rail-ver {
 }
 
 /* ==================================================================
-   v0.5 · Element Plus 文档式骨架 + 三档响应式
+   文档式骨架 + 三档响应式
    ================================================================== */
 
 body.nd { background: #FFFFFF; }
@@ -1496,9 +1496,21 @@ body.nd .rail-nav a.on::after {
     border-radius: 2px;
     background: var(--nd-accent);
 }
-body.nd .rail-foot { margin-left: 0; gap: 8px; }
+body.nd .rail-foot { margin: 0; gap: 8px; height: 100%; }
 body.nd .rail-gh { width: 32px; height: 32px; border-radius: 8px; }
-body.nd .rail-ver { height: 28px; border-radius: 7px; font-size: 10px; }
+body.nd .rail-ver {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: 32px;
+    padding: 0 11px;
+    border-radius: 8px;
+    font-size: 10.5px !important;
+    letter-spacing: .02em !important;
+    line-height: 1;
+    opacity: 1 !important;
+}
 
 /* 搜索 */
 body.nd .nd-search {
@@ -1742,7 +1754,7 @@ body.nd .code-body { padding: 0 !important; }
 body.nd .code-body pre { padding: 18px 20px 20px !important; }
 
 /* ============================================================
-   v0.6：亮色主题统一
+   亮色主题统一
    - 代码块 / 首页安装命令 / Hero 演示面板全部改为亮色
    - Logo 区汉堡按钮去掉白色浮块，回归标准线性图标
    - Hero 与快捷入口边界拉开，卡片独立成块

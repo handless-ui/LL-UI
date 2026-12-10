@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LL-UI | PullRefresh 下拉刷新</title>
+<link rel="stylesheet" href="../assets/demo.css">
+<script type="importmap">{ "imports": { "oipage/": "../../node_modules/oipage/" } }</script>
+<script type="module" src="../../src/index.js"></script>
+</head>
+<body>
+<main class="shell">
+    <header class="pagehead">
+        <div class="crumb">Feedback · PullRefresh</div>
+        <h1>PullRefresh 下拉刷新</h1>
+        <p>按住列表往下拉，超过 52px 松手就会派 refresh；组件停在刷新态，1 秒后由页面调用 end() 收起。</p>
+    </header>
+
+    <section class="panel">
+        <h2>刷新日志</h2>
+        <p class="sub">先用滚轮把列表滚到底，再滚回顶部下拉试试</p>
+        <div class="frame" data-scroll>
+            <ui-pull-refresh id="pr">
+                <div class="list">
+                    <div>08:12 · 构建通过</div>
+                    <div>09:40 · 样式回归通过</div>
+                    <div>11:06 · 文档链接检查：1 条警告</div>
+                    <div>14:18 · 打包体积 41.2KB</div>
+                    <div>16:02 · 示例页巡检通过</div>
+                    <div>18:20 · 收工</div>
+                </div>
+            </ui-pull-refresh>
+        </div>
+        <div class="readout" id="out">刷新次数 0</div>
+    </section>
+</main>
+<script type="module">
+    const pr = document.getElementById("pr");
+    const out = document.getElementById("out");
+    let n = 0;
+    pr.addEventListener("refresh", () => {
+        n += 1;
+        out.textContent = `刷新次数 ${n}，1 秒后结束`;
+        setTimeout(() => pr.end(), 1000);
+    });
+</script>
+</body>
+</html>

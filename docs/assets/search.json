@@ -1,32 +1,248 @@
 [
   {
+    "rel": "components/basic/button.html",
+    "title": "Button 按钮",
+    "desc": "Button 按钮的类型、尺寸、禁用与加载态。",
+    "section": "components"
+  },
+  {
+    "rel": "components/basic/icon.html",
+    "title": "Icon 图标",
+    "desc": "Icon 图标的内置集、自定义 path 与尺寸颜色。",
+    "section": "components"
+  },
+  {
+    "rel": "components/basic/link.html",
+    "title": "Link 链接",
+    "desc": "Link 链接的配色、下划线、禁用与外链标记。",
+    "section": "components"
+  },
+  {
+    "rel": "components/display/avatar.html",
+    "title": "Avatar 头像",
+    "desc": "Avatar 头像的图片、文字与形状用法。",
+    "section": "components"
+  },
+  {
+    "rel": "components/display/badge.html",
+    "title": "Badge 徽标",
+    "desc": "Badge 数字角标与小红点的用法。",
+    "section": "components"
+  },
+  {
+    "rel": "components/display/card.html",
+    "title": "Card 卡片",
+    "desc": "Card 卡片的标题、封面、底部操作区与整卡点击。",
+    "section": "components"
+  },
+  {
+    "rel": "components/display/collapse.html",
+    "title": "Collapse 折叠面板",
+    "desc": "Collapse 折叠面板的展开值、手风琴模式与子项用法。",
+    "section": "components"
+  },
+  {
+    "rel": "components/display/empty.html",
+    "title": "Empty 空状态",
+    "desc": "Empty 空状态的文案、尺寸与自定义插图用法。",
+    "section": "components"
+  },
+  {
+    "rel": "components/display/progress.html",
+    "title": "Progress 进度条",
+    "desc": "Progress 线性与环形进度的用法。",
+    "section": "components"
+  },
+  {
+    "rel": "components/display/skeleton.html",
+    "title": "Skeleton 骨架屏",
+    "desc": "Skeleton 骨架屏的行数、头像与动画用法。",
+    "section": "components"
+  },
+  {
+    "rel": "components/display/table.html",
+    "title": "Table 表格",
+    "desc": "Table 表格的列定义、排序、斑马纹与空数据。",
+    "section": "components"
+  },
+  {
+    "rel": "components/display/tag.html",
+    "title": "Tag 标签",
+    "desc": "Tag 标签的配色、尺寸与可关闭用法。",
+    "section": "components"
+  },
+  {
+    "rel": "components/feedback/action-sheet.html",
+    "title": "ActionSheet 动作面板",
+    "desc": "ActionSheet 的底部菜单、选项声明与取消事件。",
+    "section": "components"
+  },
+  {
+    "rel": "components/feedback/dialog.html",
+    "title": "Dialog 对话框",
+    "desc": "Dialog 对话框的属性、confirm/cancel 事件与焦点处理。",
+    "section": "components"
+  },
+  {
+    "rel": "components/feedback/loading.html",
+    "title": "Loading 加载",
+    "desc": "Loading 加载的尺寸、内联与全屏遮罩模式。",
+    "section": "components"
+  },
+  {
+    "rel": "components/feedback/notice-bar.html",
+    "title": "NoticeBar 通知栏",
+    "desc": "NoticeBar 的语义色、滚动播报与关闭。",
+    "section": "components"
+  },
+  {
     "rel": "components/feedback/popup.html",
     "title": "Popup 弹层",
-    "desc": "Popup 弹层的属性、显隐时序、内部结构与注意事项。",
+    "desc": "Popup 弹层 的属性、事件、内部结构与注意事项。",
+    "section": "components"
+  },
+  {
+    "rel": "components/feedback/pull-refresh.html",
+    "title": "PullRefresh 下拉刷新",
+    "desc": "PullRefresh 的下拉手势、刷新事件与结束方式。",
+    "section": "components"
+  },
+  {
+    "rel": "components/feedback/toast.html",
+    "title": "Toast 轻提示",
+    "desc": "Toast 轻提示的命令式调用、自动消失与类型。",
+    "section": "components"
+  },
+  {
+    "rel": "components/form/checkbox.html",
+    "title": "Checkbox 复选框",
+    "desc": "Checkbox 复选框的 on/off 语法、键盘与无障碍。",
+    "section": "components"
+  },
+  {
+    "rel": "components/form/input.html",
+    "title": "Input 输入框",
+    "desc": "Input 输入框的属性、事件与受控用法。",
+    "section": "components"
+  },
+  {
+    "rel": "components/form/radio.html",
+    "title": "Radio 单选框",
+    "desc": "Radio 单选框与 ui-radio-group 的分工、事件与受控用法。",
+    "section": "components"
+  },
+  {
+    "rel": "components/form/rate.html",
+    "title": "Rate 评分",
+    "desc": "Rate 星级评分的属性、事件与半星用法。",
+    "section": "components"
+  },
+  {
+    "rel": "components/form/select.html",
+    "title": "Select 下拉选择",
+    "desc": "Select 下拉选择框的属性、事件与键盘操作。",
+    "section": "components"
+  },
+  {
+    "rel": "components/form/slider.html",
+    "title": "Slider 滑块",
+    "desc": "Slider 滑块的属性、事件与取值规则。",
     "section": "components"
   },
   {
     "rel": "components/form/switch.html",
     "title": "Switch 开关",
-    "desc": "Switch 开关的属性、事件、内部结构与触发时机。",
+    "desc": "Switch 开关 的属性、事件、内部结构与注意事项。",
+    "section": "components"
+  },
+  {
+    "rel": "components/form/textarea.html",
+    "title": "Textarea 多行输入",
+    "desc": "Textarea 多行输入框的属性、事件与自适应高度。",
+    "section": "components"
+  },
+  {
+    "rel": "components/form/upload.html",
+    "title": "Upload 上传",
+    "desc": "Upload 的文件选择、拖拽、数量限制与文件列表。",
     "section": "components"
   },
   {
     "rel": "components/index.html",
     "title": "组件总览",
-    "desc": "LL-UI 组件清单：按表单 / 反馈 / 媒体三类归档。",
+    "desc": "LL-UI 组件清单：按基础 / 布局 / 表单 / 数据展示 / 反馈 / 导航 / 媒体七类归档，标注已实现与规划中。",
+    "section": "components"
+  },
+  {
+    "rel": "components/layout/divider.html",
+    "title": "Divider 分割线",
+    "desc": "Divider 横竖分割线与嵌入文字的用法。",
+    "section": "components"
+  },
+  {
+    "rel": "components/layout/grid.html",
+    "title": "Grid 栅格",
+    "desc": "24 栏栅格 ui-row / ui-col 的 span、offset 与 gutter。",
+    "section": "components"
+  },
+  {
+    "rel": "components/layout/space.html",
+    "title": "Space 间距",
+    "desc": "Space 用属性控制子元素之间的间距。",
+    "section": "components"
+  },
+  {
+    "rel": "components/media/image-preview.html",
+    "title": "ImagePreview 图片预览",
+    "desc": "ImagePreview 的全屏预览、翻页、滑动与关闭。",
     "section": "components"
   },
   {
     "rel": "components/media/swiper.html",
     "title": "Swiper 轮播",
-    "desc": "Swiper 轮播的属性、事件、拖拽与自动播放规则。",
+    "desc": "Swiper 轮播 的属性、事件、内部结构与注意事项。",
+    "section": "components"
+  },
+  {
+    "rel": "components/media/video.html",
+    "title": "Video 播放器",
+    "desc": "Video 的封面、比例、控制与事件转发。",
+    "section": "components"
+  },
+  {
+    "rel": "components/navigation/breadcrumb.html",
+    "title": "Breadcrumb 面包屑",
+    "desc": "Breadcrumb 的层级路径、分隔符与跳转接管。",
+    "section": "components"
+  },
+  {
+    "rel": "components/navigation/index-bar.html",
+    "title": "IndexBar 索引栏",
+    "desc": "IndexBar 的字母索引、激活键与 select 事件。",
+    "section": "components"
+  },
+  {
+    "rel": "components/navigation/pagination.html",
+    "title": "Pagination 分页",
+    "desc": "Pagination 的总数、页大小、省略号折叠与精简模式。",
+    "section": "components"
+  },
+  {
+    "rel": "components/navigation/steps.html",
+    "title": "Steps 步骤条",
+    "desc": "Steps 的当前步骤、完成态与子项声明。",
+    "section": "components"
+  },
+  {
+    "rel": "components/navigation/tabs.html",
+    "title": "Tabs 标签页",
+    "desc": "Tabs 标签页与 ui-tab 的配合、索引事件与键盘切换。",
     "section": "components"
   },
   {
     "rel": "guide/api.html",
     "title": "API 规范",
-    "desc": "LL-UI 的命名、value 语义、事件时序、样式边界与 TypeScript 现状。新增组件按这一页落地。",
+    "desc": "LL-UI 的命名、value 语义、事件、样式 token、TypeScript 与无障碍基线。新增组件按这一页落地。",
     "section": "guide"
   },
   {
@@ -44,13 +260,13 @@
   {
     "rel": "guide/usage.html",
     "title": "使用方式",
-    "desc": "LL-UI 自定义元素的属性、事件、shadow DOM 边界与布局要求。",
+    "desc": "LL-UI 自定义元素的属性、事件、shadow DOM 样式边界与布局要求。",
     "section": "guide"
   },
   {
     "rel": "index.html",
     "title": "LL-UI · 跨端的 WebComponents 组件库",
-    "desc": "LL-UI 用浏览器原生的 customElements 提供组件：没有框架、没有构建产物、没有 CSS 文件。",
+    "desc": "LL-UI 用浏览器原生的 customElements 提供组件，分七类归档，无框架、无构建产物、无 CSS 文件。",
     "section": "home"
   }
 ]

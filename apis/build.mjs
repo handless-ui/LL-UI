@@ -420,15 +420,16 @@ function build() {
   const layoutsDir = path.join(SRC, 'layouts');
   const files = walkHtml(pagesDir);
 
-  // 代码着色库：仓库里已经 vendor 了一份 docs/assets/js/vendor/shader.min.js，
-  // 只有本机装了 @oipage/shader 时才顺手同步成最新版，没装就沿用仓库里的那份。
+  // 代码着色库按文档站静态资源引用，随构建一起同步
   const shaderSrc = path.join(ROOT, 'node_modules', '@oipage', 'shader', 'dist', 'shader.min.js');
   const shaderOut = path.join(OUT, 'assets', 'js', 'vendor', 'shader.min.js');
   if (exists(shaderSrc)) {
     fs.mkdirSync(path.dirname(shaderOut), { recursive: true });
     fs.copyFileSync(shaderSrc, shaderOut);
-  } else if (!exists(shaderOut)) {
-    console.warn('未找到代码着色库（node_modules/@oipage/shader 或 vendor 副本），代码块将保持无着色状态');
+  } else if (exists(shaderOut)) {
+    console.log('未装 @oipage/shader，沿用仓库里已提交的 vendor/shader.min.js');
+  } else {
+    console.warn('缺少 @oipage/shader，且 vendor/shader.min.js 也不存在，代码块将无着色');
   }
 
   const assetVer = assetVersion();

@@ -1,0 +1,53 @@
+<!--meta {"title": "IndexBar 索引栏 · LL-UI 文档", "desc": "IndexBar 的字母索引、激活键与 select 事件。", "section": "components", "demos": true}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><span>导航</span><span class="sep">/</span><span>IndexBar 索引栏</span></div>
+<h1><em>Component</em>IndexBar 索引栏</h1>
+<p class="lede">通讯录右侧的字母条：点一个键，浮出大号提示并派 <code>select</code>，滚到哪一段由你决定。</p>
+<div class="badges"><span class="badge">v0.2.0</span><span class="badge hi">keys</span><span class="badge">select 事件</span><span class="badge">浮出气泡</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">点右侧字母，观察浮出的提示</span></div>
+  <div class="demo-body" data-demo="index-bar"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-index-bar keys="A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z,#"&gt;
+    &lt;div class="contacts"&gt;……联系人列表……&lt;/div&gt;
+&lt;/ui-index-bar&gt;</pre></div>
+</div>
+  <div class="code" style="margin-top:14px">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>bar.addEventListener("select", (e) =&gt; {
+    const target = document.querySelector("[data-letter=\"" + e.detail.key + "\"]");
+    target &amp;&amp; target.scrollIntoView({ block: "start", behavior: "smooth" });
+});</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+  <tbody><tr><td>keys</td><td><code>string</code></td><td>A–Z + #</td><td>逗号分隔的索引键；只给用得到的几个也行。</td></tr><tr><td>value</td><td><code>string</code></td><td>—</td><td>当前激活键，对应按钮会填成实心。</td></tr><tr><td>disabled</td><td>布尔属性</td><td>—</td><td>禁用整条索引。</td></tr><tr><td>select</td><td><code>CustomEvent</code></td><td>—</td><td>点键时派发，<code>detail = { value, key, index }</code>。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul>
+    <li><b>索引条不滚动内容</b>：组件只负责"选中哪个键"，滚动、分组、吸顶都交给业务列表。</li>
+    <li><b>键太多会内部滚动</b>：超出高度时索引条自己滚，但仍保持纵向居中。</li>
+    <li><b>浮动提示是给触摸的</b>：键盘用户看到的是焦点环和 <code>aria-current</code>，不依赖那个气泡。</li>
+  </ul>
+</div>
+</section>
+
+{{componentPager}}

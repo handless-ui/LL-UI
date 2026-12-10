@@ -1,0 +1,64 @@
+<!--meta {"title": "Table 表格 · LL-UI 文档", "desc": "Table 表格的列定义、排序、斑马纹与空数据。", "section": "components", "demos": true}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><span>数据展示</span><span class="sep">/</span><span>Table 表格</span></div>
+<h1><em>Component</em>Table 表格</h1>
+<p class="lede">数据驱动的轻量表格：<code>columns</code> 定列，<code>rows</code> 给数据，只做渲染与前端排序，不做虚拟滚动。单元格一律按纯文本写入。</p>
+<div class="badges"><span class="badge">v0.2.0</span><span class="badge hi">columns + rows</span><span class="badge">sortable</span><span class="badge">sort 事件</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">真实自定义元素 · 真实 src</span></div>
+  <div class="demo-body" data-demo="table"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-table bordered striped sortable max-height="280"&gt;&lt;/ui-table&gt;</pre></div>
+</div>
+  <div class="code" style="margin-top:14px">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>const table = document.querySelector("ui-table");
+
+table.columns = [
+    { key: "name", title: "姓名", width: "26%" },
+    { key: "role", title: "角色" },
+    { key: "score", title: "评分", type: "number" },
+    { key: "status", title: "状态", formatter: (row, v) =&gt; v === "on" ? "在职" : "离职" }
+];
+
+table.rows = [
+    { name: "林可", role: "设计", score: 92, status: "on" },
+    { name: "周野", role: "前端", score: 88, status: "off" }
+];
+
+table.addEventListener("sort", (event) =&gt; {
+    console.log(event.detail);   <span class="c">// { key: "score", order: "desc" }</span>
+});</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+  <tbody><tr><td>columns</td><td><code>TableColumn[]</code> / JSON</td><td><code>[]</code></td><td>property 给数组；也可以写成 <code>columns</code> 属性传 JSON，方便纯声明式使用。</td></tr><tr><td>rows</td><td><code>object[]</code> / JSON</td><td><code>[]</code></td><td>property 给数组，按 <code>columns</code> 的 <code>key</code> 取值；同样支持 <code>rows</code> 属性传 JSON。</td></tr><tr><td>striped</td><td>布尔属性</td><td>—</td><td>斑马纹。</td></tr><tr><td>bordered</td><td>布尔属性</td><td>—</td><td>外框与圆角。</td></tr><tr><td>compact</td><td>布尔属性</td><td>—</td><td>紧凑行高。</td></tr><tr><td>sticky-header</td><td>布尔属性</td><td>—</td><td>表头吸顶，配合 <code>max-height</code> 使用。</td></tr><tr><td>max-height</td><td><code>number</code></td><td>—</td><td>表体最大高度（px），超出后内部滚动。</td></tr><tr><td>empty</td><td><code>string</code></td><td><code>"暂无数据"</code></td><td>空数据时的占位文案。</td></tr><tr><td>loading</td><td>布尔属性</td><td>—</td><td>降低表体不透明度并显示「加载中…」。</td></tr><tr><td>sortable</td><td>布尔属性</td><td>—</td><td>表头可点击排序；数字列按数值比较。</td></tr><tr><td>sort-key / sort-order</td><td><code>string</code></td><td>—</td><td>当前排序字段与方向（asc / desc），可由外部写入做预排序。</td></tr><tr><td>sort</td><td><code>CustomEvent</code></td><td>—</td><td>点表头时派发，<code>detail = { key, order }</code>。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul>
+    <li><b>数组走 property，JSON 走 attribute</b>：<code>columns</code> / <code>rows</code> 首选给数组；纯 HTML 场景可以把 JSON 序列化进同名属性。注意要在组件注册后再赋 property，否则赋值会落在未升级的节点上。</li>
+    <li><b>formatter 只返回文本</b>：组件用 <code>textContent</code> 落格，不接受 HTML 字符串，避免注入；要放按钮请自己在上层拼。</li>
+    <li><b>排序是前端排序</b>：只在已加载的 <code>rows</code> 上比较，不做远程请求；<code>sort</code> 事件把状态交给你，需要服务端排序时自己接。</li>
+  </ul>
+</div>
+</section>
+
+{{componentPager}}

@@ -1,0 +1,53 @@
+<!--meta {"title": "Badge 徽标 · LL-UI 文档", "desc": "Badge 数字角标与小红点的用法。", "section": "components", "demos": true}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><span>数据展示</span><span class="sep">/</span><span>Badge 徽标</span></div>
+<h1><em>Component</em>Badge 徽标</h1>
+<p class="lede">把子元素包起来，右上角自动挂一个角标。<code>value</code> 就是这个数字，超过 <code>max</code> 显示成 <code>99+</code>，写 <code>dot</code> 就变成小红点。</p>
+<div class="badges"><span class="badge">v0.2.0</span><span class="badge hi">value: number</span><span class="badge">shadow DOM</span><span class="badge">dot / count</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">真实自定义元素 · 真实 src</span></div>
+  <div class="demo-body" data-demo="badge"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-badge value="3"&gt;&lt;ui-button&gt;消息&lt;/ui-button&gt;&lt;/ui-badge&gt;
+&lt;ui-badge value="128" max="99"&gt;&lt;ui-button&gt;通知&lt;/ui-button&gt;&lt;/ui-badge&gt;
+&lt;ui-badge dot&gt;&lt;ui-button&gt;有新版本&lt;/ui-button&gt;&lt;/ui-badge&gt;</pre></div>
+</div>
+  <div class="code" style="margin-top:14px">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>const badge = document.querySelector("ui-badge");
+
+badge.value = 0;      <span class="c">// 0 就整体隐藏，不用再补 CSS</span>
+badge.setAttribute("dot", "");</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+  <tbody><tr><td>value</td><td><code>number</code></td><td><code>0</code></td><td>角标数字；为 0 时不显示。</td></tr><tr><td>max</td><td><code>number</code></td><td><code>99</code></td><td>上限，超出显示成 <code>max+</code>。</td></tr><tr><td>dot</td><td>布尔属性</td><td>—</td><td>小红点模式，不显示数字。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul>
+    <li><b>只是一个包裹层</b>：子元素排版完全不受影响，角标绝对定位在右上角。</li>
+    <li><b>没有事件</b>：角标不可点，点击永远落在里面那个子元素上。</li>
+    <li><b>数字是数字</b>：<code>value</code> 走数字语义，写 <code>value="03"</code> 会变成 3。</li>
+  </ul>
+</div>
+</section>
+
+{{componentPager}}

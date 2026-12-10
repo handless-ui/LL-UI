@@ -9,4 +9,16 @@ v0.2.0:
     date:
     changes:
       - 优化改造
-        1、新增对TypeScript项目的支持
+        1、新增 TypeScript 声明（src/index.d.ts）
+        2、统一 value / input / change 状态与事件规范
+        3、抽取 src/shared 公共层
+        4、修复 Switch 关闭态、Popup 首屏闪现
+        5、文档站改为亮色主题，支持 PC / Pad / 手机
+      - 新增组件
+        1、基础：Button、Icon、Link
+        2、布局：Space、Divider、Grid
+        3、表单：Input、Textarea、Select、Checkbox、Radio、Slider、Rate、Upload
+        4、数据展示：Avatar、Tag、Badge、Card、Collapse、Empty、Progress、Skeleton、Table
+        5、反馈：Dialog、Toast、Loading、ActionSheet、NoticeBar、PullRefresh
+        6、导航：Tabs、Breadcrumb、Pagination、Steps、IndexBar
+        7、媒体：ImagePreview、Video

@@ -1,0 +1,57 @@
+<!--meta {"title": "ImagePreview 图片预览 · LL-UI 文档", "desc": "ImagePreview 的全屏预览、翻页、滑动与关闭。", "section": "components", "demos": true}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><span>媒体</span><span class="sep">/</span><span>ImagePreview 图片预览</span></div>
+<h1><em>Component</em>ImagePreview 图片预览</h1>
+<p class="lede">全屏看图：左右按钮、键盘方向键、手指横滑都能翻页，点空白或 Esc 关闭。图片地址走 <code>images</code> property，位置走 <code>value</code>。</p>
+<div class="badges"><span class="badge">v0.2.0</span><span class="badge hi">images</span><span class="badge">swipe</span><span class="badge">Esc / 焦点归还</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">点缩略图打开，方向键 / 横滑翻页</span></div>
+  <div class="demo-body" data-demo="image-preview"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-image-preview id="preview"&gt;&lt;/ui-image-preview&gt;</pre></div>
+</div>
+  <div class="code" style="margin-top:14px">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>preview.images = [
+    { src: "/photos/1.jpg", alt: "封面" },
+    { src: "/photos/2.jpg", alt: "细节" }
+];
+
+<span class="c">// 从第 2 张打开</span>
+preview.show(1);
+
+preview.addEventListener("change", (e) =&gt; console.log(e.detail.index, e.detail.count));
+preview.addEventListener("close", () =&gt; console.log("关了"));</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+  <tbody><tr><td>value</td><td><code>number</code></td><td><code>0</code></td><td>当前图片索引（0 基）。</td></tr><tr><td>open</td><td>布尔属性</td><td>—</td><td>是否处于预览中；打开时会记住并归还焦点。</td></tr><tr><td>src</td><td><code>string</code></td><td>—</td><td>单图快捷入口，等价于 <code>images = [{ src }]</code>。</td></tr><tr><td>images</td><td><code>(string | {src,alt})[]</code></td><td><code>[]</code></td><td>property，图片列表；alt 会显示成底部说明。</td></tr><tr><td>show(index?) / close()</td><td>方法</td><td>—</td><td>一步打开（可带索引）/ 关闭。注意 <code>open</code> 是布尔属性，所以方法名不能叫 open。</td></tr><tr><td>input / change</td><td><code>CustomEvent</code></td><td>—</td><td>翻页时同时派发，<code>detail = { value, index, count }</code>。</td></tr><tr><td>close</td><td><code>CustomEvent</code></td><td>—</td><td>关闭时派发，<code>detail = { value: "off" }</code>。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul>
+    <li><b>翻页是循环的</b>：第一张再往前会跳到末张，反之亦然；只有一张时按钮自动隐藏。</li>
+    <li><b>不改页面滚动</b>：预览层是自己 fixed 铺满，打开时不锁 body 滚动；需要锁就自己加。</li>
+    <li><b>图片只做展示</b>：没有缩放、旋转、下载这些工具条，它们属于业务层。</li>
+  </ul>
+</div>
+</section>
+
+{{componentPager}}

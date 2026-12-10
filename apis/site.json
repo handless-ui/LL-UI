@@ -2,7 +2,7 @@
   "name": "LL-UI",
   "activeClass": "on",
   "toc": false,
-  "version": "0.2.0-alpha.0",
+  "version": "0.2.0",
   "license": "MIT",
   "repo": "https://github.com/handless-ui/LL-UI",
   "npm": "https://www.npmjs.com/package/ll-ui"

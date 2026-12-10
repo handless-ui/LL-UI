@@ -1,18 +1,26 @@
 <!--meta {"title": "更新日志 · LL-UI 文档", "desc": "ll-ui 已发布版本的变更记录。", "section": "guide", "demos": false}-->
 <div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><span>指南</span><span class="sep">/</span><span>更新日志</span></div>
-<h1><em>Guide 04</em>更新日志</h1>
+<h1><em>Guide 03</em>更新日志</h1>
 <p class="lede">版本记录，按时间倒序。</p>
 </div>
 
 <div class="log">
   <div class="log-item">
-    <div class="log-head"><span class="v">v0.2.0</span><span class="rel-status draft">开发中</span></div>
+    <div class="log-head"><span class="v">v0.2.0</span><span class="rel-status draft">待发布</span></div>
     <ul>
-      <li>新增对 TypeScript 项目的支持，为组件补 <code>index.d.ts</code> 声明文件。</li>
+      <li><b>优化改造</b>：新增 TypeScript 支持，统一 value / input / change 状态与事件规范，修复 Switch、Popup 等细节，抽取 <code>src/shared</code> 公共层；文档站改为亮色主题，支持 PC / Pad / 手机，代码块使用 <code>@oipage/shader</code>。</li>
+      <li><b>新增组件（3 → 39）</b><br>
+        基础：Button、Icon、Link<br>
+        布局：Space、Divider、Grid<br>
+        表单：Input、Textarea、Select、Checkbox、Radio、Slider、Rate、Upload<br>
+        数据展示：Avatar、Tag、Badge、Card、Collapse、Empty、Progress、Skeleton、Table<br>
+        反馈：Dialog、Toast、Loading、ActionSheet、NoticeBar、PullRefresh<br>
+        导航：Tabs、Breadcrumb、Pagination、Steps、IndexBar<br>
+        媒体：ImagePreview、Video</li>
     </ul>
   </div>
   <div class="log-item">
-    <div class="log-head"><span class="v">v0.1.0</span><span class="rel-status released">已发布</span><span class="d">2025-02-18</span></div>
+    <div class="log-head"><span class="v">v0.1.0</span><span class="rel-status released">已发布</span></div>
     <ul>
       <li>初始版本，发布三个自定义元素：<b>ui-switch</b>、<b>ui-popup</b>、<b>ui-swiper</b>。</li>
       <li>组件样式全部写在 JS 里，通过 shadow DOM 隔离，包内没有 CSS 文件。</li>
@@ -23,5 +31,5 @@
 
 <nav class="pager">
 <a href="{{base}}guide/api.html"><span class="dir">← 上一页</span><span class="name">API 规范</span></a>
-<a class="next" href="{{base}}components/form/switch.html"><span class="dir">下一页 →</span><span class="name">Switch 开关</span></a>
+<a class="next" href="{{base}}components/basic/button.html"><span class="dir">下一页 →</span><span class="name">Button 按钮</span></a>
   </nav>

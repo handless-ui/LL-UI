@@ -1,5 +1,6 @@
 import { setStyle } from "oipage/web/style/index.js";
 import { animation } from "oipage/web/animation/index.js";
+import { reflect } from "../shared/index.js";
 
 export default class Swiper extends HTMLElement {
 
@@ -168,3 +169,6 @@ export default class Swiper extends HTMLElement {
     }
 
 }
+
+// swiper.value = 2 等价于 setAttribute("value", "2")
+reflect(Swiper.prototype, [["value", "index"]]);

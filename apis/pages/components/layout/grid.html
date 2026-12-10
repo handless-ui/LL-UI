@@ -1,0 +1,59 @@
+<!--meta {"title": "Grid 栅格 · LL-UI 文档", "desc": "24 栏栅格 ui-row / ui-col 的 span、offset 与 gutter。", "section": "components", "demos": true}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><span>布局</span><span class="sep">/</span><span>Grid 栅格</span></div>
+<h1><em>Component</em>Grid 栅格</h1>
+<p class="lede">24 栏栅格拆成两个标签：<code>ui-row</code> 管一行，<code>ui-col</code> 管自己占几栏。宽度全是百分比算的，容器缩放时不会错位。</p>
+<div class="badges"><span class="badge">v0.2.0</span><span class="badge hi">span 1–24</span><span class="badge">offset</span><span class="badge">gutter</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">真实自定义元素 · 真实 src</span></div>
+  <div class="demo-body" data-demo="grid"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-row gutter="16"&gt;
+  &lt;ui-col span="8"&gt;三分之一&lt;/ui-col&gt;
+  &lt;ui-col span="8"&gt;三分之一&lt;/ui-col&gt;
+  &lt;ui-col span="8"&gt;三分之一&lt;/ui-col&gt;
+&lt;/ui-row&gt;
+
+&lt;ui-row gutter="12"&gt;
+  &lt;ui-col span="6" offset="2"&gt;从第 3 栏开始&lt;/ui-col&gt;
+  &lt;ui-col span="16"&gt;后面 16 栏&lt;/ui-col&gt;
+&lt;/ui-row&gt;</pre></div>
+</div>
+  <div class="code" style="margin-top:14px">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>const col = document.querySelector("ui-col");
+col.span = 12;            <span class="c">// 改宽度，百分比自动重算</span>
+col.offset = 4;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+  <tbody><tr><td>ui-row · gutter</td><td><code>number</code></td><td><code>0</code></td><td>列间距（px）；靠负 margin + 列内 padding 实现，两端不会多出空白。</td></tr><tr><td>ui-row · justify</td><td><code>string</code></td><td><code>flex-start</code></td><td>start / center / end / between / around。</td></tr><tr><td>ui-row · align</td><td><code>string</code></td><td><code>stretch</code></td><td>start / center / end / stretch。</td></tr><tr><td>ui-col · span</td><td><code>number</code></td><td><code>24</code></td><td>占几栏，1–24；越界会被夹回。</td></tr><tr><td>ui-col · offset</td><td><code>number</code></td><td><code>0</code></td><td>左侧留空几栏，0–23。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul>
+    <li><b>ui-col 必须放 ui-row 里</b>：gutter 是通过 CSS 变量从行传给列的，脱离父级就没有间距。</li>
+    <li><b>没有断点属性</b>：这是 WebComponents，断点交给宿主的媒体查询，栅格只负责「这一次宽度下的比例」。</li>
+    <li><b>一行可以换行</b>：列加起来超过 24 会自动折到下一行，不用另外开一个 row。</li>
+  </ul>
+</div>
+</section>
+
+{{componentPager}}

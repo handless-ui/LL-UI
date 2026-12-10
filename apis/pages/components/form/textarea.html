@@ -1,0 +1,60 @@
+<!--meta {"title": "Textarea 多行输入 · LL-UI 文档", "desc": "Textarea 多行输入框的属性、事件与自适应高度。", "section": "components", "demos": true}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><span>表单</span><span class="sep">/</span><span>Textarea 多行输入</span></div>
+<h1><em>Component</em>Textarea 多行输入</h1>
+<p class="lede">和 Input 同一层封装，里面换成原生 <code>&lt;textarea&gt;</code>。加一个 <code>autosize</code> 就跟着内容长高，不加就留给用户自己拖右下角。</p>
+<div class="badges"><span class="badge">v0.2.0</span><span class="badge hi">value: string</span><span class="badge">shadow DOM</span><span class="badge">autosize</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">真实自定义元素 · 真实 src</span></div>
+  <div class="demo-body" data-demo="textarea"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-textarea placeholder="写点什么" rows="4"&gt;&lt;/ui-textarea&gt;
+&lt;ui-textarea autosize maxlength="200"&gt;&lt;/ui-textarea&gt;
+&lt;ui-textarea value="只读内容" readonly&gt;&lt;/ui-textarea&gt;</pre></div>
+</div>
+  <div class="code" style="margin-top:14px">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>const ta = document.querySelector("ui-textarea");
+
+ta.addEventListener("input", e =&gt; {
+  console.log(e.detail.value.length, ta.length);   <span class="c">// 两个都拿得到字数</span>
+});
+
+<span class="c">// 外部设值只同步界面，不会回派事件</span>
+ta.setAttribute("value", "改成这一段");
+ta.focus();
+ta.select();</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+  <tbody><tr><td>value</td><td><code>string</code></td><td><code>""</code></td><td>当前值，换行原样保留。</td></tr><tr><td>placeholder</td><td><code>string</code></td><td><code>""</code></td><td>占位文字。</td></tr><tr><td>rows</td><td><code>number</code></td><td><code>3</code></td><td>初始行数，直通原生。</td></tr><tr><td>maxlength</td><td><code>number</code></td><td>—</td><td>最大长度，直通原生。</td></tr><tr><td>autosize</td><td>布尔属性</td><td>—</td><td>随内容自动长高（最高 320px），此时禁止手动拖拽。</td></tr><tr><td>readonly</td><td>布尔属性</td><td>—</td><td>只读，可聚焦可选中。</td></tr><tr><td>disabled</td><td>布尔属性</td><td>—</td><td>禁用，整体降透明度。</td></tr><tr><td>length</td><td><code>number</code>（只读属性）</td><td>—</td><td>当前字符数，方便做「已输入 n / 200」。</td></tr><tr><td>input / change</td><td><code>CustomEvent</code></td><td>—</td><td>值变化时同时派发，<code>detail.value</code> 为最新值。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul>
+    <li><b>没有自动高度上限</b>：<code>autosize</code> 到 320px 就停，再多内部滚动；要更高就自己给宿主写 <code>height</code>。</li>
+    <li><b>换行不折叠</b>：<code>value</code> 里的 <code>\n</code> 原样保留，事件拿到的是同一份字符串。</li>
+    <li><b>不会回声</b>：<code>setAttribute("value", ...)</code> 只改界面不派发，受控写法安全。</li>
+    <li><b>焦点在内部原生控件上</b>：宿主本身不聚焦，聚焦环画在容器上。</li>
+  </ul>
+</div>
+</section>
+
+{{componentPager}}

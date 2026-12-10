@@ -1,0 +1,54 @@
+<!--meta {"title": "Link 链接 · LL-UI 文档", "desc": "Link 链接的配色、下划线、禁用与外链标记。", "section": "components", "demos": true}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><span>基础</span><span class="sep">/</span><span>Link 链接</span></div>
+<h1><em>Component</em>Link 链接</h1>
+<p class="lede">包一层原生 <code>&lt;a&gt;</code>，补齐 LL-UI 的配色、下划线、禁用与「外链 ↗」标记。跳转体检、右键、<kbd>⌘</kbd>+点击全都交给浏览器。</p>
+<div class="badges"><span class="badge">v0.2.0</span><span class="badge hi">href / target</span><span class="badge">原生 a</span><span class="badge">disabled</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">真实自定义元素 · 真实 src</span></div>
+  <div class="demo-body" data-demo="link"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-link href="#usage"&gt;跳到本页用法&lt;/ui-link&gt;
+&lt;ui-link href="https://example.com" target="_blank"&gt;外部文档&lt;/ui-link&gt;
+&lt;ui-link href="#usage" type="muted" underline&gt;查看订单&lt;/ui-link&gt;
+&lt;ui-link href="#usage" disabled&gt;账单（已禁用）&lt;/ui-link&gt;</pre></div>
+</div>
+  <div class="code" style="margin-top:14px">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>const a = document.querySelector("ui-link");
+a.href = "/dashboard";    <span class="c">// 换地址，界面跟着走</span>
+a.disabled = true;        <span class="c">// 禁用后不跳转、不可聚焦</span></pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+  <tbody><tr><td>href</td><td><code>string</code></td><td><code>""</code></td><td>目标地址；为空时只是一段文字，不可跳转。</td></tr><tr><td>target</td><td><code>string</code></td><td><code>""</code></td><td>直通原生；<code>_blank</code> 时自动补 <code>rel="noopener noreferrer"</code>。</td></tr><tr><td>type</td><td><code>string</code></td><td><code>"primary"</code></td><td>primary / muted / danger。</td></tr><tr><td>underline</td><td>布尔属性</td><td>—</td><td>常驻下划线，悬停时颜色加深。</td></tr><tr><td>disabled</td><td>布尔属性</td><td>—</td><td>不跳转、置灰、<code>tabindex=-1</code>。</td></tr><tr><td>external</td><td>布尔属性</td><td>自动判断</td><td>带 ↗ 标记；默认 <code>target=_blank</code> 或 http(s) 链接时出现，写 <code>external="false"</code> 可关掉。</td></tr><tr><td>click</td><td>原生事件</td><td>—</td><td>由内部原生 <code>&lt;a&gt;</code> 触发，禁用时被拦下。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul>
+    <li><b>点击是真链接</b>：不是 <code>click</code> + <code>location.href</code>，所以「右键新窗口」「⌘/Ctrl + 点击」都是原生行为。</li>
+    <li><b>禁用是「假链接」</b>：属性还在，但 click 被 <code>preventDefault</code> 拦下，无障碍上读作不可用。</li>
+    <li><b>外链标记可关</b>：内链写 <code>external</code> 也能手动加 ↗，反之亦可关。</li>
+    <li><b>字号继承</b>：不设字号，跟着所在段落走，适合夹在正文里。</li>
+  </ul>
+</div>
+</section>
+
+{{componentPager}}

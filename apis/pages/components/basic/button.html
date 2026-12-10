@@ -1,0 +1,63 @@
+<!--meta {"title": "Button 按钮 · LL-UI 文档", "desc": "Button 按钮的类型、尺寸、禁用与加载态。", "section": "components", "demos": true}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><span>基础</span><span class="sep">/</span><span>Button 按钮</span></div>
+<h1><em>Component</em>Button 按钮</h1>
+<p class="lede">按钮是唯一一个<b>没有 value</b> 的组件：它不承载状态，只承载一次点击。内部是一个真正的原生 <code>&lt;button&gt;</code>，所以回车、空格、焦点环都是浏览器给的。</p>
+<div class="badges"><span class="badge">v0.2.0</span><span class="badge hi">shadow DOM</span><span class="badge">slot</span><span class="badge">a11y ready</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">真实自定义元素 · 真实 src</span></div>
+  <div class="demo-body" data-demo="button"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-button&gt;默认&lt;/ui-button&gt;
+&lt;ui-button type="primary"&gt;主要&lt;/ui-button&gt;
+&lt;ui-button type="ghost"&gt;次要&lt;/ui-button&gt;
+&lt;ui-button type="danger" size="small"&gt;删除&lt;/ui-button&gt;
+
+&lt;ui-button type="primary" loading&gt;提交中&lt;/ui-button&gt;
+&lt;ui-button type="primary" disabled&gt;已禁用&lt;/ui-button&gt;
+&lt;ui-button type="primary" block&gt;占满一行&lt;/ui-button&gt;</pre></div>
+</div>
+  <p style="margin-top:14px">点击、禁用与加载态全部走原生 button 的语义——宿主直接监听 <code>click</code> 即可：</p>
+  <div class="code">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>const btn = document.querySelector("ui-button");
+btn.addEventListener("click", () =&gt; console.log("clicked"));
+
+btn.setAttribute("loading", "");   <span class="c">// 进入加载态，点击被拦下</span>
+btn.removeAttribute("loading");    <span class="c">// 回到可点状态</span>
+
+btn.focus();                       <span class="c">// 焦点转到内部原生按钮</span></pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+  <tbody><tr><td>type</td><td><code>"default" | "primary" | "ghost" | "danger"</code></td><td><code>"default"</code></td><td>视觉类型。样式由 <code>:host([type])</code> 选择器接管，改属性即时生效。</td></tr><tr><td>size</td><td><code>"small" | "medium" | "large"</code></td><td><code>"medium"</code></td><td>高度 32 / 40 / 48，字号同步变化。</td></tr><tr><td>block</td><td>布尔属性</td><td>—</td><td>宽度占满容器。</td></tr><tr><td>disabled</td><td>布尔属性</td><td>—</td><td>禁用。<b>点击会被拦在宿主边界上</b>，宿主的监听也收不到。</td></tr><tr><td>loading</td><td>布尔属性</td><td>—</td><td>显示转圈，行为与禁用一致。</td></tr><tr><td>click</td><td>原生事件</td><td>—</td><td>没有自定义事件，也没有 value。</td></tr><tr><td>focus() / blur()</td><td>方法</td><td>—</td><td>把焦点交给内部原生按钮。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul>
+    <li><b>为什么没有 value</b>：按钮不承载状态，按规范它不进入 value 体系，也不派发 <code>input</code> / <code>change</code>。需要「按下 / 弹起」这类状态，请自己用 <code>mousedown</code> 或 <code>data-*</code> 管。</li>
+    <li><b>禁用是真的拦下来</b>：内部按钮设了 disabled，宿主层还加了 <code>click</code> 捕获拦截，所以既不会触发你的监听，也不会冒泡到外层。这是有意的——避免"看起来禁用、实际还能提交"。</li>
+    <li><b>内容用 slot</b>：按钮文字、图标都写在标签里，Shadow DOM 里只有一个 <code>&lt;slot&gt;</code>，文字样式归你。</li>
+    <li><b>无障碍直接可用</b>：原生 <code>&lt;button&gt;</code> 带来 <code>Enter</code> / <code>Space</code> 触发、焦点环和读屏语义，不用额外补 <code>role</code>。</li>
+  </ul>
+</div>
+</section>
+
+{{componentPager}}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LL-UI | Upload 上传</title>
+<link rel="stylesheet" href="../assets/demo.css">
+<script type="importmap">{ "imports": { "oipage/": "../../node_modules/oipage/" } }</script>
+<script type="module" src="../../src/index.js"></script>
+</head>
+<body>
+<main class="shell">
+    <header class="pagehead">
+        <div class="crumb">Form · Upload</div>
+        <h1>Upload 上传</h1>
+        <p>点击或把文件拖进虚线框。组件只负责选文件，把 File 交给你；上传请求由页面自己发。</p>
+    </header>
+
+    <section class="panel">
+        <h2>选择附件</h2>
+        <p class="sub">accept="image/*,.pdf" · multiple · max-count="3"</p>
+        <ui-upload id="up" accept="image/*,.pdf" multiple max-count="3"></ui-upload>
+        <div class="readout" id="out">已选 0 个</div>
+        <div class="row" style="margin-top:14px">
+            <button class="mock-btn ghost" id="clear">清空</button>
+        </div>
+    </section>
+</main>
+<script type="module">
+    const up = document.getElementById("up");
+    const out = document.getElementById("out");
+    const paint = () => {
+        const files = up.files;
+        out.textContent = files.length ? files.map(f => f.name + " · " + Math.ceil(f.size / 1024) + "KB").join(" ／ ") : "已选 0 个";
+    };
+    up.addEventListener("select", paint);
+    up.addEventListener("remove", paint);
+    document.getElementById("clear").onclick = () => { up.clear(); paint(); };
+</script>
+</body>
+</html>

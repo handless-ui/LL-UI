@@ -1,0 +1,56 @@
+<!--meta {"title": "Rate 评分 · LL-UI 文档", "desc": "Rate 星级评分的属性、事件与半星用法。", "section": "components", "demos": true}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><span>表单</span><span class="sep">/</span><span>Rate 评分</span></div>
+<h1><em>Component</em>Rate 评分</h1>
+<p class="lede">一排星星，悬停先给预览、点击才落定。加 <code>allow-half</code> 就是半星，加 <code>readonly</code> 就只剩展示。</p>
+<div class="badges"><span class="badge">v0.2.0</span><span class="badge hi">value: number</span><span class="badge">shadow DOM</span><span class="badge">键盘可操作</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">真实自定义元素 · 真实 src</span></div>
+  <div class="demo-body" data-demo="rate"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-rate value="4"&gt;&lt;/ui-rate&gt;
+&lt;ui-rate value="3.5" allow-half count="5"&gt;&lt;/ui-rate&gt;
+&lt;ui-rate value="4.5" readonly&gt;&lt;/ui-rate&gt;</pre></div>
+</div>
+  <div class="code" style="margin-top:14px">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>const rate = document.querySelector("ui-rate");
+
+rate.addEventListener("change", e =&gt; console.log(e.detail.value));   <span class="c">// "4"、"4.5"…</span>
+
+rate.value = 2.5;        <span class="c">// 数字 property，写回属性的仍是字符串</span>
+rate.setAttribute("count", "10");   <span class="c">// 换星星数量</span></pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+  <tbody><tr><td>value</td><td><code>number</code></td><td><code>0</code></td><td>当前分值，可以是小数（<code>allow-half</code> 时为 0.5 的倍数）。</td></tr><tr><td>count</td><td><code>number</code></td><td><code>5</code></td><td>星星总数。</td></tr><tr><td>size</td><td><code>number</code></td><td><code>26</code></td><td>单颗星边长（px）。</td></tr><tr><td>allow-half</td><td>布尔属性</td><td>—</td><td>允许半星：点左半边取 .5。</td></tr><tr><td>readonly</td><td>布尔属性</td><td>—</td><td>只展示，不响应鼠标与键盘。</td></tr><tr><td>disabled</td><td>布尔属性</td><td>—</td><td>禁用，星星变灰。</td></tr><tr><td>input / change</td><td><code>CustomEvent</code></td><td>—</td><td>分值变化时同时派发，<code>detail.value</code> 为数字字符串。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul>
+    <li><b>悬停只在预览</b>：<code>pointermove</code> 只改界面不发事件，松手前事件不会响，避免宿主收到一堆中间值。</li>
+    <li><b>键盘也能打分</b>：焦点在宿主上，←、→ 走 0.5 或 1，Home / End 跳到 0 与满分。</li>
+    <li><b>没有 icon 属性</b>：星星是内联 SVG，想换图形就改组件里的 <code>STAR</code> 常量，不通过属性暴露。</li>
+    <li><b>支持 0 分</b>：<code>value="0"</code> 是合法状态，与「没打分」在语义上由宿主自己区分。</li>
+  </ul>
+</div>
+</section>
+
+{{componentPager}}

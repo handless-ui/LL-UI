@@ -5,11 +5,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Switch 开关 · LL-UI 文档</title>
-<meta name="description" content="Switch 开关的属性、事件、内部结构与触发时机。">
+<meta name="description" content="Switch 开关 的属性、事件、内部结构与注意事项。">
 
 
-<link rel="stylesheet" href="../../assets/css/docs.css?v=7ea132e0">
-<link rel="stylesheet" href="../../assets/css/premium.css?v=7ea132e0">
+<link rel="stylesheet" href="../../assets/css/docs.css?v=c0d30d49">
+<link rel="stylesheet" href="../../assets/css/premium.css?v=c0d30d49">
 <link rel="icon" href="../../assets/img/logo-mark.svg" type="image/svg+xml">
 </head>
 <body class="nd" data-base="../../">
@@ -36,7 +36,7 @@
     </div>
     <div class="rail-foot">
       <a class="rail-gh" href="https://github.com/handless-ui/LL-UI" target="_blank" rel="noopener" title="GitHub 仓库"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4 3 10l4 6M13 4l4 6-4 6"/></svg></a>
-      <span class="rail-ver">v0.1.0</span>
+      <span class="rail-ver">v0.2.0</span>
     </div>
   </aside>
 
@@ -68,7 +68,7 @@
       <div class="drawer-tree-title">文档目录</div>
       <aside class="tree">
     <div class="group">开始</div><a href="../../index.html" class=""><span class="n">00</span>概览</a><a href="../../guide/installation.html" class=""><span class="n">01</span>安装与引入</a><a href="../../guide/usage.html" class=""><span class="n">02</span>使用方式</a><a href="../../guide/api.html" class=""><span class="n">03</span>API 规范</a><a href="../../guide/changelog.html" class=""><span class="n">04</span>更新日志</a>
-    <div class="group">组件</div><a href="../../components/index.html"><span class="n">00</span>组件总览</a><div class="group sub">表单</div><a href="../../components/form/switch.html" class="on"><span class="n">01</span>Switch 开关</a><div class="group sub">反馈</div><a href="../../components/feedback/popup.html"><span class="n">01</span>Popup 弹层</a><div class="group sub">媒体</div><a href="../../components/media/swiper.html"><span class="n">01</span>Swiper 轮播</a>
+    <div class="group">组件</div><a href="../../components/index.html"><span class="n">00</span>组件总览</a><div class="group sub">基础</div><a href="../../components/basic/button.html"><span class="n">01</span>Button 按钮</a><a href="../../components/basic/icon.html"><span class="n">02</span>Icon 图标</a><a href="../../components/basic/link.html"><span class="n">03</span>Link 链接</a><div class="group sub">布局</div><a href="../../components/layout/space.html"><span class="n">01</span>Space 间距</a><a href="../../components/layout/divider.html"><span class="n">02</span>Divider 分割线</a><a href="../../components/layout/grid.html"><span class="n">03</span>Grid 栅格</a><div class="group sub">表单</div><a href="../../components/form/switch.html" class="on"><span class="n">01</span>Switch 开关</a><a href="../../components/form/input.html"><span class="n">02</span>Input 输入框</a><a href="../../components/form/textarea.html"><span class="n">03</span>Textarea 多行输入</a><a href="../../components/form/select.html"><span class="n">04</span>Select 下拉选择</a><a href="../../components/form/checkbox.html"><span class="n">05</span>Checkbox 复选框</a><a href="../../components/form/radio.html"><span class="n">06</span>Radio 单选框</a><a href="../../components/form/slider.html"><span class="n">07</span>Slider 滑块</a><a href="../../components/form/rate.html"><span class="n">08</span>Rate 评分</a><a href="../../components/form/upload.html"><span class="n">09</span>Upload 上传</a><div class="group sub">数据展示</div><a href="../../components/display/avatar.html"><span class="n">01</span>Avatar 头像</a><a href="../../components/display/tag.html"><span class="n">02</span>Tag 标签</a><a href="../../components/display/badge.html"><span class="n">03</span>Badge 徽标</a><a href="../../components/display/card.html"><span class="n">04</span>Card 卡片</a><a href="../../components/display/collapse.html"><span class="n">05</span>Collapse 折叠面板</a><a href="../../components/display/empty.html"><span class="n">06</span>Empty 空状态</a><a href="../../components/display/progress.html"><span class="n">07</span>Progress 进度条</a><a href="../../components/display/skeleton.html"><span class="n">08</span>Skeleton 骨架屏</a><a href="../../components/display/table.html"><span class="n">09</span>Table 表格</a><div class="group sub">反馈</div><a href="../../components/feedback/popup.html"><span class="n">01</span>Popup 弹层</a><a href="../../components/feedback/dialog.html"><span class="n">02</span>Dialog 对话框</a><a href="../../components/feedback/toast.html"><span class="n">03</span>Toast 轻提示</a><a href="../../components/feedback/loading.html"><span class="n">04</span>Loading 加载</a><a href="../../components/feedback/action-sheet.html"><span class="n">05</span>ActionSheet 动作面板</a><a href="../../components/feedback/notice-bar.html"><span class="n">06</span>NoticeBar 通知栏</a><a href="../../components/feedback/pull-refresh.html"><span class="n">07</span>PullRefresh 下拉刷新</a><div class="group sub">导航</div><a href="../../components/navigation/tabs.html"><span class="n">01</span>Tabs 标签页</a><a href="../../components/navigation/breadcrumb.html"><span class="n">02</span>Breadcrumb 面包屑</a><a href="../../components/navigation/pagination.html"><span class="n">03</span>Pagination 分页</a><a href="../../components/navigation/steps.html"><span class="n">04</span>Steps 步骤条</a><a href="../../components/navigation/index-bar.html"><span class="n">05</span>IndexBar 索引栏</a><div class="group sub">媒体</div><a href="../../components/media/swiper.html"><span class="n">01</span>Swiper 轮播</a><a href="../../components/media/image-preview.html"><span class="n">02</span>ImagePreview 图片预览</a><a href="../../components/media/video.html"><span class="n">03</span>Video 播放器</a>
   </aside>
     </div>
   </div>
@@ -77,7 +77,7 @@
 <div class="shell">
 <aside class="tree">
     <div class="group">开始</div><a href="../../index.html" class=""><span class="n">00</span>概览</a><a href="../../guide/installation.html" class=""><span class="n">01</span>安装与引入</a><a href="../../guide/usage.html" class=""><span class="n">02</span>使用方式</a><a href="../../guide/api.html" class=""><span class="n">03</span>API 规范</a><a href="../../guide/changelog.html" class=""><span class="n">04</span>更新日志</a>
-    <div class="group">组件</div><a href="../../components/index.html"><span class="n">00</span>组件总览</a><div class="group sub">表单</div><a href="../../components/form/switch.html" class="on"><span class="n">01</span>Switch 开关</a><div class="group sub">反馈</div><a href="../../components/feedback/popup.html"><span class="n">01</span>Popup 弹层</a><div class="group sub">媒体</div><a href="../../components/media/swiper.html"><span class="n">01</span>Swiper 轮播</a>
+    <div class="group">组件</div><a href="../../components/index.html"><span class="n">00</span>组件总览</a><div class="group sub">基础</div><a href="../../components/basic/button.html"><span class="n">01</span>Button 按钮</a><a href="../../components/basic/icon.html"><span class="n">02</span>Icon 图标</a><a href="../../components/basic/link.html"><span class="n">03</span>Link 链接</a><div class="group sub">布局</div><a href="../../components/layout/space.html"><span class="n">01</span>Space 间距</a><a href="../../components/layout/divider.html"><span class="n">02</span>Divider 分割线</a><a href="../../components/layout/grid.html"><span class="n">03</span>Grid 栅格</a><div class="group sub">表单</div><a href="../../components/form/switch.html" class="on"><span class="n">01</span>Switch 开关</a><a href="../../components/form/input.html"><span class="n">02</span>Input 输入框</a><a href="../../components/form/textarea.html"><span class="n">03</span>Textarea 多行输入</a><a href="../../components/form/select.html"><span class="n">04</span>Select 下拉选择</a><a href="../../components/form/checkbox.html"><span class="n">05</span>Checkbox 复选框</a><a href="../../components/form/radio.html"><span class="n">06</span>Radio 单选框</a><a href="../../components/form/slider.html"><span class="n">07</span>Slider 滑块</a><a href="../../components/form/rate.html"><span class="n">08</span>Rate 评分</a><a href="../../components/form/upload.html"><span class="n">09</span>Upload 上传</a><div class="group sub">数据展示</div><a href="../../components/display/avatar.html"><span class="n">01</span>Avatar 头像</a><a href="../../components/display/tag.html"><span class="n">02</span>Tag 标签</a><a href="../../components/display/badge.html"><span class="n">03</span>Badge 徽标</a><a href="../../components/display/card.html"><span class="n">04</span>Card 卡片</a><a href="../../components/display/collapse.html"><span class="n">05</span>Collapse 折叠面板</a><a href="../../components/display/empty.html"><span class="n">06</span>Empty 空状态</a><a href="../../components/display/progress.html"><span class="n">07</span>Progress 进度条</a><a href="../../components/display/skeleton.html"><span class="n">08</span>Skeleton 骨架屏</a><a href="../../components/display/table.html"><span class="n">09</span>Table 表格</a><div class="group sub">反馈</div><a href="../../components/feedback/popup.html"><span class="n">01</span>Popup 弹层</a><a href="../../components/feedback/dialog.html"><span class="n">02</span>Dialog 对话框</a><a href="../../components/feedback/toast.html"><span class="n">03</span>Toast 轻提示</a><a href="../../components/feedback/loading.html"><span class="n">04</span>Loading 加载</a><a href="../../components/feedback/action-sheet.html"><span class="n">05</span>ActionSheet 动作面板</a><a href="../../components/feedback/notice-bar.html"><span class="n">06</span>NoticeBar 通知栏</a><a href="../../components/feedback/pull-refresh.html"><span class="n">07</span>PullRefresh 下拉刷新</a><div class="group sub">导航</div><a href="../../components/navigation/tabs.html"><span class="n">01</span>Tabs 标签页</a><a href="../../components/navigation/breadcrumb.html"><span class="n">02</span>Breadcrumb 面包屑</a><a href="../../components/navigation/pagination.html"><span class="n">03</span>Pagination 分页</a><a href="../../components/navigation/steps.html"><span class="n">04</span>Steps 步骤条</a><a href="../../components/navigation/index-bar.html"><span class="n">05</span>IndexBar 索引栏</a><div class="group sub">媒体</div><a href="../../components/media/swiper.html"><span class="n">01</span>Swiper 轮播</a><a href="../../components/media/image-preview.html"><span class="n">02</span>ImagePreview 图片预览</a><a href="../../components/media/video.html"><span class="n">03</span>Video 播放器</a>
   </aside>
 
 
@@ -105,9 +105,9 @@
 const sw = document.querySelector("ui-switch");
 
 <span class="c">// 读</span>
-console.log(sw.getAttribute("value")); <span class="c">// "on" | "off"</span>
+console.log(sw.getAttribute("value")); // "on" | "off"
 
-<span class="c">// 写（会立即反映到界面，并派发 input / change）</span>
+<span class="c">// 写（会立即反映到界面）</span>
 sw.setAttribute("value", "off");
 
 <span class="c">// 监听</span>
@@ -120,35 +120,20 @@ sw.addEventListener("change", e =&gt; console.log(e.detail.value));</pre></div>
   <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
   <div class="table-wrap"><table class="spec">
   <thead><tr><th>名称</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
-  <tbody><tr><td>value</td><td><code>"on" | "off"</code></td><td><code>"off"</code></td><td>当前状态。外部改这个属性会同步界面；用户点击时组件也会把新值写回它。</td></tr><tr><td>input</td><td><code>CustomEvent</code></td><td>—</td><td>状态变化时派发，<code>detail.value</code> 为新状态。</td></tr><tr><td>change</td><td><code>CustomEvent</code></td><td>—</td><td>与 <code>input</code> 同时派发，<code>detail.value</code> 相同。</td></tr><tr><td>click</td><td>原生事件</td><td>—</td><td>点击整个开关切换状态，宿主不需要再绑逻辑。</td></tr></tbody>
+  <tbody><tr><td>value</td><td><code>"on" | "off"</code></td><td><code>"off"</code></td><td>当前状态。外部改这个属性只同步界面；用户点击时组件会把新值写回它，并派发事件。</td></tr><tr><td>disabled</td><td>布尔属性</td><td>—</td><td>禁用：不响应点击与键盘，同时移出 tab 顺序、降低透明度。</td></tr><tr><td>input</td><td><code>CustomEvent</code></td><td>—</td><td>用户交互导致状态变化时派发，<code>detail.value</code> 为新状态。</td></tr><tr><td>change</td><td><code>CustomEvent</code></td><td>—</td><td>与 <code>input</code> 同时派发，<code>detail.value</code> 相同。</td></tr><tr><td>click</td><td>原生事件</td><td>—</td><td>点击整个开关切换状态，无需宿主再绑逻辑；<code>disabled</code> 时被拦下。</td></tr></tbody>
 </table></div>
 </section>
 
 <section class="block">
-  <div class="block-head"><span class="idx">§ 04</span><h2>什么时候派发事件</h2></div>
-  <div class="prose">
-  <p>这个版本的 <code>input</code> / <code>change</code> 由内部的 <code>updateView()</code> 统一派发，所以触发点比「只有用户点击」要多：</p>
-  <ul>
-    <li><b>用户点击</b>：切换状态、写回 <code>value</code>，然后派发。</li>
-    <li><b>外部 <code>setAttribute("value", …)</code></b>：属性值真的变了才派发，值没变（例如重复写入 <code>"on"</code>）不派发。</li>
-    <li><b>初始化</b>：只有初始就写成 <code>value="on"</code> 时才会派发一次；初始为 <code>off</code> 或不写属性则不派发。</li>
-  </ul>
-  <div class="note warn" style="margin-top:14px">
-    <b>受控写法要防环。</b>在 <code>change</code> 里再 <code>setAttribute</code> 一个不同的值，会再触发一次 <code>change</code>。
-    要么在回调里判断新旧值是否相同，要么只用其中一种方式驱动。
-  </div>
-</div>
-</section>
-
-<section class="block">
-  <div class="block-head"><span class="idx">§ 05</span><h2>内部结构</h2></div>
+  <div class="block-head"><span class="idx">§ 04</span><h2>内部结构</h2></div>
   <div class="prose" style="padding:0;border:0;background:none">
   <div class="code">
   <div class="code-head"><span class="file">dom</span><button data-copy="">复制</button></div>
   <div class="code-body"><pre>#shadow-root (open)
-└─ div            <span class="c">&lt;!-- 轨道：50 × 30，圆角 15，1px 边框 --&gt;</span>
-   ├─ div         <span class="c">&lt;!-- 填充层：宽度随状态变化（开 52 / 关 32） --&gt;</span>
-   └─ div         <span class="c">&lt;!-- 滑块：30 × 30 白色圆形，开态 left: 20px --&gt;</span>
+├─ div            &lt;!-- 轨道：50 × 30，圆角 15，1px 边框 --&gt;
+│  ├─ div         &lt;!-- 填充层：宽度随状态变化，开态蓝色铺满 --&gt;
+│  └─ div         &lt;!-- 滑块：30 × 30 白色圆形，开态 left: 20px --&gt;
+└─ (无子节点)
 
 <span class="c">&lt;!-- 宿主页面看到的是： --&gt;</span>
 &lt;ui-switch value="on"&gt;&lt;/ui-switch&gt;</pre></div>
@@ -157,23 +142,33 @@ sw.addEventListener("change", e =&gt; console.log(e.detail.value));</pre></div>
 </section>
 
 <section class="block">
-  <div class="block-head"><span class="idx">§ 06</span><h2>关键参数</h2></div>
+  <div class="block-head"><span class="idx">§ 05</span><h2>关键参数</h2></div>
   <div class="table-wrap"><table class="spec">
   <thead><tr><th>项</th><th>值</th></tr></thead>
-  <tbody><tr><td>轨道</td><td><code>50 × 30</code>，<code>border-radius: 15px</code>，边框 <code>1px solid #dfdfdf</code></td></tr><tr><td>填充层</td><td>高 32（比轨道多 2px，盖住边框），<code>#007aff</code>，开态宽 52、关态宽 32</td></tr><tr><td>滑块</td><td><code>30 × 30</code> 圆形，白色 + <code>0 1px 3px rgba(0,0,0,.4)</code> 阴影</td></tr><tr><td>位移</td><td>关态 <code>left: 0</code>，开态 <code>left: 20px</code></td></tr><tr><td>过渡</td><td><code>300ms</code>，作用于填充宽度与滑块 left</td></tr><tr><td>颜色</td><td>写死在组件里（<code>#007aff</code>），不接受外部主题</td></tr></tbody>
+  <tbody><tr><td>轨道</td><td><code>50 × 30</code>，<code>border-radius: 15px</code>，边框 1px</td></tr><tr><td>填充层</td><td>高 32（比轨道多 2px，盖住边框），开态宽度 52、关态宽度 0</td></tr><tr><td>滑块</td><td><code>30 × 30</code> 圆形，白色 + <code>0 1px 3px rgba(0,0,0,.4)</code> 阴影</td></tr><tr><td>位移</td><td>关态 <code>left: 0</code>，开态 <code>left: 20px</code>（50 − 30）</td></tr><tr><td>过渡</td><td><code>300ms</code>，作用于填充宽度与滑块 left</td></tr><tr><td>主色</td><td><code>--ll-color-primary</code>（兜底 <code>#1d4ed8</code>），开态填充与边框都用它</td></tr></tbody>
 </table></div>
 </section>
 
 <section class="block">
-  <div class="block-head"><span class="idx">§ 07</span><h2>注意事项</h2></div>
+  <div class="block-head"><span class="idx">§ 06</span><h2>注意事项</h2></div>
   <div class="prose">
-  <ul><li><b>状态只有 on / off</b>：<code>value</code> 不是布尔值。除 <code>"on"</code> 之外的任何值都按关闭处理，包括空字符串、<code>"true"</code> 和不写。</li><li><b>样式不能外部覆盖</b>：内部样式写在 shadow root 里，宿主 CSS 选不中；要换外观得改 <code>src/Switch/index.js</code> 的 <code>setStyle</code> 参数。</li><li><b>没有 disabled、没有键盘</b>：本版本既没有禁用态，也没有 <code>role="switch"</code> / <code>aria-checked</code> / 空格键切换。需要这些能力，请在宿主层用 <code>pointer-events: none</code> 与自定义 <code>aria</code> 补齐，或等后续版本。</li><li><b>事件不冒泡</b>：派发时用的是 <code>bubbles: false, composed: false</code>，在 <code>document</code> 上监听收不到，必须挂在元素自己身上（或做委托时逐层转发）。</li></ul>
+  <ul><li><b>状态只有 on / off</b>：<code>value</code> 不是布尔值。除 <code>"on"</code> 之外的任何值都按关闭处理，包括空字符串与不写。</li><li><b>首帧不触发事件</b>：构造时读取初始 <code>value</code> 只更新界面，不派发 <code>input</code> / <code>change</code>，所以不会在初始化阶段打扰监听者。</li><li><b>样式不可外部覆盖</b>：轨道与滑块的样式写在 shadow root 里，宿主 CSS 选不中。要换外观请改 <code>src/Switch/index.js</code> 的 <code>setStyle</code> 参数。</li></ul>
 </div>
 </section>
 
-<nav class="pager">
-<nav class="pager"><span></span><a class="next" href="../../components/feedback/popup.html"><span class="dir">下一页 →</span><span class="name">Popup 弹层</span></a></nav>
-</nav>
+<section class="block">
+  <div class="block-head"><span class="idx">§ 07</span><h2>无障碍</h2></div>
+  <div class="prose">
+  <p>Switch 已经把语义与键盘行为写在组件里，宿主不需要再补：</p>
+  <ul>
+    <li><code>role="switch"</code> + <code>aria-checked</code> 随状态自动更新，禁用时补 <code>aria-disabled</code>。</li>
+    <li>自动带 <code>tabindex="0"</code>，<code>Space</code> / <code>Enter</code> 都能切换；禁用时 tabindex 变为 -1。</li>
+    <li>宿主还需要做的只剩两件：给它一个能说明用途的 <code>aria-label</code>（或相邻可见文字），以及保证 <code>value</code> 变化有可见反馈。</li>
+  </ul>
+</div>
+</section>
+
+<nav class="pager"><a href="../../components/layout/grid.html"><span class="dir">← 上一页</span><span class="name">Grid 栅格</span></a><a class="next" href="../../components/form/input.html"><span class="dir">下一页 →</span><span class="name">Input 输入框</span></a></nav>
 </main>
 
 </div>
@@ -190,7 +185,7 @@ sw.addEventListener("change", e =&gt; console.log(e.detail.value));</pre></div>
       </div>
       <div class="col">
         <h4>组件</h4>
-        <a href="../../components/index.html">组件总览（3 个）</a><a href="../../components/form/switch.html">Switch 开关</a><a href="../../components/feedback/popup.html">Popup 弹层</a><a href="../../components/media/swiper.html">Swiper 轮播</a>
+        <a href="../../components/index.html">组件总览（39 个）</a><a href="../../components/basic/button.html">Button 按钮</a><a href="../../components/basic/icon.html">Icon 图标</a><a href="../../components/basic/link.html">Link 链接</a><a href="../../components/layout/space.html">Space 间距</a><a href="../../components/layout/divider.html">Divider 分割线</a><a href="../../components/layout/grid.html">Grid 栅格</a>
       </div>
       <div class="col">
         <h4>资源</h4>
@@ -206,9 +201,9 @@ sw.addEventListener("change", e =&gt; console.log(e.detail.value));</pre></div>
     </div>
   </footer>
 
-<script src="../../assets/js/vendor/shader.min.js?v=7ea132e0"></script>
-<script src="../../assets/js/docs.js?v=7ea132e0"></script>
-<script src="../../assets/js/shader-init.js?v=7ea132e0"></script>
+<script src="../../assets/js/vendor/shader.min.js?v=c0d30d49"></script>
+<script src="../../assets/js/docs.js?v=c0d30d49"></script>
+<script src="../../assets/js/shader-init.js?v=c0d30d49"></script>
 <script src="../../assets/js/runtime.js" data-base="../../" data-demo="assets/js/demos.js"></script>
 
 </body>

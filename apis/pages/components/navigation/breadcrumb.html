@@ -1,0 +1,53 @@
+<!--meta {"title": "Breadcrumb 面包屑 · LL-UI 文档", "desc": "Breadcrumb 的层级路径、分隔符与跳转接管。", "section": "components", "demos": true}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><span>导航</span><span class="sep">/</span><span>Breadcrumb 面包屑</span></div>
+<h1><em>Component</em>Breadcrumb 面包屑</h1>
+<p class="lede">把当前页面在层级里的位置摆出来。子节点写 <code>a</code> 就是链接，最后一项自动弱化成文字并带 <code>aria-current</code>。</p>
+<div class="badges"><span class="badge">v0.2.0</span><span class="badge hi">separator</span><span class="badge">navigate 事件</span><span class="badge">aria-current</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">真实自定义元素 · 真实 src</span></div>
+  <div class="demo-body" data-demo="breadcrumb"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-breadcrumb separator="/"&gt;
+    &lt;a href="#/home"&gt;首页&lt;/a&gt;
+    &lt;a href="#/orders"&gt;订单&lt;/a&gt;
+    &lt;span&gt;订单 #20261122&lt;/span&gt;
+&lt;/ui-breadcrumb&gt;</pre></div>
+</div>
+  <div class="code" style="margin-top:14px">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre><span class="c">// 组件会拦掉 a 的默认跳转，交给你的路由</span>
+crumb.addEventListener("navigate", (e) =&gt; router.push(e.detail.href));</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+  <tbody><tr><td>separator</td><td><code>string</code></td><td><code>"/"</code></td><td>分隔符；给空字符串则完全不显示。</td></tr><tr><td>子节点</td><td><code>a</code> / <code>span</code></td><td>—</td><td>顺序即层级顺序；最后一项无论写什么都会弱化成当前项。</td></tr><tr><td>navigate</td><td><code>CustomEvent</code></td><td>—</td><td>点非末级链接时派发，<code>detail = { href }</code>，同时阻止默认跳转。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul>
+    <li><b>最后一项不可点</b>：当前页再点一次没有意义，所以末级统一渲染为文字；如果要它也可点，请自己在外面包一层。</li>
+    <li><b>拦掉跳转是为了路由</b>：不监听 <code>navigate</code> 的话，点击不会跳转——这是有意的，方便 SPA。</li>
+    <li><b>文本来自轻 DOM</b>：改文案直接改子节点，MutationObserver 会自动重渲染。</li>
+  </ul>
+</div>
+</section>
+
+{{componentPager}}

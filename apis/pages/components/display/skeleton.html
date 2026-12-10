@@ -1,0 +1,52 @@
+<!--meta {"title": "Skeleton 骨架屏 · LL-UI 文档", "desc": "Skeleton 骨架屏的行数、头像与动画用法。", "section": "components", "demos": true}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><span>数据展示</span><span class="sep">/</span><span>Skeleton 骨架屏</span></div>
+<h1><em>Component</em>Skeleton 骨架屏</h1>
+<p class="lede">内容没到之前先摆几块灰条。<code>rows</code> 定行数，<code>avatar</code> 加个圆形头像位，<code>animated</code> 打开呼吸动画。</p>
+<div class="badges"><span class="badge">v0.2.0</span><span class="badge hi">rows / avatar</span><span class="badge">shadow DOM</span><span class="badge">reduced-motion</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">真实自定义元素 · 真实 src</span></div>
+  <div class="demo-body" data-demo="skeleton"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-skeleton rows="3" avatar animated&gt;&lt;/ui-skeleton&gt;
+&lt;ui-skeleton rows="4"&gt;&lt;/ui-skeleton&gt;</pre></div>
+</div>
+  <div class="code" style="margin-top:14px">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>const sk = document.querySelector("ui-skeleton");
+
+sk.rows = 6;       <span class="c">// 改行数即刻重画</span>
+sk.hidden = true;  <span class="c">// 数据到了直接把骨架摘掉</span></pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+  <tbody><tr><td>rows</td><td><code>number</code></td><td><code>3</code></td><td>灰块行数；无头像时第一行自动加粗成标题。</td></tr><tr><td>avatar</td><td>布尔属性</td><td>—</td><td>左侧圆形头像占位。</td></tr><tr><td>animated</td><td>布尔属性</td><td>—</td><td>呼吸动画；系统开了「减少动态效果」时自动停。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul>
+    <li><b>宽度是相对的</b>：标题 46%、末行 68%，其余 100%，贴合宿主的宽度，不写死像素。</li>
+    <li><b>默认不动</b>：不写 <code>animated</code> 就是静态灰块，动画要显式打开，避免满屏闪烁。</li>
+    <li><b>没有高度属性</b>：想要更厚的块，给宿主写 <code>--row-h</code> 就行。</li>
+  </ul>
+</div>
+</section>
+
+{{componentPager}}

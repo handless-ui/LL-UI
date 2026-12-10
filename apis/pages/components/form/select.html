@@ -1,0 +1,61 @@
+<!--meta {"title": "Select 下拉选择 · LL-UI 文档", "desc": "Select 下拉选择框的属性、事件与键盘操作。", "section": "components", "demos": true}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><span>表单</span><span class="sep">/</span><span>Select 下拉选择</span></div>
+<h1><em>Component</em>Select 下拉选择</h1>
+<p class="lede">数据源就是标准的 <code>&lt;option&gt;</code>：标签里写几行 option，界面在 shadow DOM 里另画一份。值走 <code>value</code>，选中项的值是什么，就写什么。</p>
+<div class="badges"><span class="badge">v0.2.0</span><span class="badge hi">value: 选中项的 value</span><span class="badge">option 作数据源</span><span class="badge">键盘可操作</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">真实自定义元素 · 真实 src</span></div>
+  <div class="demo-body" data-demo="select"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-select value="nj" placeholder="选择城市"&gt;
+  &lt;option value="nj"&gt;南京&lt;/option&gt;
+  &lt;option value="sh"&gt;上海&lt;/option&gt;
+  &lt;option value="bj" disabled&gt;北京（暂不可选）&lt;/option&gt;
+&lt;/ui-select&gt;</pre></div>
+</div>
+  <div class="code" style="margin-top:14px">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>const sel = document.querySelector("ui-select");
+
+sel.addEventListener("change", e =&gt; {
+  e.detail.value;   <span class="c">// "sh"</span>
+  e.detail.index;   <span class="c">// "1"，选中项在列表里的位置</span>
+});
+
+sel.setAttribute("value", "bj");   <span class="c">// 外部设值只同步界面</span>
+sel.open = true;                    <span class="c">// 也可以用属性展开面板</span></pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+  <tbody><tr><td>value</td><td><code>string</code></td><td><code>""</code></td><td>选中项的 value；匹配不到时按「未选中」显示。</td></tr><tr><td>placeholder</td><td><code>string</code></td><td><code>"请选择"</code></td><td>没有选中项时显示的文字。</td></tr><tr><td>open</td><td>布尔属性</td><td>—</td><td>面板是否展开；点外面、Esc、选中后都会自动收起。</td></tr><tr><td>disabled</td><td>布尔属性</td><td>—</td><td>禁用整个选择器。</td></tr><tr><td>&lt;option&gt;</td><td>子元素</td><td>—</td><td>数据源。支持 <code>value</code> 与 <code>disabled</code>，文字就是显示文案。</td></tr><tr><td>input / change</td><td><code>CustomEvent</code></td><td>—</td><td>选中变化时同时派发，<code>detail.value</code> 为新值、<code>detail.index</code> 为位置。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul>
+    <li><b>option 只是数据</b>：它不会被页面渲染（shadow 里没有插槽），所以放哪儿都行，样式也完全不参与。</li>
+    <li><b>没有 value 属性时视为未选中</b>：想表达「明确选了空值」，得有一个 <code>value=""</code> 的 option 才行。</li>
+    <li><b>面板是组件自带的</b>：定位走 <code>position: absolute</code>，被 <code>overflow: hidden</code> 的父级裁掉时，把它挪到更外层即可。</li>
+    <li><b>键盘</b>：↑↓ 移动、Home / End 跳两端、Enter 选中、Esc 收起，焦点一直在控制条上。</li>
+  </ul>
+</div>
+</section>
+
+{{componentPager}}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LL-UI | IndexBar 索引栏</title>
+<link rel="stylesheet" href="../assets/demo.css">
+<script type="importmap">{ "imports": { "oipage/": "../../node_modules/oipage/" } }</script>
+<script type="module" src="../../src/index.js"></script>
+<style>
+    .idx { display: block; height: 280px; }
+    .idx ui-index-bar { display: block; height: 100%; }
+    .idx-list { height: 100%; overflow-y: auto; padding: 8px 40px 10px 8px; border: 1px solid var(--line); border-radius: 12px; background: #f3f7fd; }
+    .idx-head { padding: 10px 6px 5px; font: 700 11px/1 var(--mono); letter-spacing: .08em; color: #6b83a0; }
+    .idx-row { padding: 11px 12px; margin-bottom: 6px; border-radius: 9px; background: #fff; border: 1px solid var(--line); font-size: 13px; color: #27415f; }
+</style>
+</head>
+<body>
+<main class="shell">
+    <header class="pagehead">
+        <div class="crumb">Navigation · IndexBar</div>
+        <h1>IndexBar 索引栏</h1>
+        <p>通讯录右侧的字母条：点一个键，浮出大号提示并派 select；滚动到哪一段由页面自己决定。</p>
+    </header>
+
+    <section class="panel">
+        <h2>联系人</h2>
+        <p class="sub">keys="A,B,C,D,#" · select 事件</p>
+        <div class="idx">
+            <ui-index-bar id="bar" keys="A,B,C,D,#">
+                <div class="idx-list" id="list">
+                    <div class="idx-head" data-letter="A">A</div>
+                    <div class="idx-row">安禾 · 视觉</div>
+                    <div class="idx-row">艾米 · 运营</div>
+                    <div class="idx-head" data-letter="B">B</div>
+                    <div class="idx-row">白露 · 前端</div>
+                    <div class="idx-row">毕方 · 测试</div>
+                    <div class="idx-head" data-letter="C">C</div>
+                    <div class="idx-row">陈其 · 前端</div>
+                    <div class="idx-head" data-letter="D">D</div>
+                    <div class="idx-row">邓一 · 后端</div>
+                    <div class="idx-head" data-letter="#">#</div>
+                    <div class="idx-row">123 · 机器人</div>
+                </div>
+            </ui-index-bar>
+        </div>
+        <div class="readout" id="out">点右侧字母试试</div>
+    </section>
+</main>
+<script type="module">
+    const bar = document.getElementById("bar");
+    const list = document.getElementById("list");
+    const out = document.getElementById("out");
+    bar.addEventListener("select", (e) => {
+        out.textContent = `select ${e.detail.key}（index ${e.detail.index}）`;
+        const head = list.querySelector(`[data-letter="${e.detail.key}"]`);
+        if (head) list.scrollTo({ top: head.offsetTop - 8, behavior: "smooth" });
+    });
+</script>
+</body>
+</html>

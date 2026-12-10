@@ -1,0 +1,53 @@
+<!--meta {"title": "Pagination 分页 · LL-UI 文档", "desc": "Pagination 的总数、页大小、省略号折叠与精简模式。", "section": "components", "demos": true}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><span>导航</span><span class="sep">/</span><span>Pagination 分页</span></div>
+<h1><em>Component</em>Pagination 分页</h1>
+<p class="lede">给 <code>total</code> 和 <code>page-size</code>，剩下的页码、省略号、上一页 / 下一页都由它算。<code>value</code> 是从 1 开始的当前页码。</p>
+<div class="badges"><span class="badge">v0.2.0</span><span class="badge hi">pager-count</span><span class="badge">simple</span><span class="badge">hide-on-single-page</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">真实自定义元素 · 真实 src</span></div>
+  <div class="demo-body" data-demo="pagination"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-pagination total="286" page-size="20" value="1"&gt;&lt;/ui-pagination&gt;
+
+<span class="c">&lt;!-- 精简版：上一页 / 3 / 15 / 下一页 --&gt;</span>
+&lt;ui-pagination total="286" page-size="20" simple&gt;&lt;/ui-pagination&gt;</pre></div>
+</div>
+  <div class="code" style="margin-top:14px">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>pager.addEventListener("change", (e) =&gt; {
+    load(e.detail.page, e.detail.pageCount);
+});</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+  <tbody><tr><td>total</td><td><code>number</code></td><td><code>0</code></td><td>数据总条数，组件据此算总页数。</td></tr><tr><td>page-size</td><td><code>number</code></td><td><code>10</code></td><td>每页条数。</td></tr><tr><td>value</td><td><code>number</code></td><td><code>1</code></td><td>当前页码，从 1 开始；越界会自动夹到合法范围。</td></tr><tr><td>pager-count</td><td><code>number</code></td><td><code>7</code></td><td>页码按钮数量（奇数，最小 5），超出用 … 折叠。</td></tr><tr><td>simple</td><td>布尔属性</td><td>—</td><td>精简模式：上一页 / 当前 / 总数 / 下一页。</td></tr><tr><td>disabled</td><td>布尔属性</td><td>—</td><td>整组禁用。</td></tr><tr><td>hide-on-single-page</td><td>布尔属性</td><td>—</td><td>只有一页时自动隐藏。</td></tr><tr><td>show-total</td><td>布尔属性</td><td><code>true</code></td><td><code>"false"</code> 时不显示「共 n 条」。</td></tr><tr><td>input / change</td><td><code>CustomEvent</code></td><td>—</td><td>用户切页时同时派发，<code>detail = { value, page, pageCount }</code>。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul>
+    <li><b>1 基页码</b>：分页用人类习惯的 1 开始，和 Tabs 的 0 基索引不同，文档里刻意区分。</li>
+    <li><b>只做前端切页</b>：组件不请求数据，也不缓存页内容；<code>change</code> 里自己拉。</li>
+    <li><b>点当前页不派事件</b>：重复点同一页不会触发 <code>input</code> / <code>change</code>，避免无谓请求。</li>
+  </ul>
+</div>
+</section>
+
+{{componentPager}}

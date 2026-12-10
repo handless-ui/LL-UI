@@ -1,4 +1,5 @@
 import { setStyle } from "oipage/web/style/index.js";
+import { reflect } from "../shared/index.js";
 
 export default class Popup extends HTMLElement {
 
@@ -19,8 +20,11 @@ export default class Popup extends HTMLElement {
             zIndex: "9999999",
             transitionDuration: "300ms",
             transitionTimingFunction: "ease-out",
-            transitionProperty: "opacity"
+            transitionProperty: "opacity",
+            display: "none",
+            opacity: 0
         });
+        // 初始先隐藏，避免首帧把内容闪一下（value 为 on 时由 updateView 负责显示）
 
         _this.#updateView = function () {
             if (_this.#value == "on") {
@@ -59,3 +63,6 @@ export default class Popup extends HTMLElement {
         }
     }
 };
+
+// value 属性同时也作为 property 暴露：popup.value = "on"
+reflect(Popup.prototype, [["value", "onoff"]]);

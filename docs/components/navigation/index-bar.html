@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<!-- 本文件由 apis 生成，请勿直接编辑；改 apis 里的页面、模板或 site.json 后运行 npm run docs 重新生成。 -->
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IndexBar 索引栏 · LL-UI 文档</title>
+<meta name="description" content="IndexBar 的字母索引、激活键与 select 事件。">
+
+
+<link rel="stylesheet" href="../../assets/css/docs.css?v=c0d30d49">
+<link rel="stylesheet" href="../../assets/css/premium.css?v=c0d30d49">
+<link rel="icon" href="../../assets/img/logo-mark.svg" type="image/svg+xml">
+</head>
+<body class="nd" data-base="../../">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="rail">
+    <a class="brand" href="../../index.html" aria-label="LL-UI 文档首页">
+  <img class="brand-mark" src="../../assets/img/logo-mark.svg" width="34" height="34" alt="" aria-hidden="true">
+  <span class="brand-type"><b>LL-UI</b><i>Web Components</i></span>
+</a>
+
+    <nav class="rail-nav" aria-label="主导航">
+      <a href="../../index.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="6" height="6" rx="1"/><rect x="11.5" y="2.5" width="6" height="6" rx="1"/><rect x="2.5" y="11.5" width="6" height="6" rx="1"/><rect x="11.5" y="11.5" width="6" height="6" rx="1"/></svg><em>概览</em></a>
+      <a href="../../components/index.html" class="on"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="9" height="9" rx="1.2"/><rect x="8" y="8" width="9" height="9" rx="1.2"/></svg><em>组件</em></a>
+      <a href="../../guide/installation.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3v3M13 3v3M5 6h10v3a5 5 0 0 1-10 0z"/><path d="M10 14v3"/></svg><em>安装</em></a>
+      <a href="../../guide/usage.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3.5h6.5A2 2 0 0 1 12.5 5.5v11H6a2 2 0 0 1-2-2z"/><path d="M12.5 5.5h3.5v11H6"/></svg><em>使用</em></a>
+      <a href="../../guide/api.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5 3 10l4 5.5M13 4.5 17 10l-4 5.5"/></svg><em>API</em></a>
+      <a href="../../guide/changelog.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h10v14H5z"/><path d="M8 7h4M8 10h4M8 13h2"/></svg><em>日志</em></a>
+    </nav>
+    <div class="nd-search" data-search>
+      <svg class="nd-search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4"/><path d="m12.6 12.6 4.2 4.2"/></svg>
+      <input id="nd-search-input" type="search" placeholder="搜索组件 / 文档" aria-label="搜索文档" autocomplete="off" spellcheck="false">
+      <kbd>/</kbd>
+      <div class="nd-search-pop" hidden></div>
+    </div>
+    <div class="rail-foot">
+      <a class="rail-gh" href="https://github.com/handless-ui/LL-UI" target="_blank" rel="noopener" title="GitHub 仓库"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4 3 10l4 6M13 4l4 6-4 6"/></svg></a>
+      <span class="rail-ver">v0.2.0</span>
+    </div>
+  </aside>
+
+<div class="mobiletop">
+    <a class="brand" href="../../index.html" aria-label="LL-UI 文档首页">
+  <img class="brand-mark" src="../../assets/img/logo-mark.svg" width="34" height="34" alt="" aria-hidden="true">
+  <span class="brand-type"><b>LL-UI</b><i>Web Components</i></span>
+</a>
+
+    <button class="m-burger" type="button" data-drawer="open" aria-controls="drawer" aria-expanded="false" aria-label="打开导航">
+      <i></i><i></i><i></i>
+    </button>
+  </div>
+<div class="scrim" data-drawer="close" hidden></div>
+  <div class="drawer" id="drawer" aria-hidden="true" hidden>
+    <div class="drawer-rail">
+      <button class="drawer-close" type="button" data-drawer="close" aria-label="关闭导航"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6l-12 12"/></svg></button>
+      <a class="rail-brand" href="../../index.html" aria-label="LL-UI 文档首页"><img src="../../assets/img/logo-mark.svg" alt="LL-UI" width="30" height="30"></a>
+      <nav class="rail-nav" aria-label="主导航">
+      <a href="../../index.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="6" height="6" rx="1"/><rect x="11.5" y="2.5" width="6" height="6" rx="1"/><rect x="2.5" y="11.5" width="6" height="6" rx="1"/><rect x="11.5" y="11.5" width="6" height="6" rx="1"/></svg><em>概览</em></a>
+      <a href="../../components/index.html" class="on"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="9" height="9" rx="1.2"/><rect x="8" y="8" width="9" height="9" rx="1.2"/></svg><em>组件</em></a>
+      <a href="../../guide/installation.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3v3M13 3v3M5 6h10v3a5 5 0 0 1-10 0z"/><path d="M10 14v3"/></svg><em>安装</em></a>
+      <a href="../../guide/usage.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3.5h6.5A2 2 0 0 1 12.5 5.5v11H6a2 2 0 0 1-2-2z"/><path d="M12.5 5.5h3.5v11H6"/></svg><em>使用</em></a>
+      <a href="../../guide/api.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5 3 10l4 5.5M13 4.5 17 10l-4 5.5"/></svg><em>API</em></a>
+      <a href="../../guide/changelog.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h10v14H5z"/><path d="M8 7h4M8 10h4M8 13h2"/></svg><em>日志</em></a>
+    </nav>
+    </div>
+    <div class="drawer-tree">
+      <div class="drawer-tree-title">文档目录</div>
+      <aside class="tree">
+    <div class="group">开始</div><a href="../../index.html" class=""><span class="n">00</span>概览</a><a href="../../guide/installation.html" class=""><span class="n">01</span>安装与引入</a><a href="../../guide/usage.html" class=""><span class="n">02</span>使用方式</a><a href="../../guide/api.html" class=""><span class="n">03</span>API 规范</a><a href="../../guide/changelog.html" class=""><span class="n">04</span>更新日志</a>
+    <div class="group">组件</div><a href="../../components/index.html"><span class="n">00</span>组件总览</a><div class="group sub">基础</div><a href="../../components/basic/button.html"><span class="n">01</span>Button 按钮</a><a href="../../components/basic/icon.html"><span class="n">02</span>Icon 图标</a><a href="../../components/basic/link.html"><span class="n">03</span>Link 链接</a><div class="group sub">布局</div><a href="../../components/layout/space.html"><span class="n">01</span>Space 间距</a><a href="../../components/layout/divider.html"><span class="n">02</span>Divider 分割线</a><a href="../../components/layout/grid.html"><span class="n">03</span>Grid 栅格</a><div class="group sub">表单</div><a href="../../components/form/switch.html"><span class="n">01</span>Switch 开关</a><a href="../../components/form/input.html"><span class="n">02</span>Input 输入框</a><a href="../../components/form/textarea.html"><span class="n">03</span>Textarea 多行输入</a><a href="../../components/form/select.html"><span class="n">04</span>Select 下拉选择</a><a href="../../components/form/checkbox.html"><span class="n">05</span>Checkbox 复选框</a><a href="../../components/form/radio.html"><span class="n">06</span>Radio 单选框</a><a href="../../components/form/slider.html"><span class="n">07</span>Slider 滑块</a><a href="../../components/form/rate.html"><span class="n">08</span>Rate 评分</a><a href="../../components/form/upload.html"><span class="n">09</span>Upload 上传</a><div class="group sub">数据展示</div><a href="../../components/display/avatar.html"><span class="n">01</span>Avatar 头像</a><a href="../../components/display/tag.html"><span class="n">02</span>Tag 标签</a><a href="../../components/display/badge.html"><span class="n">03</span>Badge 徽标</a><a href="../../components/display/card.html"><span class="n">04</span>Card 卡片</a><a href="../../components/display/collapse.html"><span class="n">05</span>Collapse 折叠面板</a><a href="../../components/display/empty.html"><span class="n">06</span>Empty 空状态</a><a href="../../components/display/progress.html"><span class="n">07</span>Progress 进度条</a><a href="../../components/display/skeleton.html"><span class="n">08</span>Skeleton 骨架屏</a><a href="../../components/display/table.html"><span class="n">09</span>Table 表格</a><div class="group sub">反馈</div><a href="../../components/feedback/popup.html"><span class="n">01</span>Popup 弹层</a><a href="../../components/feedback/dialog.html"><span class="n">02</span>Dialog 对话框</a><a href="../../components/feedback/toast.html"><span class="n">03</span>Toast 轻提示</a><a href="../../components/feedback/loading.html"><span class="n">04</span>Loading 加载</a><a href="../../components/feedback/action-sheet.html"><span class="n">05</span>ActionSheet 动作面板</a><a href="../../components/feedback/notice-bar.html"><span class="n">06</span>NoticeBar 通知栏</a><a href="../../components/feedback/pull-refresh.html"><span class="n">07</span>PullRefresh 下拉刷新</a><div class="group sub">导航</div><a href="../../components/navigation/tabs.html"><span class="n">01</span>Tabs 标签页</a><a href="../../components/navigation/breadcrumb.html"><span class="n">02</span>Breadcrumb 面包屑</a><a href="../../components/navigation/pagination.html"><span class="n">03</span>Pagination 分页</a><a href="../../components/navigation/steps.html"><span class="n">04</span>Steps 步骤条</a><a href="../../components/navigation/index-bar.html" class="on"><span class="n">05</span>IndexBar 索引栏</a><div class="group sub">媒体</div><a href="../../components/media/swiper.html"><span class="n">01</span>Swiper 轮播</a><a href="../../components/media/image-preview.html"><span class="n">02</span>ImagePreview 图片预览</a><a href="../../components/media/video.html"><span class="n">03</span>Video 播放器</a>
+  </aside>
+    </div>
+  </div>
+
+<div class="stage">
+<div class="shell">
+<aside class="tree">
+    <div class="group">开始</div><a href="../../index.html" class=""><span class="n">00</span>概览</a><a href="../../guide/installation.html" class=""><span class="n">01</span>安装与引入</a><a href="../../guide/usage.html" class=""><span class="n">02</span>使用方式</a><a href="../../guide/api.html" class=""><span class="n">03</span>API 规范</a><a href="../../guide/changelog.html" class=""><span class="n">04</span>更新日志</a>
+    <div class="group">组件</div><a href="../../components/index.html"><span class="n">00</span>组件总览</a><div class="group sub">基础</div><a href="../../components/basic/button.html"><span class="n">01</span>Button 按钮</a><a href="../../components/basic/icon.html"><span class="n">02</span>Icon 图标</a><a href="../../components/basic/link.html"><span class="n">03</span>Link 链接</a><div class="group sub">布局</div><a href="../../components/layout/space.html"><span class="n">01</span>Space 间距</a><a href="../../components/layout/divider.html"><span class="n">02</span>Divider 分割线</a><a href="../../components/layout/grid.html"><span class="n">03</span>Grid 栅格</a><div class="group sub">表单</div><a href="../../components/form/switch.html"><span class="n">01</span>Switch 开关</a><a href="../../components/form/input.html"><span class="n">02</span>Input 输入框</a><a href="../../components/form/textarea.html"><span class="n">03</span>Textarea 多行输入</a><a href="../../components/form/select.html"><span class="n">04</span>Select 下拉选择</a><a href="../../components/form/checkbox.html"><span class="n">05</span>Checkbox 复选框</a><a href="../../components/form/radio.html"><span class="n">06</span>Radio 单选框</a><a href="../../components/form/slider.html"><span class="n">07</span>Slider 滑块</a><a href="../../components/form/rate.html"><span class="n">08</span>Rate 评分</a><a href="../../components/form/upload.html"><span class="n">09</span>Upload 上传</a><div class="group sub">数据展示</div><a href="../../components/display/avatar.html"><span class="n">01</span>Avatar 头像</a><a href="../../components/display/tag.html"><span class="n">02</span>Tag 标签</a><a href="../../components/display/badge.html"><span class="n">03</span>Badge 徽标</a><a href="../../components/display/card.html"><span class="n">04</span>Card 卡片</a><a href="../../components/display/collapse.html"><span class="n">05</span>Collapse 折叠面板</a><a href="../../components/display/empty.html"><span class="n">06</span>Empty 空状态</a><a href="../../components/display/progress.html"><span class="n">07</span>Progress 进度条</a><a href="../../components/display/skeleton.html"><span class="n">08</span>Skeleton 骨架屏</a><a href="../../components/display/table.html"><span class="n">09</span>Table 表格</a><div class="group sub">反馈</div><a href="../../components/feedback/popup.html"><span class="n">01</span>Popup 弹层</a><a href="../../components/feedback/dialog.html"><span class="n">02</span>Dialog 对话框</a><a href="../../components/feedback/toast.html"><span class="n">03</span>Toast 轻提示</a><a href="../../components/feedback/loading.html"><span class="n">04</span>Loading 加载</a><a href="../../components/feedback/action-sheet.html"><span class="n">05</span>ActionSheet 动作面板</a><a href="../../components/feedback/notice-bar.html"><span class="n">06</span>NoticeBar 通知栏</a><a href="../../components/feedback/pull-refresh.html"><span class="n">07</span>PullRefresh 下拉刷新</a><div class="group sub">导航</div><a href="../../components/navigation/tabs.html"><span class="n">01</span>Tabs 标签页</a><a href="../../components/navigation/breadcrumb.html"><span class="n">02</span>Breadcrumb 面包屑</a><a href="../../components/navigation/pagination.html"><span class="n">03</span>Pagination 分页</a><a href="../../components/navigation/steps.html"><span class="n">04</span>Steps 步骤条</a><a href="../../components/navigation/index-bar.html" class="on"><span class="n">05</span>IndexBar 索引栏</a><div class="group sub">媒体</div><a href="../../components/media/swiper.html"><span class="n">01</span>Swiper 轮播</a><a href="../../components/media/image-preview.html"><span class="n">02</span>ImagePreview 图片预览</a><a href="../../components/media/video.html"><span class="n">03</span>Video 播放器</a>
+  </aside>
+
+
+<main class="article">
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="../../index.html">文档</a><span class="sep">/</span><a href="../../components/index.html">组件</a><span class="sep">/</span><span>导航</span><span class="sep">/</span><span>IndexBar 索引栏</span></div>
+<h1><em>Component</em>IndexBar 索引栏</h1>
+<p class="lede">通讯录右侧的字母条：点一个键，浮出大号提示并派 <code>select</code>，滚到哪一段由你决定。</p>
+<div class="badges"><span class="badge">v0.2.0</span><span class="badge hi">keys</span><span class="badge">select 事件</span><span class="badge">浮出气泡</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">点右侧字母，观察浮出的提示</span></div>
+  <div class="demo-body" data-demo="index-bar"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-index-bar keys="A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z,#"&gt;
+    &lt;div class="contacts"&gt;……联系人列表……&lt;/div&gt;
+&lt;/ui-index-bar&gt;</pre></div>
+</div>
+  <div class="code" style="margin-top:14px">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>bar.addEventListener("select", (e) =&gt; {
+    const target = document.querySelector("[data-letter=\"" + e.detail.key + "\"]");
+    target &amp;&amp; target.scrollIntoView({ block: "start", behavior: "smooth" });
+});</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+  <tbody><tr><td>keys</td><td><code>string</code></td><td>A–Z + #</td><td>逗号分隔的索引键；只给用得到的几个也行。</td></tr><tr><td>value</td><td><code>string</code></td><td>—</td><td>当前激活键，对应按钮会填成实心。</td></tr><tr><td>disabled</td><td>布尔属性</td><td>—</td><td>禁用整条索引。</td></tr><tr><td>select</td><td><code>CustomEvent</code></td><td>—</td><td>点键时派发，<code>detail = { value, key, index }</code>。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul>
+    <li><b>索引条不滚动内容</b>：组件只负责"选中哪个键"，滚动、分组、吸顶都交给业务列表。</li>
+    <li><b>键太多会内部滚动</b>：超出高度时索引条自己滚，但仍保持纵向居中。</li>
+    <li><b>浮动提示是给触摸的</b>：键盘用户看到的是焦点环和 <code>aria-current</code>，不依赖那个气泡。</li>
+  </ul>
+</div>
+</section>
+
+<nav class="pager"><a href="../../components/navigation/steps.html"><span class="dir">← 上一页</span><span class="name">Steps 步骤条</span></a><a class="next" href="../../components/media/swiper.html"><span class="dir">下一页 →</span><span class="name">Swiper 轮播</span></a></nav>
+</main>
+
+</div>
+</div>
+<footer class="foot">
+    <div class="foot-inner">
+      <div class="col">
+        <h4>文档</h4>
+        <a href="../../index.html">概览</a>
+        <a href="../../guide/installation.html">安装与引入</a>
+        <a href="../../guide/usage.html">使用方式</a>
+        <a href="../../guide/api.html">API 规范</a>
+        <a href="../../guide/changelog.html">更新日志</a>
+      </div>
+      <div class="col">
+        <h4>组件</h4>
+        <a href="../../components/index.html">组件总览（39 个）</a><a href="../../components/basic/button.html">Button 按钮</a><a href="../../components/basic/icon.html">Icon 图标</a><a href="../../components/basic/link.html">Link 链接</a><a href="../../components/layout/space.html">Space 间距</a><a href="../../components/layout/divider.html">Divider 分割线</a><a href="../../components/layout/grid.html">Grid 栅格</a>
+      </div>
+      <div class="col">
+        <h4>资源</h4>
+        <a href="https://github.com/handless-ui/LL-UI" target="_blank" rel="noopener">GitHub 仓库</a>
+        <a href="https://www.npmjs.com/package/ll-ui" target="_blank" rel="noopener">npm 包</a>
+        <a href="https://zxl20070701.github.io/toolbox/#/npm-download?packages=ll-ui&interval=7" target="_blank" rel="noopener">下载统计</a>
+        <a href="https://github.com/oi-contrib/OIPage" target="_blank" rel="noopener">oipage</a>
+      </div>
+      <div class="sign">
+        <b>LL-UI</b> — 跨端的 WebComponents 组件库<br>
+        MIT License · Copyright (c) <a href="https://zxl20070701.github.io/notebook/home.html" target="_blank" rel="noopener">zxl20070701</a>
+      </div>
+    </div>
+  </footer>
+
+<script src="../../assets/js/vendor/shader.min.js?v=c0d30d49"></script>
+<script src="../../assets/js/docs.js?v=c0d30d49"></script>
+<script src="../../assets/js/shader-init.js?v=c0d30d49"></script>
+<script src="../../assets/js/runtime.js" data-base="../../" data-demo="assets/js/demos.js"></script>
+
+</body>
+</html>
