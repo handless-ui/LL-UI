@@ -1,0 +1,57 @@
+<!--meta {"title": "Checkbox 复选框 · LL-UI 文档", "desc": "Checkbox 复选框的 on/off 语法、键盘与无障碍。", "section": "components", "demos": true}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><span>表单</span><span class="sep">/</span><span>Checkbox 复选框</span></div>
+<h1><em>Component</em>Checkbox 复选框</h1>
+<p class="lede">多选用的勾选框，和 Switch 共用同一套 <code>on</code> / <code>off</code> 语法。颜色、勾选动画全部由 <code>:host([value="on"])</code> 驱动，没有额外的状态字段。</p>
+<div class="badges"><span class="badge">v0.2.0</span><span class="badge hi">on / off</span><span class="badge">shadow DOM</span><span class="badge">a11y ready</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">真实自定义元素 · 真实 src</span></div>
+  <div class="demo-body" data-demo="checkbox"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-checkbox value="on"&gt;接收短信通知&lt;/ui-checkbox&gt;
+&lt;ui-checkbox&gt;我已阅读并同意协议&lt;/ui-checkbox&gt;
+&lt;ui-checkbox disabled&gt;暂不可选&lt;/ui-checkbox&gt;</pre></div>
+</div>
+  <div class="code" style="margin-top:14px">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>const cb = document.querySelector("ui-checkbox");
+
+cb.addEventListener("change", e =&gt; {
+    console.log(e.detail.value);   <span class="c">// "on" 或 "off"</span>
+});
+
+cb.setAttribute("value", "on");    <span class="c">// 只同步界面，不回派事件</span></pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+  <tbody><tr><td>value</td><td><code>"on" | "off"</code></td><td><code>"off"</code></td><td>勾选状态。除 <code>"on"</code> 之外都按未勾选处理。</td></tr><tr><td>disabled</td><td>布尔属性</td><td>—</td><td>禁用：不响应点击与键盘，移出 tab 顺序。</td></tr><tr><td>input / change</td><td><code>CustomEvent</code></td><td>—</td><td>用户切换时同时派发，<code>detail.value</code> 为新值。</td></tr><tr><td>默认插槽</td><td><code>HTMLElement</code></td><td>—</td><td>标签里的内容就是右侧文字，留空则只显示勾选框。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul>
+    <li><b>和 Switch 的区别</b>：语义上 Switch 表示「开 / 关某个能力」，Checkbox 表示「选中 / 不选中某一项」。语法完全一样，选哪个只看场景。</li>
+    <li><b>没有半选状态</b>：<code>indeterminate</code> 不在当前实现里。父级全选那种场景，需要宿主自己维护一个三态字段。</li>
+    <li><b>文字是可点的</b>：整个宿主（含文字）都能点击切换，但不建议把长段落塞进来——点击整段都会切换。</li>
+    <li><b>无障碍已内置</b>：<code>role="checkbox"</code>、<code>aria-checked</code>、<code>tabindex="0"</code> 和 <code>Space</code> / <code>Enter</code> 都写在组件里。</li>
+  </ul>
+</div>
+</section>
+
+{{componentPager}}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LL-UI | Pagination 分页</title>
+<link rel="stylesheet" href="../assets/demo.css">
+<script type="importmap">{ "imports": { "oipage/": "../../node_modules/oipage/" } }</script>
+<script type="module" src="../../src/index.js"></script>
+</head>
+<body>
+<main class="shell">
+    <header class="pagehead">
+        <div class="crumb">Navigation · Pagination</div>
+        <h1>Pagination 分页</h1>
+        <p>给总数与页大小，剩下的页码、省略号、上一页 / 下一页都由组件算；value 是从 1 开始的页码。</p>
+    </header>
+
+    <section class="panel">
+        <h2>标准分页</h2>
+        <p class="sub">total="286" · page-size="20" · pager-count="7"</p>
+        <ui-pagination id="pg" total="286" page-size="20" value="1"></ui-pagination>
+        <div class="readout" id="out">第 1 页 / 共 15 页</div>
+    </section>
+
+    <section class="panel">
+        <h2>精简模式</h2>
+        <p class="sub">simple · show-total="false"</p>
+        <ui-pagination id="pg2" total="286" page-size="20" value="8" simple show-total="false"></ui-pagination>
+        <div class="readout" id="out2">第 8 页</div>
+    </section>
+</main>
+<script type="module">
+    const out = document.getElementById("out");
+    const out2 = document.getElementById("out2");
+    document.getElementById("pg").addEventListener("change", (e) => {
+        out.textContent = `第 ${e.detail.page} 页 / 共 ${e.detail.pageCount} 页`;
+    });
+    document.getElementById("pg2").addEventListener("change", (e) => {
+        out2.textContent = `第 ${e.detail.page} 页`;
+    });
+</script>
+</body>
+</html>

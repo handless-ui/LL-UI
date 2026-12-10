@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LL-UI | ImagePreview 图片预览</title>
+<link rel="stylesheet" href="../assets/demo.css">
+<script type="importmap">{ "imports": { "oipage/": "../../node_modules/oipage/" } }</script>
+<script type="module" src="../../src/index.js"></script>
+</head>
+<body>
+<main class="shell">
+    <header class="pagehead">
+        <div class="crumb">Media · ImagePreview</div>
+        <h1>ImagePreview 图片预览</h1>
+        <p>点缩略图打开全屏预览，方向键、横滑、左右按钮都能翻页，Esc 或点空白关闭。</p>
+    </header>
+
+    <section class="panel">
+        <h2>相册</h2>
+        <p class="sub">images property · value 索引 · open(2) 直接开到第三张</p>
+        <div class="thumbs">
+            <button class="thumb" data-i="0"><img src="../assets/swiper1.jpeg" alt="封面"><span>封面</span></button>
+            <button class="thumb" data-i="1"><img src="../assets/swiper2.jpeg" alt="细节"><span>细节</span></button>
+            <button class="thumb" data-i="2"><img src="../assets/swiper3.jpeg" alt="场景"><span>场景</span></button>
+            <button class="thumb" data-i="3"><img src="../assets/swiper4.jpeg" alt="结尾"><span>结尾</span></button>
+        </div>
+        <div class="readout" id="out">还没有打开</div>
+    </section>
+</main>
+
+<ui-image-preview id="preview"></ui-image-preview>
+
+<script type="module">
+    const preview = document.getElementById("preview");
+    const out = document.getElementById("out");
+    preview.images = [
+        { src: "../assets/swiper1.jpeg", alt: "封面" },
+        { src: "../assets/swiper2.jpeg", alt: "细节" },
+        { src: "../assets/swiper3.jpeg", alt: "场景" },
+        { src: "../assets/swiper4.jpeg", alt: "结尾" }
+    ];
+    document.querySelectorAll(".thumb").forEach((btn) => {
+        btn.addEventListener("click", () => preview.show(+btn.dataset.i));
+    });
+    preview.addEventListener("change", (e) => {
+        out.textContent = `第 ${e.detail.index + 1} 张 / 共 ${e.detail.count} 张`;
+    });
+    preview.addEventListener("close", () => { out.textContent = "已关闭"; });
+</script>
+</body>
+</html>

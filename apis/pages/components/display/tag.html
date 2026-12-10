@@ -1,0 +1,53 @@
+<!--meta {"title": "Tag 标签 · LL-UI 文档", "desc": "Tag 标签的配色、尺寸与可关闭用法。", "section": "components", "demos": true}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><span>数据展示</span><span class="sep">/</span><span>Tag 标签</span></div>
+<h1><em>Component</em>Tag 标签</h1>
+<p class="lede">一行小字的状态标记，配色只需改 <code>type</code>。加 <code>closable</code> 会多出一个 ×，点它只派发 <code>close</code>，删不删由宿主决定。</p>
+<div class="badges"><span class="badge">v0.2.0</span><span class="badge hi">type: 5 种</span><span class="badge">shadow DOM</span><span class="badge">closable</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">真实自定义元素 · 真实 src</span></div>
+  <div class="demo-body" data-demo="tag"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-tag&gt;默认&lt;/ui-tag&gt;
+&lt;ui-tag type="success"&gt;已发布&lt;/ui-tag&gt;
+&lt;ui-tag type="warn" plain&gt;待审核&lt;/ui-tag&gt;
+&lt;ui-tag size="medium" type="primary" closable&gt;可关闭&lt;/ui-tag&gt;</pre></div>
+</div>
+  <div class="code" style="margin-top:14px">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>const tag = document.querySelector("ui-tag");
+
+tag.addEventListener("close", () =&gt; tag.remove());   <span class="c">// 组件自己不会删节点</span></pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+  <tbody><tr><td>type</td><td><code>string</code></td><td><code>"default"</code></td><td>default / primary / success / warn / danger。</td></tr><tr><td>size</td><td><code>string</code></td><td>—</td><td><code>medium</code> 时字号与内边距放大一档。</td></tr><tr><td>plain</td><td>布尔属性</td><td>—</td><td>去掉底色，只留描边。</td></tr><tr><td>closable</td><td>布尔属性</td><td>—</td><td>显示关闭按钮。</td></tr><tr><td>close</td><td><code>CustomEvent</code></td><td>—</td><td>点 × 时派发，<code>detail.value = "off"</code>。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul>
+    <li><b>不自动移除</b>：和 Toast 正相反，Tag 的 × 只是通知宿主，要不要从 DOM 里删是你的业务决定。</li>
+    <li><b>文字靠 slot</b>：标签内容就是普通子节点，可夹 <code>&lt;b&gt;</code>、图标等，超长会省略。</li>
+    <li><b>配色不走 CSS 变量</b>：五种语义色的深浅是组件内定的，避免宿主改 token 时标签失去语义。</li>
+  </ul>
+</div>
+</section>
+
+{{componentPager}}

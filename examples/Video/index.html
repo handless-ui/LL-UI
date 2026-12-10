@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LL-UI | Video 播放器</title>
+<link rel="stylesheet" href="../assets/demo.css">
+<script type="importmap">{ "imports": { "oipage/": "../../node_modules/oipage/" } }</script>
+<script type="module" src="../../src/index.js"></script>
+<style>
+    .panel ui-video { display: block; max-width: 520px; }
+</style>
+</head>
+<body>
+<main class="shell">
+    <header class="pagehead">
+        <div class="crumb">Media · Video</div>
+        <h1>Video 播放器</h1>
+        <p>包一层原生 video：封面、比例、圆角与"待播放"占位。播放控制仍是浏览器原生那一套。</p>
+    </header>
+
+    <section class="panel">
+        <h2>示例视频</h2>
+        <p class="sub">src + poster + ratio="16:9" · 事件转发 play / pause / ended</p>
+        <ui-video id="video"
+            src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+            poster="../assets/swiper1.jpeg" ratio="16:9" title="花"></ui-video>
+        <div class="row" style="margin-top:16px">
+            <button class="mock-btn" id="play">播放</button>
+            <button class="mock-btn ghost" id="pause">暂停</button>
+        </div>
+        <div class="readout" id="out">待播放 · 0.0s</div>
+    </section>
+</main>
+<script type="module">
+    const video = document.getElementById("video");
+    const out = document.getElementById("out");
+    const paint = (state) => { out.textContent = `${state} · ${video.video.currentTime.toFixed(1)}s`; };
+    document.getElementById("play").onclick = () => video.play();
+    document.getElementById("pause").onclick = () => video.pause();
+    video.addEventListener("play", () => paint("播放中"));
+    video.addEventListener("pause", () => paint("已暂停"));
+    video.addEventListener("ended", () => paint("已结束"));
+    video.video.addEventListener("timeupdate", () => {
+        if (!video.video.paused) paint("播放中");
+    });
+</script>
+</body>
+</html>

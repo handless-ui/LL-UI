@@ -1,4 +1,4 @@
-<!--meta {"title": "LL-UI · 跨端的 WebComponents 组件库", "desc": "LL-UI 用浏览器原生的 customElements 提供组件：没有框架、没有构建产物、没有 CSS 文件。", "section": "home", "demos": true}-->
+<!--meta {"title": "LL-UI · 跨端的 WebComponents 组件库", "desc": "LL-UI 用浏览器原生的 customElements 提供组件，分七类归档，无框架、无构建产物、无 CSS 文件。", "section": "home", "demos": true}-->
 <section class="hero">
   <div class="hero-inner">
     <div class="hero-copy">
@@ -20,7 +20,7 @@
       <div class="hero-meta">
         <span><b>{{componentCount}}</b> elements</span>
         <span><b>{{categoryCount}}</b> categories</span>
-        <span><b>0</b> build step</span>
+        <span><b>0</b> runtime deps</span>
       </div>
     </div>
 
@@ -28,20 +28,18 @@
       <div class="hb-panel">
         <div class="hb-bar"><i></i><i></i><i></i><span>index.html</span><em>src/index.js</em></div>
         <pre class="hb-code"><span class="hb-ln">01</span><span class="hb-tag">&lt;ui-switch</span> <span class="hb-attr">value</span>=<span class="hb-str">"on"</span><span class="hb-tag">&gt;&lt;/ui-switch&gt;</span>
-<span class="hb-ln">02</span><span class="hb-tag">&lt;ui-popup</span> <span class="hb-attr">value</span>=<span class="hb-str">"off"</span><span class="hb-tag">&gt;</span>…<span class="hb-tag">&lt;/ui-popup&gt;</span>
-<span class="hb-ln">03</span><span class="hb-tag">&lt;ui-swiper</span> <span class="hb-attr">value</span>=<span class="hb-str">"0"</span><span class="hb-tag">&gt;</span>…<span class="hb-tag">&lt;/ui-swiper&gt;</span></pre>
+<span class="hb-ln">02</span><span class="hb-tag">&lt;ui-tag</span> <span class="hb-attr">type</span>=<span class="hb-str">"success"</span><span class="hb-tag">&gt;</span>ready<span class="hb-tag">&lt;/ui-tag&gt;</span>
+<span class="hb-ln">03</span><span class="hb-tag">&lt;ui-progress</span> <span class="hb-attr">value</span>=<span class="hb-str">"62"</span><span class="hb-tag">&gt;&lt;/ui-progress&gt;</span></pre>
         <div class="hb-live">
           <div class="hb-live-cap"><span class="hb-live-dot"></span>LIVE PREVIEW<em>浏览器原生渲染</em></div>
           <div class="hb-live-row">
             <ui-switch value="on"></ui-switch>
-            <ui-swiper value="0" style="display:block;width:132px;height:46px;border-radius:9px;overflow:hidden">
-              <ui-swiper-item style="background:#1d4ed8;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;letter-spacing:.06em">01</ui-swiper-item>
-              <ui-swiper-item style="background:#0f766e;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;letter-spacing:.06em">02</ui-swiper-item>
-            </ui-swiper>
+            <ui-tag type="success">ready</ui-tag>
+            <ui-progress value="62" show-text="false"></ui-progress>
           </div>
         </div>
       </div>
-      <div class="hb-float hb-f1"><span class="hb-dot"></span>{{componentCount}} elements · no build step</div>
+      <div class="hb-float hb-f1"><span class="hb-dot"></span>39 elements · no build step</div>
       <div class="hb-float hb-f2"><b>100%</b><span>native</span></div>
     </div>
   </div>
@@ -66,16 +64,16 @@
            属性变化走 <code>attributeChangedCallback</code>，不需要任何框架的运行时。</p>
       </div>
       <div class="card">
-        <div class="label">Isolation</div>
-        <h3>该隔离的隔离</h3>
-        <p>Switch 把结构放进 <code>attachShadow({ mode: "open" })</code>，宿主 CSS 进不去；
-           Popup 与 Swiper 要承载你写的子元素，所以故意留在 light DOM 里。</p>
+        <div class="label">Shadow DOM</div>
+        <h3>样式不打架</h3>
+        <p>组件把内部结构放进 <code>attachShadow({ mode: "open" })</code>，
+           宿主页面的全局 CSS 进不去，组件也不会污染别人的样式；想换外观走 CSS 变量。</p>
       </div>
       <div class="card">
         <div class="label">Dependencies</div>
         <h3>没有打包步骤</h3>
-        <p>三个组件都用 <code>oipage@1.5.0</code> 的 <code>setStyle</code> 与 <code>animation</code> 写样式与过渡；
-           包内只有 <code>src/</code>，引入的就是源码，没有 <code>dist/</code>。</p>
+        <p>早期三个组件用 <code>oipage@1.5.0</code> 的 <code>setStyle</code> 与 <code>animation</code>；
+           新组件只用浏览器原生 API，不引入新依赖。引入的就是 <code>src/</code> 里的源码。</p>
       </div>
     </div>
   </section>
@@ -87,8 +85,8 @@
   <tbody>{{componentTable}}</tbody>
 </table></div>
     <div class="note" style="margin-top:16px">
-      <b>{{componentCount}} 个组件，全部已实现。</b>
-      完整的分组说明在 <a href="{{base}}components/index.html">组件总览</a>；
+      <b>{{componentCount}} 个已实现，{{plannedCount}} 个在规划里。</b>
+      完整的分组与规划清单在 <a href="{{base}}components/index.html">组件总览</a>；
       值和事件的约定见 <a href="{{base}}guide/api.html">API 规范</a>。
     </div>
   </section>
@@ -118,10 +116,10 @@ import "ll-ui";</pre></div>
   <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
   <div class="code-body"><pre>&lt;ui-switch value="on"&gt;&lt;/ui-switch&gt;
 
-&lt;ui-popup value="off"&gt;
-    &lt;div class="mask" data-close&gt;&lt;/div&gt;
-    &lt;div class="card"&gt;内容由你自己写&lt;/div&gt;
-&lt;/ui-popup&gt;
+&lt;ui-tabs value="0"&gt;
+    &lt;ui-tab title="概览"&gt;内容一&lt;/ui-tab&gt;
+    &lt;ui-tab title="设置"&gt;内容二&lt;/ui-tab&gt;
+&lt;/ui-tabs&gt;
 
 &lt;ui-swiper value="0" style="display:block;height:180px"&gt;
     &lt;ui-swiper-item&gt;1&lt;/ui-swiper-item&gt;

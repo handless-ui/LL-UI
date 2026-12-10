@@ -1,0 +1,56 @@
+<!--meta {"title": "Dialog 对话框 · LL-UI 文档", "desc": "Dialog 对话框的属性、confirm/cancel 事件与焦点处理。", "section": "components", "demos": true}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><span>反馈</span><span class="sep">/</span><span>Dialog 对话框</span></div>
+<h1><em>Component</em>Dialog 对话框</h1>
+<p class="lede">Popup 的「开箱可用」版本：遮罩、标题、底部按钮、Esc 关闭、点遮罩关闭、焦点归还全都写在组件里。正文依旧由你在标签里写。</p>
+<div class="badges"><span class="badge">v0.2.0</span><span class="badge hi">confirm / cancel</span><span class="badge">shadow DOM</span><span class="badge">focus return</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">真实自定义元素 · 真实 src</span></div>
+  <div class="demo-body" data-demo="dialog"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-dialog value="off" title="确认删除？" confirm-text="删除"&gt;
+    删除后无法恢复，确定要继续吗？
+&lt;/ui-dialog&gt;</pre></div>
+</div>
+  <div class="code" style="margin-top:14px">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>const dlg = document.querySelector("ui-dialog");
+
+dlg.setAttribute("value", "on");
+
+dlg.addEventListener("confirm", () =&gt; console.log("用户点了确定"));
+dlg.addEventListener("cancel", () =&gt; console.log("用户取消了"));</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+  <tbody><tr><td>value</td><td><code>"on" | "off"</code></td><td><code>"off"</code></td><td>显隐。用 <code>visibility + opacity</code> 过渡，不会闪首帧。</td></tr><tr><td>title</td><td><code>string</code></td><td><code>""</code></td><td>标题；留空则整行标题区隐藏（右上角关闭按钮也一起隐藏）。</td></tr><tr><td>closable</td><td><code>"true" | "false"</code></td><td><code>true</code></td><td>是否显示右上角关闭按钮。</td></tr><tr><td>actions</td><td><code>"true" | "false"</code></td><td><code>true</code></td><td>是否显示底部按钮；<code>false</code> 时只剩正文。</td></tr><tr><td>confirm-text / cancel-text</td><td><code>string</code></td><td>确定 / 取消</td><td>两个按钮的文案。</td></tr><tr><td>mask-closable</td><td><code>"true" | "false"</code></td><td><code>true</code></td><td>点遮罩是否等同于取消。</td></tr><tr><td>confirm / cancel</td><td><code>CustomEvent</code></td><td>—</td><td>点确定 / 取消（含 Esc、遮罩、关闭按钮）时派发，<code>detail.value</code> 固定为 <code>"off"</code>。</td></tr><tr><td>input / change</td><td><code>CustomEvent</code></td><td>—</td><td>因用户操作而关闭时派发，<code>detail.value</code> 为 <code>"off"</code>。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul>
+    <li><b>confirm 与 cancel 是「意图」而不是「结果」</b>：两个事件派发后组件自己会关闭。要在关闭前拦下来（比如校验失败），别监听 <code>confirm</code>，改成 <code>actions="false"</code> 自己画按钮。</li>
+    <li><b>焦点会还回去</b>：打开时记住 <code>document.activeElement</code>，关闭后 240ms 再 focus 回原处（等过渡结束，避免焦点跳到正在淡出的元素上）。</li>
+    <li><b>Esc 只对最上层有效</b>：现在每个 Dialog 都监听自己的 keydown，多层叠加时最内层先收到，外层不会连带关闭。</li>
+    <li><b>不做焦点陷阱</b>：Tab 到边界会跑到页面其它元素上。需要严格陷阱请在外层加 <code>inert</code>。</li>
+  </ul>
+</div>
+</section>
+
+{{componentPager}}

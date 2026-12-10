@@ -2,7 +2,7 @@
 <div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><span>指南</span><span class="sep">/</span><span>安装与引入</span></div>
 <h1><em>Guide 01</em>安装与引入</h1>
 <p class="lede">LL-UI 没有构建产物：你在页面里 import 的就是 <code>src/</code> 里的源码。因此引入方式有两种 —— 交给打包工具，或者交给浏览器的 import map。</p>
-<div class="badges"><span class="badge">ll-ui 0.2.0-alpha.0</span><span class="badge">oipage 1.5.0</span><span class="badge hi">无 dist</span><span class="badge">纯 ESM</span></div></div>
+<div class="badges"><span class="badge">ll-ui 0.2.0</span><span class="badge">oipage 1.5.0</span><span class="badge hi">无 dist</span><span class="badge">纯 ESM</span></div></div>
 
 <section class="block">
   <div class="block-head"><span class="idx">§ 01</span><h2>环境要求</h2></div>
@@ -10,7 +10,7 @@
   <p>组件是标准的 Custom Elements v1，需要浏览器支持 <code>customElements</code> 与 <code>attachShadow</code>：Chrome 54+ / Safari 10+ / Firefox 63+ 都可以。</p>
   <div class="table-wrap"><table class="spec">
   <thead><tr><th>依赖</th><th>版本</th><th>说明</th></tr></thead>
-  <tbody><tr><td><code>oipage</code></td><td><code>^1.5.0</code></td><td>组件内部用它的 <code>setStyle</code> 与 <code>animation</code>。装 ll-ui 时会自动装上。</td></tr><tr><td>Node.js</td><td>&gt;= 14</td><td>只在安装与本地起服务时需要；浏览器里跑组件不需要 Node。</td></tr><tr><td>HTTP 环境</td><td>必须</td><td>ES module 不能在 <code>file://</code> 下加载，所以文档与 demo 都要通过 http 访问。</td></tr></tbody>
+  <tbody><tr><td><code>oipage</code></td><td><code>^1.5.0</code></td><td>组件内部用它的 <code>setStyle</code> 与 <code>animation</code>。装 ll-ui 时会自动装上。</td></tr><tr><td>Node.js</td><td>>= 14</td><td>只在安装与本地起服务时需要。</td></tr><tr><td>HTTP 环境</td><td>必须</td><td>ES module 不能在 <code>file://</code> 下加载，所以文档与 demo 都要通过 http 访问。</td></tr></tbody>
 </table></div>
 </div>
 </section>
@@ -23,7 +23,7 @@
   <div class="code-head"><span class="file">terminal</span><button data-copy="">复制</button></div>
   <div class="code-body"><pre>npm install --save ll-ui</pre></div>
 </div>
-  <p style="margin-top:14px">注意 <code>oipage</code> 需要停在 <b>1.5.x</b>：npm 上的 2.x 已经改了目录结构，<code>oipage/web/style/index.js</code> 不再存在，组件里的 import 路径会直接失效。</p>
+  <p style="margin-top:14px">注意 <code>oipage</code> 需要停在 <b>1.5.x</b>：npm 上的 2.x 已经改了目录结构，<code>oipage/web/style/index.js</code> 不再存在。</p>
 </div>
 </section>
 
@@ -42,10 +42,14 @@
 
 window.customElements.define("ui-switch", Switch);</pre></div>
 </div>
-  <p style="margin-top:14px">路径建议写全 <code>/index.js</code>：包入口是 <code>src/index.js</code>，目录本身没有自动的 index 解析；打包工具能补上的写法，换到浏览器里就会 404。</p>
-  <div class="note" style="margin-top:14px">
-    <b>没有命名导出。</b>这个版本只提供默认导出的组件类，<code>import { Switch } from "ll-ui"</code> 拿不到东西，也没有 <code>Toast.show()</code> 这类命令式 API。
-  </div>
+  <p><b>命名导出</b> —— 需要命令式 API（例如 <code>Toast.show()</code>）时，从包里取类本身：</p>
+  <div class="code">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>import { Toast } from "ll-ui";
+
+Toast.show("已保存");</pre></div>
+</div>
+  <p style="margin-top:14px">注意单独引入时要带 <code>/index.js</code>：包入口是 <code>src/index.js</code>，目录本身没有 index 解析。</p>
 </div>
 </section>
 
@@ -81,15 +85,10 @@ window.customElements.define("ui-switch", Switch);</pre></div>
   <div class="code">
   <div class="code-head"><span class="file">terminal</span><button data-copy="">复制</button></div>
   <div class="code-body"><pre>npm run dev
-<span class="c"># oipage-cli serve -p 20000</span></pre></div>
+# oipage-cli serve -p 20000</pre></div>
 </div>
-  <p style="margin-top:14px">然后打开 <code>http://localhost:20000/docs/index.html</code>。此时 import map 指向本机 <code>node_modules</code>，跑的是仓库里的源码，改 <code>src/</code> 刷新即生效。</p>
-  <p>只想预览文档，用文档自带的服务（端口 <code>20001</code>，改 <code>apis/</code> 会自动重建）：</p>
-  <div class="code">
-  <div class="code-head"><span class="file">terminal</span><button data-copy="">复制</button></div>
-  <div class="code-body"><pre>npm run docs:dev</pre></div>
-</div>
-  <p style="margin-top:14px">不想用 oipage-cli 也可以：</p>
+  <p style="margin-top:14px">然后打开文档：<code>http://localhost:20000/docs/index.html</code>。此时 import map 指向本机 <code>node_modules</code>，跑的是仓库里的源码，改 <code>src/</code> 刷新即生效。</p>
+  <p>不想用 oipage-cli 也可以：</p>
   <div class="code">
   <div class="code-head"><span class="file">terminal</span><button data-copy="">复制</button></div>
   <div class="code-body"><pre>python3 -m http.server 20000</pre></div>
@@ -98,14 +97,14 @@ window.customElements.define("ui-switch", Switch);</pre></div>
 </section>
 
 <section class="block">
-  <div class="block-head"><span class="idx">§ 06</span><h2>文档站的本地 / 线上切换</h2></div>
+  <div class="block-head"><span class="idx">§ 06</span><h2>docs 目录里的本地 / 线上切换</h2></div>
   <div class="prose">
   <p>这套文档的运行时（<code>docs/assets/js/runtime.js</code>）按访问地址决定依赖来源：</p>
   <div class="table-wrap"><table class="spec">
   <thead><tr><th>访问方式</th><th>oipage 来源</th><th>ll-ui 来源</th></tr></thead>
   <tbody><tr><td>localhost / 127.0.0.1</td><td><code>/node_modules/oipage/</code></td><td><code>/src/index.js</code></td></tr><tr><td>线上域名（或 <code>?cdn=1</code>）</td><td>unpkg → jsdelivr → npmmirror</td><td>unpkg → jsdelivr → npmmirror</td></tr></tbody>
 </table></div>
-  <p style="margin-top:14px">本地用源码，线上用 CDN 上的最新正式版，两边都不留 vendor 副本。文档发布在 GitHub Pages 上，走的就是下面一行。</p>
+  <p style="margin-top:14px">本地用源码，线上用 CDN 上的最新正式版，两边都不留 vendor 副本。</p>
 </div>
 </section>
 

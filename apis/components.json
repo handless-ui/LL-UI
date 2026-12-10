@@ -1,6 +1,20 @@
 {
   "categories": [
     {
+      "slug": "basic",
+      "name": "基础",
+      "en": "Basic",
+      "accent": "#0369a1",
+      "desc": "构成页面的最小零件：按钮、图标这类原子件。"
+    },
+    {
+      "slug": "layout",
+      "name": "布局",
+      "en": "Layout",
+      "accent": "#0e7490",
+      "desc": "组织空间关系：间距、分割线、栅格。"
+    },
+    {
       "slug": "form",
       "name": "表单",
       "en": "Form",
@@ -8,21 +22,95 @@
       "desc": "采集用户的输入与选择，状态都落在 value 上。"
     },
     {
+      "slug": "display",
+      "name": "数据展示",
+      "en": "Data Display",
+      "accent": "#0f766e",
+      "desc": "把数据摆出来：头像、标签、卡片、折叠、进度。"
+    },
+    {
       "slug": "feedback",
       "name": "反馈",
       "en": "Feedback",
       "accent": "#b45309",
-      "desc": "告诉用户发生了什么：弹层、遮罩、浮在上层的操作。"
+      "desc": "告诉用户发生了什么：弹层、对话框、轻提示、加载。"
+    },
+    {
+      "slug": "navigation",
+      "name": "导航",
+      "en": "Navigation",
+      "accent": "#4338ca",
+      "desc": "帮用户在内容之间移动：标签页、面包屑、分页。"
     },
     {
       "slug": "media",
       "name": "媒体",
       "en": "Media",
       "accent": "#9f1239",
-      "desc": "承载图片、卡片流这类内容型组件。"
+      "desc": "承载图、视频与轮播这类内容型组件。"
     }
   ],
   "components": [
+    {
+      "slug": "button",
+      "category": "basic",
+      "name": "Button 按钮",
+      "tag": "ui-button",
+      "status": "ready",
+      "value": "—（无值）",
+      "events": "<code>click</code>",
+      "desc": "一个真正的原生 button：点击、禁用、加载中、占满一行都在这一层处理。"
+    },
+    {
+      "slug": "icon",
+      "category": "basic",
+      "name": "Icon 图标",
+      "tag": "ui-icon",
+      "status": "ready",
+      "value": "—",
+      "events": "—",
+      "desc": "用内联 SVG 的 <code>path</code> 片段拼图标，不依赖字体文件。"
+    },
+    {
+      "slug": "link",
+      "category": "basic",
+      "name": "Link 链接",
+      "tag": "ui-link",
+      "status": "ready",
+      "value": "—",
+      "events": "—",
+      "desc": "带下划线、禁用态与外部链接标记的文字链接。"
+    },
+    {
+      "slug": "space",
+      "category": "layout",
+      "name": "Space 间距",
+      "tag": "ui-space",
+      "status": "ready",
+      "value": "—",
+      "events": "—",
+      "desc": "用属性控制子元素之间的横向 / 纵向间距，替代一堆 margin。"
+    },
+    {
+      "slug": "divider",
+      "category": "layout",
+      "name": "Divider 分割线",
+      "tag": "ui-divider",
+      "status": "ready",
+      "value": "—",
+      "events": "—",
+      "desc": "横竖两个方向的分割线，可在中间嵌文字。"
+    },
+    {
+      "slug": "grid",
+      "category": "layout",
+      "name": "Grid 栅格",
+      "tag": "ui-row / ui-col",
+      "status": "ready",
+      "value": "—",
+      "events": "—",
+      "desc": "24 栏栅格：ui-row 管间距与对齐，ui-col 用 span / offset 分配宽度。"
+    },
     {
       "slug": "switch",
       "category": "form",
@@ -32,6 +120,176 @@
       "value": "<code>\"on\"</code> / <code>\"off\"</code>",
       "events": "<code>input</code> <code>change</code>",
       "desc": "两个状态的开关，状态写在 value 属性上，界面放在 shadow DOM 里。"
+    },
+    {
+      "slug": "input",
+      "category": "form",
+      "name": "Input 输入框",
+      "tag": "ui-input",
+      "status": "ready",
+      "value": "字符串，默认 <code>\"\"</code>",
+      "events": "<code>input</code> <code>change</code>",
+      "desc": "包了一层原生 input 的输入框，值走 value 属性，聚焦态由内部原生控件负责。"
+    },
+    {
+      "slug": "textarea",
+      "category": "form",
+      "name": "Textarea 多行输入",
+      "tag": "ui-textarea",
+      "status": "ready",
+      "value": "字符串",
+      "events": "<code>input</code> <code>change</code>",
+      "desc": "自适应高度的多行输入框。"
+    },
+    {
+      "slug": "select",
+      "category": "form",
+      "name": "Select 下拉选择",
+      "tag": "ui-select",
+      "status": "ready",
+      "value": "选中项的 value",
+      "events": "<code>input</code> <code>change</code>",
+      "desc": "原生 option 作数据源，鼠标与键盘都能选，value 就是选中项的 value。"
+    },
+    {
+      "slug": "checkbox",
+      "category": "form",
+      "name": "Checkbox 复选框",
+      "tag": "ui-checkbox",
+      "status": "ready",
+      "value": "<code>\"on\"</code> / <code>\"off\"</code>",
+      "events": "<code>input</code> <code>change</code>",
+      "desc": "多选用的勾选框，与 Switch 同一套 on / off 语法，支持空格键切换。"
+    },
+    {
+      "slug": "radio",
+      "category": "form",
+      "name": "Radio 单选框",
+      "tag": "ui-radio / ui-radio-group",
+      "status": "ready",
+      "value": "选中项的 value",
+      "events": "<code>input</code> <code>change</code>",
+      "desc": "单选按钮。单独用是自己管自己的 checked；放进 ui-radio-group 后由 group 统一发事件。"
+    },
+    {
+      "slug": "slider",
+      "category": "form",
+      "name": "Slider 滑块",
+      "tag": "ui-slider",
+      "status": "ready",
+      "value": "数字字符串",
+      "events": "<code>input</code> <code>change</code>",
+      "desc": "带 min / max / step 的取值滑块，拖动过程中每次变化都同时派发 input 与 change。"
+    },
+    {
+      "slug": "rate",
+      "category": "form",
+      "name": "Rate 评分",
+      "tag": "ui-rate",
+      "status": "ready",
+      "value": "数字字符串",
+      "events": "<code>input</code> <code>change</code>",
+      "desc": "星级评分，支持半星与只读模式。"
+    },
+    {
+      "slug": "upload",
+      "category": "form",
+      "name": "Upload 上传",
+      "tag": "ui-upload",
+      "status": "ready",
+      "value": "files（File[]）",
+      "events": "<code>select</code> <code>remove</code>",
+      "desc": "选择文件并回传列表，不绑定任何上传后端。"
+    },
+    {
+      "slug": "avatar",
+      "category": "display",
+      "name": "Avatar 头像",
+      "tag": "ui-avatar",
+      "status": "ready",
+      "value": "—",
+      "events": "—",
+      "desc": "图片 / 文字 / 图标三种占位，内置尺寸与形状。"
+    },
+    {
+      "slug": "tag",
+      "category": "display",
+      "name": "Tag 标签",
+      "tag": "ui-tag",
+      "status": "ready",
+      "value": "—",
+      "events": "<code>close</code>",
+      "desc": "小号状态标记，可关闭。"
+    },
+    {
+      "slug": "badge",
+      "category": "display",
+      "name": "Badge 徽标",
+      "tag": "ui-badge",
+      "status": "ready",
+      "value": "数字",
+      "events": "—",
+      "desc": "数字角标与小红点，挂在任意子元素右上角。"
+    },
+    {
+      "slug": "card",
+      "category": "display",
+      "name": "Card 卡片",
+      "tag": "ui-card",
+      "status": "ready",
+      "value": "—",
+      "events": "—",
+      "desc": "带标题、封面、内容与底部操作区的容器。"
+    },
+    {
+      "slug": "collapse",
+      "category": "display",
+      "name": "Collapse 折叠面板",
+      "tag": "ui-collapse / ui-collapse-item",
+      "status": "ready",
+      "value": "展开项的索引",
+      "events": "<code>input</code> <code>change</code>",
+      "desc": "一次展开一项或多项的内容折叠。"
+    },
+    {
+      "slug": "empty",
+      "category": "display",
+      "name": "Empty 空状态",
+      "tag": "ui-empty",
+      "status": "ready",
+      "value": "—",
+      "events": "—",
+      "desc": "没有数据时的占位图与提示文案。"
+    },
+    {
+      "slug": "progress",
+      "category": "display",
+      "name": "Progress 进度条",
+      "tag": "ui-progress",
+      "status": "ready",
+      "value": "0–100",
+      "events": "—",
+      "desc": "线性与环形两种进度展示。"
+    },
+    {
+      "slug": "skeleton",
+      "category": "display",
+      "name": "Skeleton 骨架屏",
+      "tag": "ui-skeleton",
+      "status": "ready",
+      "value": "—",
+      "events": "—",
+      "desc": "内容加载前的灰块占位，支持行数与头像形态。"
+    },
+    {
+      "slug": "table",
+      "category": "display",
+      "name": "Table 表格",
+      "tag": "ui-table",
+      "status": "ready",
+      "value": "—",
+      "events": "<code>sort</code>",
+      "desc": "轻量数据表格，只做渲染与排序，不做虚拟滚动。"
     },
     {
       "slug": "popup",
@@ -44,6 +302,116 @@
       "desc": "全屏遮罩层，只负责显隐；内容与关闭逻辑都留给宿主。"
     },
     {
+      "slug": "dialog",
+      "category": "feedback",
+      "name": "Dialog 对话框",
+      "tag": "ui-dialog",
+      "status": "ready",
+      "value": "<code>\"on\"</code> / <code>\"off\"</code>",
+      "events": "<code>confirm</code> <code>cancel</code>",
+      "desc": "带标题、正文与确定 / 取消的对话框，支持 Esc、点遮罩关闭和焦点归还。"
+    },
+    {
+      "slug": "toast",
+      "category": "feedback",
+      "name": "Toast 轻提示",
+      "tag": "ui-toast",
+      "status": "ready",
+      "value": "<code>\"on\"</code> / <code>\"off\"</code>",
+      "events": "<code>close</code>",
+      "desc": "命令式调用 Toast.show()，自动消失并自己清理节点。"
+    },
+    {
+      "slug": "loading",
+      "category": "feedback",
+      "name": "Loading 加载",
+      "tag": "ui-loading",
+      "status": "ready",
+      "value": "<code>\"on\"</code> / <code>\"off\"</code>",
+      "events": "—",
+      "desc": "转圈加载占位，可内联也可铺满全屏做遮罩。"
+    },
+    {
+      "slug": "action-sheet",
+      "category": "feedback",
+      "name": "ActionSheet 动作面板",
+      "tag": "ui-action-sheet",
+      "status": "ready",
+      "value": "<code>\"on\"</code> / <code>\"off\"</code>",
+      "events": "<code>input</code> <code>change</code> <code>cancel</code>",
+      "desc": "从底部升起的操作菜单，选项用 <code>option</code> 子节点声明。"
+    },
+    {
+      "slug": "notice-bar",
+      "category": "feedback",
+      "name": "NoticeBar 通知栏",
+      "tag": "ui-notice-bar",
+      "status": "ready",
+      "value": "—",
+      "events": "<code>close</code> <code>link</code>",
+      "desc": "页内通知条，支持滚动播报、四种语义色与关闭。"
+    },
+    {
+      "slug": "pull-refresh",
+      "category": "feedback",
+      "name": "PullRefresh 下拉刷新",
+      "tag": "ui-pull-refresh",
+      "status": "ready",
+      "value": "<code>\"on\"</code> / <code>\"off\"</code>（refreshing）",
+      "events": "<code>refresh</code>",
+      "desc": "触摸下拉触发 refresh 事件，由宿主决定何时结束。"
+    },
+    {
+      "slug": "tabs",
+      "category": "navigation",
+      "name": "Tabs 标签页",
+      "tag": "ui-tabs / ui-tab",
+      "status": "ready",
+      "value": "索引 <code>\"0\"</code>…",
+      "events": "<code>input</code> <code>change</code>",
+      "desc": "标签页容器，子元素是 ui-tab；索引写在 value 上，支持方向键切换。"
+    },
+    {
+      "slug": "breadcrumb",
+      "category": "navigation",
+      "name": "Breadcrumb 面包屑",
+      "tag": "ui-breadcrumb",
+      "status": "ready",
+      "value": "—",
+      "events": "<code>navigate</code>",
+      "desc": "层级路径展示，最后一项自动弱化并接管跳转。"
+    },
+    {
+      "slug": "pagination",
+      "category": "navigation",
+      "name": "Pagination 分页",
+      "tag": "ui-pagination",
+      "status": "ready",
+      "value": "当前页码（从 1 开始）",
+      "events": "<code>input</code> <code>change</code>",
+      "desc": "页码 + 上一页 / 下一页，带省略号折叠与精简模式。"
+    },
+    {
+      "slug": "steps",
+      "category": "navigation",
+      "name": "Steps 步骤条",
+      "tag": "ui-steps / ui-step",
+      "status": "ready",
+      "value": "当前步骤索引 <code>\"0\"</code>…",
+      "events": "—",
+      "desc": "横向流程进度展示，子元素是 ui-step。"
+    },
+    {
+      "slug": "index-bar",
+      "category": "navigation",
+      "name": "IndexBar 索引栏",
+      "tag": "ui-index-bar",
+      "status": "ready",
+      "value": "当前激活键",
+      "events": "<code>select</code>",
+      "desc": "通讯录式的右侧字母索引，浮出当前键的大号提示。"
+    },
+    {
       "slug": "swiper",
       "category": "media",
       "name": "Swiper 轮播",
@@ -52,6 +420,26 @@
       "value": "索引 <code>\"0\"</code>…",
       "events": "<code>input</code> <code>change</code>",
       "desc": "水平轮播，子元素是 ui-swiper-item，支持拖拽与 5 秒自动播放。"
+    },
+    {
+      "slug": "image-preview",
+      "category": "media",
+      "name": "ImagePreview 图片预览",
+      "tag": "ui-image-preview",
+      "status": "ready",
+      "value": "当前图片索引",
+      "events": "<code>input</code> <code>change</code> <code>close</code>",
+      "desc": "全屏图片预览，支持按钮、键盘与左右滑动翻页，内部不依赖 ui-swiper。"
+    },
+    {
+      "slug": "video",
+      "category": "media",
+      "name": "Video 播放器",
+      "tag": "ui-video",
+      "status": "ready",
+      "value": "—",
+      "events": "<code>play</code> <code>pause</code> <code>ended</code>",
+      "desc": "包一层原生 video，补封面、比例与移动端属性。"
     }
   ]
 }

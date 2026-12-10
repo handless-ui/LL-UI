@@ -1,0 +1,51 @@
+<!--meta {"title": "Video 播放器 · LL-UI 文档", "desc": "Video 的封面、比例、控制与事件转发。", "section": "components", "demos": true}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><span>媒体</span><span class="sep">/</span><span>Video 播放器</span></div>
+<h1><em>Component</em>Video 播放器</h1>
+<p class="lede">只包一层原生 <code>video</code>：封面、比例、圆角与"待播放"占位。播放控制仍是浏览器原生的那套，不自绘工具栏。</p>
+<div class="badges"><span class="badge">v0.2.0</span><span class="badge hi">poster</span><span class="badge">ratio</span><span class="badge">事件转发</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">真实自定义元素 · 真实 src</span></div>
+  <div class="demo-body" data-demo="video"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-video src="https://cdn.example.com/media/intro.mp4" poster="https://cdn.example.com/media/cover.jpg"
+          ratio="16:9" title="产品介绍"&gt;&lt;/ui-video&gt;</pre></div>
+</div>
+  <div class="code" style="margin-top:14px">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>video.play();
+video.addEventListener("timeupdate", …); <span class="c">// 原生事件照旧可用</span>
+video.addEventListener("ended", () =&gt; console.log("播完"));</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+  <tbody><tr><td>src</td><td><code>string</code></td><td>—</td><td>视频地址。</td></tr><tr><td>poster</td><td><code>string</code></td><td>—</td><td>封面图；不写就显示"待播放"占位。</td></tr><tr><td>title</td><td><code>string</code></td><td>—</td><td>播放器 aria-label 与占位文案。</td></tr><tr><td>ratio</td><td><code>string</code></td><td><code>"16:9"</code></td><td>16:9 / 4:3 / 1:1 / 21:9 / auto。</td></tr><tr><td>controls</td><td>布尔属性</td><td><code>true</code></td><td><code>"false"</code> 去掉原生控制条，只留画面。</td></tr><tr><td>loop / muted / autoplay</td><td>布尔属性</td><td>—</td><td>直通原生同名属性。</td></tr><tr><td>video</td><td><code>HTMLVideoElement</code></td><td>—</td><td>property，拿到内部原生元素，方便做截图、弹幕等。</td></tr><tr><td>play / pause</td><td>方法</td><td>—</td><td>转发给内部 video；play 的 Promise 拒绝会被吞掉。</td></tr><tr><td>play / pause / ended / loadedmetadata</td><td><code>CustomEvent</code></td><td>—</td><td>视频事件转出来，<code>detail = { value, currentTime, duration }</code>。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul>
+    <li><b>不自绘工具栏</b>：全屏、倍速、画中画都靠浏览器原生；要定制自己接管 <code>controls="false"</code>。</li>
+    <li><b>事件不穿透 shadow</b>：所以组件把常用事件转成自定义事件，detail 里带时间与时长。</li>
+    <li><b>跨域与格式</b>：H.264 MP4 兼容性最好；需要字幕请用内部 <code>video</code> 加 <code>track</code>。</li>
+  </ul>
+</div>
+</section>
+
+{{componentPager}}

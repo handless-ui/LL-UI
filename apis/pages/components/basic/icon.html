@@ -1,0 +1,53 @@
+<!--meta {"title": "Icon 图标 · LL-UI 文档", "desc": "Icon 图标的内置集、自定义 path 与尺寸颜色。", "section": "components", "demos": true}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><span>基础</span><span class="sep">/</span><span>Icon 图标</span></div>
+<h1><em>Component</em>Icon 图标</h1>
+<p class="lede">一个标签画一个图标：内置一套常用 path，也可以把自己的 <code>d</code> 片段直接塞进 <code>path</code>。不加载字体、不请求图片。</p>
+<div class="badges"><span class="badge">v0.2.0</span><span class="badge hi">name / path</span><span class="badge">内联 SVG</span><span class="badge">spin</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">真实自定义元素 · 真实 src</span></div>
+  <div class="demo-body" data-demo="icon"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-icon name="check"&gt;&lt;/ui-icon&gt;
+&lt;ui-icon name="refresh" spin&gt;&lt;/ui-icon&gt;
+&lt;ui-icon name="star" size="28"&gt;&lt;/ui-icon&gt;
+&lt;ui-icon path="M3 12h18M12 3v18" size="18" color="#d92d20"&gt;&lt;/ui-icon&gt;</pre></div>
+</div>
+  <div class="code" style="margin-top:14px">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>const Ctor = window.customElements.get("ui-icon");
+Ctor.icons;   <span class="c">// 内置图标名列表，方便做图标选择器</span></pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+  <tbody><tr><td>name</td><td><code>string</code></td><td><code>"info"</code> 兜底</td><td>内置图标名：check / close / plus / minus / search / arrowRight / arrowLeft / arrowUp / arrowDown / info / warn / user / mail / bell / settings / home / download / upload / refresh / more / star。</td></tr><tr><td>path</td><td><code>string</code></td><td><code>""</code></td><td>自定义 SVG 的 <code>d</code> 片段，优先级高于 <code>name</code>。</td></tr><tr><td>size</td><td><code>number</code></td><td><code>20</code></td><td>边长（px）。</td></tr><tr><td>color</td><td><code>string</code></td><td>继承父级</td><td>颜色，不写就跟着文字走。</td></tr><tr><td>label</td><td><code>string</code></td><td><code>""</code></td><td>无障碍名称。不写则该图标对读屏隐藏（纯装饰）。</td></tr><tr><td>filled</td><td>布尔属性</td><td>—</td><td>实心填充；内置 <code>star</code> 默认就是实心。</td></tr><tr><td>spin</td><td>布尔属性</td><td>—</td><td>持续旋转（loading / refresh）；系统开了减少动效会自动放慢。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul>
+    <li><b>线条是 stroke 画的</b>：内置图标都按 1.9 的线宽设计，<code>filled</code> 会切成填充模式，stroke 关掉。</li>
+    <li><b>矢量不缩放失真</b>：<code>vector-effect: non-scaling-stroke</code>，放大到 64px 线宽依然稳定。</li>
+    <li><b>一张 path 只能一笔</b>：多个图形用 <code>M</code> 分段串在同一个 <code>d</code> 里，不是写多条 path。</li>
+    <li><b>没有点击能力</b>：需要点击就套一层 <code>ui-button</code>，图标本身不可聚焦、不派发事件。</li>
+  </ul>
+</div>
+</section>
+
+{{componentPager}}

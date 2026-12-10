@@ -1,0 +1,59 @@
+<!--meta {"title": "Tabs 标签页 · LL-UI 文档", "desc": "Tabs 标签页与 ui-tab 的配合、索引事件与键盘切换。", "section": "components", "demos": true}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><span>导航</span><span class="sep">/</span><span>Tabs 标签页</span></div>
+<h1><em>Component</em>Tabs 标签页</h1>
+<p class="lede">顶部按钮条由组件根据 <code>ui-tab</code> 的 <code>title</code> 生成，当前索引写在 <code>value</code> 上。和 Swiper 一样是「索引型」组件，语义不同、写法同构。</p>
+<div class="badges"><span class="badge">v0.2.0</span><span class="badge hi">索引 value</span><span class="badge">ui-tab</span><span class="badge">← →</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">真实自定义元素 · 真实 src</span></div>
+  <div class="demo-body" data-demo="tabs"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-tabs value="0"&gt;
+    &lt;ui-tab title="概览"&gt;概览的内容&lt;/ui-tab&gt;
+    &lt;ui-tab title="用量"&gt;用量图表&lt;/ui-tab&gt;
+    &lt;ui-tab title="设置"&gt;设置表单&lt;/ui-tab&gt;
+&lt;/ui-tabs&gt;</pre></div>
+</div>
+  <div class="code" style="margin-top:14px">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>const tabs = document.querySelector("ui-tabs");
+
+tabs.addEventListener("change", e =&gt; {
+    console.log(e.detail.value);   <span class="c">// "0" / "1" / "2"</span>
+});
+
+tabs.setAttribute("value", "2");   <span class="c">// 外部切页，只切换面板</span></pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>挂在</th><th>类型</th><th>说明</th></tr></thead>
+  <tbody><tr><td>value</td><td><code>ui-tabs</code></td><td>索引字符串</td><td><code>"0"</code> 起。超出范围会被夹到首尾。</td></tr><tr><td>title</td><td><code>ui-tab</code></td><td><code>string</code></td><td>顶部按钮的文字。改它按钮会跟着重建。</td></tr><tr><td>input / change</td><td><code>ui-tabs</code></td><td><code>CustomEvent</code></td><td>用户切换时派发，<code>detail.value</code> 为新索引。</td></tr><tr><td>hidden</td><td><code>ui-tab</code></td><td>布尔属性</td><td>组件用它标记「当前不显示」的面板，别手动维护。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul>
+    <li><b>标题从子节点读</b>：按钮条不是你在 HTML 里写的，是 <code>ui-tab[title]</code> 生成的。所以 <code>title</code> 必须写，否则显示 <code>Tab 1</code>。</li>
+    <li><b>动态增删可以</b>：组件用 <code>MutationObserver</code> 监听子节点与 <code>title</code> 属性，后插入的 <code>ui-tab</code> 会自动进按钮条。</li>
+    <li><b>键盘可用</b>：按钮条支持 <code>←</code> / <code>→</code> 切换并自动聚焦到新的按钮；<code>aria-selected</code> 同步维护。</li>
+    <li><b>面板会滚动到可见</b>：切换时对活动面板做 <code>scrollIntoView({ block: "nearest" })</code>，避免长页面切页后停在半空。不想让它动，加 <code>scroll-into-view="false"</code>。</li>
+  </ul>
+</div>
+</section>
+
+{{componentPager}}

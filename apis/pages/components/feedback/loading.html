@@ -1,0 +1,56 @@
+<!--meta {"title": "Loading 加载 · LL-UI 文档", "desc": "Loading 加载的尺寸、内联与全屏遮罩模式。", "section": "components", "demos": true}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><span>反馈</span><span class="sep">/</span><span>Loading 加载</span></div>
+<h1><em>Component</em>Loading 加载</h1>
+<p class="lede">一个转圈加一句文案。默认内联在内容流里；加一个 <code>full</code> 就变成铺满视口的遮罩，用来挡住整页操作。</p>
+<div class="badges"><span class="badge">v0.2.0</span><span class="badge hi">value: on / off</span><span class="badge">inline</span><span class="badge">full screen</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">真实自定义元素 · 真实 src</span></div>
+  <div class="demo-body" data-demo="loading"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre><span class="c">&lt;!-- 内联：跟在文字后面 --&gt;</span>
+正在同步数据 &lt;ui-loading text="同步中"&gt;&lt;/ui-loading&gt;
+
+<span class="c">&lt;!-- 全屏遮罩：value="off" 时整体隐藏 --&gt;</span>
+&lt;ui-loading full text="正在提交…" value="on"&gt;&lt;/ui-loading&gt;</pre></div>
+</div>
+  <div class="code" style="margin-top:14px">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>const ld = document.querySelector("ui-loading");
+
+ld.setAttribute("value", "off");   <span class="c">// 完成，隐藏</span>
+ld.setAttribute("text", "上传中 60%");</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+  <tbody><tr><td>value</td><td><code>"on" | "off"</code></td><td><code>"on"</code></td><td>写了这个标签就默认显示；<code>"off"</code> 时整体 <code>display: none</code>。</td></tr><tr><td>text</td><td><code>string</code></td><td><code>""</code></td><td>转圈右侧的文案，留空则只显示转圈。</td></tr><tr><td>size</td><td><code>"small" | "medium" | "large"</code></td><td><code>"medium"</code></td><td>转圈直径 14 / 20 / 28。</td></tr><tr><td>full</td><td>布尔属性</td><td>—</td><td>全屏遮罩模式：<code>position: fixed; inset: 0</code>，带半透明底与模糊。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul>
+    <li><b>默认是显示的</b>：这个组件的默认值和其他组件相反——不写 <code>value</code> 就是 <code>on</code>，因为「放上去就是要转」。</li>
+    <li><b>全屏模式会挡交互</b>：遮罩层铺满视口，点击落在遮罩上，下面的按钮点不到。好处是不用自己加 <code>inert</code>，坏处是别忘了关。</li>
+    <li><b>骨架屏是另一个组件</b>：需要「先把版面撑出来」的加载感，用规划中的 <code>ui-skeleton</code>，别拿 Loading 硬撑。</li>
+    <li><b>无障碍已内置</b>：<code>role="status"</code> + <code>aria-live="polite"</code>，转圈本身标了 <code>aria-hidden</code>，读屏只念文案。</li>
+  </ul>
+</div>
+</section>
+
+{{componentPager}}

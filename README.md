@@ -1,6 +1,6 @@
 # LL-UI
 
-**跨端的 WebComponents 组件库** —— 没有框架、没有编译产物、没有 CSS 文件，三个标签直接开箱用。
+**跨端的 WebComponents 组件库** —— 没有框架、没有编译产物、没有 CSS 文件，44 个自定义元素开箱即用。
 
 <p>
     <a href="https://zxl20070701.github.io/toolbox/#/npm-download?packages=ll-ui&interval=7">
@@ -33,18 +33,20 @@ React、Vue、原生页面都认，没有框架绑定，也没有需要构建的
 
 ## 组件
 
+共 39 个组件（44 个自定义元素），分基础、布局、表单、数据展示、反馈、导航、媒体七类，
+完整清单见[组件总览](https://handless-ui.github.io/LL-UI/components/)：
+
 | 自定义元素 | 值 | 事件 | 说明 |
 | --- | --- | --- | --- |
 | `<ui-switch>` | `"on"` / `"off"` | `input`、`change` | 开关，点击切换，`detail.value` 回传新状态 |
 | `<ui-popup>` | `"on"` / `"off"` | — | 全屏弹层，内容与关闭逻辑由宿主自己写 |
 | `<ui-swiper>` | 索引数字，默认 `0` | `input`、`change` | 轮播，子元素是 `<ui-swiper-item>`，支持拖拽与自动轮播 |
 
-> 三个组件的样式都用 `oipage` 的 `setStyle` 写在 JS 里：
-> Switch 放在 shadow DOM 中隔离，Popup 与 Swiper 要承载你写的子元素，所以留在 light DOM 里。
+> 所有组件的样式都用 `oipage` 的 `setStyle` 写在 JS 里，按内容需要放在 shadow DOM 或 light DOM。
 
 有两处和「直觉」不太一样，先记下可以少踩坑：
 
-- 只认 `attribute`。这个版本没有属性反射，`el.value = 2` 不会生效，请用 `setAttribute` / `getAttribute`。
+- 值只认 `value` 属性。`el.value = "on"` 和 `setAttribute("value", "on")` 等价（组件内部做了 property ↔ attribute 同步），但外部赋值只同步界面，不派发事件。
 - 事件不冒泡（`bubbles: false, composed: false`），监听必须挂在元素自己身上。
 
 ## 安装
@@ -56,7 +58,7 @@ npm install --save ll-ui
 `oipage` 会作为依赖自动装上，请保持 `1.5.x`（2.x 改了目录结构，组件里的 import 路径会失效）。
 
 ```js
-// 一次性注册三个自定义元素
+// 一次性注册全部自定义元素
 import "ll-ui";
 ```
 
@@ -104,6 +106,7 @@ window.customElements.define("ui-switch", Switch);
 - [安装与引入](https://handless-ui.github.io/LL-UI/guide/installation.html) —— 环境要求、全局 / 单独引入、import map
 - [使用方式](https://handless-ui.github.io/LL-UI/guide/usage.html) —— attribute、事件、shadow DOM 边界、跨框架用法
 - [API 规范](https://handless-ui.github.io/LL-UI/guide/api.html) —— 命名、value 语义、事件时序、样式边界、TS 现状
+- [组件总览](https://handless-ui.github.io/LL-UI/components/) —— 39 个组件的清单与实时预览
 - [Switch 开关](https://handless-ui.github.io/LL-UI/components/form/switch.html)
 - [Popup 弹层](https://handless-ui.github.io/LL-UI/components/feedback/popup.html)
 - [Swiper 轮播](https://handless-ui.github.io/LL-UI/components/media/swiper.html)
@@ -117,6 +120,8 @@ npm run docs        # 生成 docs/
 npm run docs:dev    # 生成 + 本地预览 http://localhost:20001/docs/
 ```
 
+预览必须在 HTTP 下打开（`file://` 加载不了 ES module）；地址上加 `?cdn=1` 可以强制走 CDN 上的 `ll-ui@latest` 与 `oipage@1.5.0`，用来验证发布版。
+
 ## 本地开发
 
 ```bash
@@ -125,6 +130,8 @@ npm run dev
 ```
 
 此时文档里的 demo 走本地 `node_modules/oipage` 与仓库里的 `src/`，改源码刷新即生效。
+
+`examples/` 下是每个组件的独立示例页（不参与文档生成，也不进 npm 包），入口是 `examples/index.html`，同样需要先装依赖。
 
 ## 版权
 

@@ -1,0 +1,65 @@
+<!--meta {"title": "Collapse 折叠面板 · LL-UI 文档", "desc": "Collapse 折叠面板的展开值、手风琴模式与子项用法。", "section": "components", "demos": true}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><span>数据展示</span><span class="sep">/</span><span>Collapse 折叠面板</span></div>
+<h1><em>Component</em>Collapse 折叠面板</h1>
+<p class="lede">容器 <code>ui-collapse</code> 管展开状态，子项 <code>ui-collapse-item</code> 只管自己的标题与内容。<code>value</code> 是展开项的索引，多个用逗号分隔。</p>
+<div class="badges"><span class="badge">v0.2.0</span><span class="badge hi">value: "0,2"</span><span class="badge">accordion</span><span class="badge">input + change</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">真实自定义元素 · 真实 src</span></div>
+  <div class="demo-body" data-demo="collapse"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-collapse bordered value="0"&gt;
+    &lt;ui-collapse-item title="运费怎么算？"&gt;
+        满 99 免运费，其余按重量阶梯计费。
+    &lt;/ui-collapse-item&gt;
+    &lt;ui-collapse-item title="可以开票吗？"&gt;
+        支持电子普票与专票，下单后在订单页申请。
+    &lt;/ui-collapse-item&gt;
+    &lt;ui-collapse-item title="这项暂时不可用" disabled&gt;
+        灰掉的面板点不开。
+    &lt;/ui-collapse-item&gt;
+&lt;/ui-collapse&gt;</pre></div>
+</div>
+  <div class="code" style="margin-top:14px">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>const collapse = document.querySelector("ui-collapse");
+
+collapse.addEventListener("change", (event) =&gt; {
+    console.log(event.detail.value);   <span class="c">// "0" 或 "0,2"</span>
+});
+
+<span class="c">// 手风琴：一次只开一项</span>
+collapse.accordion = true;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+  <tbody><tr><td>value</td><td><code>string</code></td><td><code>""</code></td><td>展开项索引，多个用逗号分隔，如 <code>"0,2"</code>；空串表示全收起。</td></tr><tr><td>accordion</td><td>布尔属性</td><td>—</td><td>手风琴模式，最多同时展开一项。</td></tr><tr><td>bordered</td><td>布尔属性</td><td>—</td><td>给容器加外框与圆角。</td></tr><tr><td>input / change</td><td><code>CustomEvent</code></td><td>—</td><td>用户点击标题展开或收起时同时派发，<code>detail.value</code> 为新值，<code>detail.open</code> 是索引数组。</td></tr><tr><td>title（子项）</td><td><code>string</code></td><td>—</td><td>面板标题，也可用 <code>slot="title"</code> 放自定义内容。</td></tr><tr><td>disabled（子项）</td><td>布尔属性</td><td>—</td><td>禁用后点不开，标题按钮移出 Tab 序列。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul>
+    <li><b>状态在父级</b>：子项不维护自己的 <code>value</code>，<code>open</code> 属性由 <code>ui-collapse</code> 写入，外部改父级 <code>value</code> 即可整体控制。</li>
+    <li><b>只在用户点击时派事件</b>：外部 <code>setAttribute("value", ...)</code> 只同步界面，不回派，避免「事件里改值」的循环。</li>
+    <li><b>用 slot 而不是 textContent</b>：子项标题优先读 <code>title</code> 属性；要加图标或角标就改用 <code>slot="title"</code>。</li>
+  </ul>
+</div>
+</section>
+
+{{componentPager}}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LL-UI | Breadcrumb 面包屑</title>
+<link rel="stylesheet" href="../assets/demo.css">
+<script type="importmap">{ "imports": { "oipage/": "../../node_modules/oipage/" } }</script>
+<script type="module" src="../../src/index.js"></script>
+</head>
+<body>
+<main class="shell">
+    <header class="pagehead">
+        <div class="crumb">Navigation · Breadcrumb</div>
+        <h1>Breadcrumb 面包屑</h1>
+        <p>子节点顺序就是层级；非末级链接会被拦下默认跳转，改派 navigate 事件给前端路由。</p>
+    </header>
+
+    <section class="panel">
+        <h2>层级路径</h2>
+        <p class="sub">separator="/" · 最后一项自动弱化</p>
+        <ui-breadcrumb id="bc" separator="/">
+            <a href="#home">首页</a>
+            <a href="#orders">订单</a>
+            <a href="#detail">订单 #20261122</a>
+            <span>售后</span>
+        </ui-breadcrumb>
+        <div class="readout" id="out">点前几项试试（不会真的跳走）</div>
+    </section>
+</main>
+<script type="module">
+    const bc = document.getElementById("bc");
+    const out = document.getElementById("out");
+    bc.addEventListener("navigate", (e) => {
+        out.textContent = `navigate → ${e.detail.href}`;
+    });
+</script>
+</body>
+</html>

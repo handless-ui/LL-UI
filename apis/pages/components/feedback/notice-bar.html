@@ -1,0 +1,52 @@
+<!--meta {"title": "NoticeBar 通知栏 · LL-UI 文档", "desc": "NoticeBar 的语义色、滚动播报与关闭。", "section": "components", "demos": true}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><span>反馈</span><span class="sep">/</span><span>NoticeBar 通知栏</span></div>
+<h1><em>Component</em>NoticeBar 通知栏</h1>
+<p class="lede">页内的一条通知。短文案换行展示，长文案可以滚动播报；四种语义色、可关闭、可带一个右侧跳转按钮。</p>
+<div class="badges"><span class="badge">v0.2.0</span><span class="badge hi">scrollable</span><span class="badge">info / success / warning / danger</span><span class="badge">link-text</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">真实自定义元素 · 真实 src</span></div>
+  <div class="demo-body" data-demo="notice-bar"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-notice-bar type="warning" closable link-text="查看规则"&gt;
+    本周五 23:00 起进行计费系统升级，期间开票会延迟 30 分钟。
+&lt;/ui-notice-bar&gt;
+
+&lt;ui-notice-bar text="长文案……" scrollable speed="18"&gt;&lt;/ui-notice-bar&gt;</pre></div>
+</div>
+  <div class="code" style="margin-top:14px">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>bar.addEventListener("close", () =&gt; saveDismiss("billing"));</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+  <tbody><tr><td>text</td><td><code>string</code></td><td>—</td><td>文案；不写则取子节点文本，方便直接写 HTML 内容。</td></tr><tr><td>type</td><td><code>string</code></td><td><code>"info"</code></td><td>info / success / warning / danger，决定底色、描边与图标。</td></tr><tr><td>scrollable</td><td>布尔属性</td><td>—</td><td>横向滚动播报，悬停暂停。</td></tr><tr><td>speed</td><td><code>number</code></td><td><code>14</code></td><td>滚动一轮的秒数，越大越慢。</td></tr><tr><td>closable</td><td>布尔属性</td><td>—</td><td>显示右侧关闭按钮。</td></tr><tr><td>link-text</td><td><code>string</code></td><td>—</td><td>文案末尾的跳转按钮；点它派 <code>link</code> 事件。</td></tr><tr><td>close</td><td><code>CustomEvent</code></td><td>—</td><td>关闭按钮点击后派发；组件只隐藏自己，不派值。</td></tr><tr><td>link</td><td><code>CustomEvent</code></td><td>—</td><td>点「查看详情」时派发，宿主自己决定跳哪。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul>
+    <li><b>滚动是装饰</b>：<code>scrollable</code> 用两份文案首尾相接做无缝循环，读屏仍然只读一份。</li>
+    <li><b>关闭不销毁</b>：点 × 只是把宿主 <code>hidden</code> 起来，想恢复就把它设回可见并重设文案。</li>
+    <li><b>尊重减少动效</b>：系统开了 <code>prefers-reduced-motion</code> 时建议把 <code>scrollable</code> 换成换行文案。</li>
+  </ul>
+</div>
+</section>
+
+{{componentPager}}

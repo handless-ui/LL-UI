@@ -1,0 +1,56 @@
+<!--meta {"title": "Steps 步骤条 · LL-UI 文档", "desc": "Steps 的当前步骤、完成态与子项声明。", "section": "components", "demos": true}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><span>导航</span><span class="sep">/</span><span>Steps 步骤条</span></div>
+<h1><em>Component</em>Steps 步骤条</h1>
+<p class="lede">横向流程展示：给当前索引，其余自动分到"已完成 / 进行中 / 待开始"三态。子元素是 <code>ui-step</code>，只写 <code>title</code> 和 <code>desc</code>。</p>
+<div class="badges"><span class="badge">v0.2.0</span><span class="badge hi">ui-step</span><span class="badge">三态自动推</span><span class="badge">可点</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">真实自定义元素 · 真实 src</span></div>
+  <div class="demo-body" data-demo="steps"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-steps value="1"&gt;
+    &lt;ui-step title="选品" desc="12 件商品"&gt;&lt;/ui-step&gt;
+    &lt;ui-step title="结算" desc="确认地址与优惠"&gt;&lt;/ui-step&gt;
+    &lt;ui-step title="支付"&gt;&lt;/ui-step&gt;
+&lt;/ui-steps&gt;</pre></div>
+</div>
+  <div class="code" style="margin-top:14px">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>steps.value = steps.value + 1;
+<span class="c">// 想让它能点：加上 clickable，再自己监听 ui-step 的点击</span>
+steps.querySelectorAll("ui-step").forEach((step, i) =&gt; {
+    step.addEventListener("click", () =&gt; steps.value = i);
+});</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+  <tbody><tr><td>value</td><td><code>number</code></td><td><code>0</code></td><td>当前步骤索引（0 基），越界自动夹紧。</td></tr><tr><td>clickable</td><td>布尔属性</td><td>—</td><td>只负责给子项补 <code>tabindex</code>；点击逻辑由宿主接。</td></tr><tr><td>ui-step · title</td><td><code>string</code></td><td>—</td><td>步骤标题。</td></tr><tr><td>ui-step · desc</td><td><code>string</code></td><td>—</td><td>标题下的说明，空则不占位。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul>
+    <li><b>三态是推导出来的</b>：子项上的 <code>data-state</code> / <code>data-last</code> 都由父级写，别自己改。</li>
+    <li><b>不派事件</b>：步骤条是纯展示，点不点、走不走由业务决定；需要交互就加 <code>clickable</code> 并自己监听。</li>
+    <li><b>横向排布</b>：子项等分宽度，窄屏下会压缩文字；步骤太多建议换竖向时间轴或分屏。</li>
+  </ul>
+</div>
+</section>
+
+{{componentPager}}

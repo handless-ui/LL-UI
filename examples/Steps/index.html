@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LL-UI | Steps 步骤条</title>
+<link rel="stylesheet" href="../assets/demo.css">
+<script type="importmap">{ "imports": { "oipage/": "../../node_modules/oipage/" } }</script>
+<script type="module" src="../../src/index.js"></script>
+</head>
+<body>
+<main class="shell">
+    <header class="pagehead">
+        <div class="crumb">Navigation · Steps</div>
+        <h1>Steps 步骤条</h1>
+        <p>只需要一个 value：前面的自动变完成态，当前高亮，后面待开始。子元素写 ui-step。</p>
+    </header>
+
+    <section class="panel">
+        <h2>下单流程</h2>
+        <p class="sub">ui-steps value="1" · 4 个 ui-step</p>
+        <ui-steps id="steps" value="1">
+            <ui-step title="选品" desc="12 件商品"></ui-step>
+            <ui-step title="结算" desc="确认地址与优惠"></ui-step>
+            <ui-step title="支付" desc="微信 / 支付宝"></ui-step>
+            <ui-step title="完成"></ui-step>
+        </ui-steps>
+        <div class="row" style="margin-top:20px">
+            <button class="mock-btn ghost" id="prev">上一步</button>
+            <button class="mock-btn" id="next">下一步</button>
+        </div>
+        <div class="readout" id="out">value = 1</div>
+    </section>
+</main>
+<script type="module">
+    const steps = document.getElementById("steps");
+    const out = document.getElementById("out");
+    const paint = () => { out.textContent = `value = ${steps.value}`; };
+    document.getElementById("prev").onclick = () => { steps.value = Math.max(0, +steps.value - 1); paint(); };
+    document.getElementById("next").onclick = () => { steps.value = Math.min(steps.steps.length - 1, +steps.value + 1); paint(); };
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!--meta {"title": "Divider 分割线 · LL-UI 文档", "desc": "Divider 横竖分割线与嵌入文字的用法。", "section": "components", "demos": true}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><span>布局</span><span class="sep">/</span><span>Divider 分割线</span></div>
+<h1><em>Component</em>Divider 分割线</h1>
+<p class="lede">横线、竖线、虚线三种形态，中间有文字时自动断成两段把字嵌进去。</p>
+<div class="badges"><span class="badge">v0.2.0</span><span class="badge hi">横 / 竖</span><span class="badge">dashed</span><span class="badge">role=separator</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">真实自定义元素 · 真实 src</span></div>
+  <div class="demo-body" data-demo="divider"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-divider&gt;&lt;/ui-divider&gt;
+&lt;ui-divider&gt;或&lt;/ui-divider&gt;
+&lt;ui-divider dashed gap="20"&gt;&lt;/ui-divider&gt;
+
+&lt;span&gt;左&lt;/span&gt;&lt;ui-divider direction="vertical"&gt;&lt;/ui-divider&gt;&lt;span&gt;右&lt;/span&gt;</pre></div>
+</div>
+  <div class="code" style="margin-top:14px">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>const d = document.querySelector("ui-divider");
+d.dashed = true;
+d.gap = 28;               <span class="c">// 与上下的距离，px</span>
+
+<span class="c">// 竖线想跟父级同高：父级给个确定高度就行</span></pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+  <tbody><tr><td>direction</td><td><code>string</code></td><td><code>"horizontal"</code></td><td>horizontal / vertical。</td></tr><tr><td>dashed</td><td>布尔属性</td><td>—</td><td>虚线。</td></tr><tr><td>gap</td><td><code>number</code></td><td><code>14</code></td><td>与上下文的外间距（px）；竖线时是左右间距。</td></tr><tr><td>（子元素）</td><td>slot</td><td>—</td><td>写文字就嵌在横线中间，不写就是一条通栏线。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul>
+    <li><b>竖线没有内容槽</b>：<code>direction="vertical"</code> 时文字会被隐藏，它只是一条 1px 的道具。</li>
+    <li><b>竖线默认撑满父级</b>：高度取 <code>--h</code>，不写就 <code>100%</code>，父级没高度会塌成 0。</li>
+    <li><b>中间文字会断线</b>：左右两段各自 <code>flex: 1</code>，所以字永远居中。</li>
+  </ul>
+</div>
+</section>
+
+{{componentPager}}

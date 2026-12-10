@@ -1,0 +1,61 @@
+<!--meta {"title": "Input 输入框 · LL-UI 文档", "desc": "Input 输入框的属性、事件与受控用法。", "section": "components", "demos": true}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><span>表单</span><span class="sep">/</span><span>Input 输入框</span></div>
+<h1><em>Component</em>Input 输入框</h1>
+<p class="lede">外面一层带边框的容器，里面是原生 <code>&lt;input&gt;</code>。值写在 <code>value</code> 属性上，中文输入法、粘贴、清空都由原生控件负责。</p>
+<div class="badges"><span class="badge">v0.2.0</span><span class="badge hi">value: string</span><span class="badge">shadow DOM</span><span class="badge">IME safe</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">真实自定义元素 · 真实 src</span></div>
+  <div class="demo-body" data-demo="input"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-input placeholder="请输入手机号" maxlength="11"&gt;&lt;/ui-input&gt;
+&lt;ui-input type="password" value="secret"&gt;&lt;/ui-input&gt;
+&lt;ui-input value="只读内容" readonly&gt;&lt;/ui-input&gt;</pre></div>
+</div>
+  <div class="code" style="margin-top:14px">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>const inp = document.querySelector("ui-input");
+
+<span class="c">// 读：值和原生 input 一样，是字符串</span>
+console.log(inp.getAttribute("value"));
+
+<span class="c">// 写：外部设值只同步界面，不会回派事件（不会打环）</span>
+inp.setAttribute("value", "13800000000");
+
+inp.addEventListener("input", e =&gt; console.log(e.detail.value));
+
+inp.focus();     <span class="c">// 有 focus() / blur() / select() 三个方法</span></pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+  <tbody><tr><td>value</td><td><code>string</code></td><td><code>""</code></td><td>当前值。用户每次输入都会写回它。</td></tr><tr><td>placeholder</td><td><code>string</code></td><td><code>""</code></td><td>占位文字。</td></tr><tr><td>type</td><td><code>string</code></td><td><code>"text"</code></td><td>直通原生 input 的 <code>type</code>：text / password / number / email …</td></tr><tr><td>maxlength</td><td><code>number</code></td><td>—</td><td>最大长度，直通原生。</td></tr><tr><td>readonly</td><td>布尔属性</td><td>—</td><td>只读，可聚焦可选中但不可编辑。</td></tr><tr><td>disabled</td><td>布尔属性</td><td>—</td><td>禁用，同时降低整体透明度。</td></tr><tr><td>input / change</td><td><code>CustomEvent</code></td><td>—</td><td>值变化时同时派发，<code>detail.value</code> 为最新值。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul>
+    <li><b>每次输入都派发</b>：LL-UI 里 <code>input</code> 与 <code>change</code> 语义相同、同时派发（与 Switch、Swiper 一致），不像原生那样把 <code>change</code> 留到失焦。</li>
+    <li><b>不会回声</b>：<code>inp.setAttribute("value", ...)</code> 只改界面、不派发事件，所以「事件里 setAttribute」的受控写法不会死循环。</li>
+    <li><b>焦点在内部原生控件上</b>：<code>ui-input</code> 宿主本身不可聚焦，聚焦环由 <code>:focus-within</code> 画在容器上。</li>
+    <li><b>没有清除按钮</b>：需要「一键清空」时，宿主在容器里放自己的按钮并 <code>setAttribute("value", "")</code>。</li>
+  </ul>
+</div>
+</section>
+
+{{componentPager}}

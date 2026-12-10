@@ -1,0 +1,54 @@
+<!--meta {"title": "Toast 轻提示 · LL-UI 文档", "desc": "Toast 轻提示的命令式调用、自动消失与类型。", "section": "components", "demos": true}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><span>反馈</span><span class="sep">/</span><span>Toast 轻提示</span></div>
+<h1><em>Component</em>Toast 轻提示</h1>
+<p class="lede">两行代码给用户一句反馈。命令式调用 <code>Toast.show()</code> 会自动建节点、自动消失、自动清理，不留残留 DOM。</p>
+<div class="badges"><span class="badge">v0.2.0</span><span class="badge hi">Toast.show()</span><span class="badge">auto clean</span><span class="badge">aria-live</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">真实自定义元素 · 真实 src</span></div>
+  <div class="demo-body" data-demo="toast"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>import { Toast } from "ll-ui";
+
+Toast.show("已保存");
+Toast.show("网络异常，请稍后重试", { type: "error", duration: 3000 });
+Toast.show("正在上传…", { type: "loading", duration: 0 });   <span class="c">// 0 = 不自动关</span></pre></div>
+</div>
+  <p style="margin-top:14px">也可以当普通元素用，完全手动控制：</p>
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-toast value="on" duration="0" type="warn"&gt;库存不足&lt;/ui-toast&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+  <tbody><tr><td>value</td><td><code>"on" | "off"</code></td><td><code>"off"</code></td><td>显示状态。命令式调用会自动置 <code>on</code>。</td></tr><tr><td>type</td><td><code>"default" | "warn" | "error" | "loading"</code></td><td><code>"default"</code></td><td>左侧圆点的语义色；<code>loading</code> 是一个转圈。</td></tr><tr><td>duration</td><td><code>number</code></td><td><code>2000</code></td><td>自动关闭的毫秒数，<code>0</code> 表示不自动关。</td></tr><tr><td>close</td><td><code>CustomEvent</code></td><td>—</td><td>关闭时派发（无论自动还是手动）。</td></tr><tr><td>Toast.show(text, options)</td><td>静态方法</td><td>—</td><td>创建并挂到全局层，返回这个 <code>ui-toast</code> 实例。</td></tr><tr><td>close()</td><td>方法</td><td>—</td><td>手动关闭（常用于 <code>duration: 0</code> 的常驻提示）。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul>
+    <li><b>全局只有一个层</b>：<code>Toast.show()</code> 会把节点挂进 <code>#ll-toast-layer</code>（固定在页面底部居中），多条提示会自动纵向堆叠。</li>
+    <li><b>自己扫尾</b>：关闭后 320ms（等淡出动画）自己 <code>remove()</code>，连续弹一百条也不会堆积节点。</li>
+    <li><b>读屏能读到</b>：宿主带 <code>role="status"</code>，全局层带 <code>aria-live="polite"</code>；错误类提示如果要求立即播报，宿主可改成 assertive。</li>
+    <li><b>不用它做弹窗</b>：Toast 不拦截交互（<code>pointer-events: none</code>），需要用户确认的场景用 <a href="{{base}}components/feedback/dialog.html">Dialog</a>。</li>
+  </ul>
+</div>
+</section>
+
+{{componentPager}}

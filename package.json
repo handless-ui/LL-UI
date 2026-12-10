@@ -1,13 +1,14 @@
 {
   "name": "ll-ui",
-  "version": "0.2.0-alpha.0",
+  "version": "0.2.0-alpha.1",
   "description": "一个跨端的WebComponents组件库",
   "main": "src/index.js",
+  "types": "src/index.d.ts",
   "sideEffects": false,
   "scripts": {
-    "dev": "oipage-cli serve -p 20000",
     "docs": "node apis/build.mjs",
-    "docs:dev": "node apis/build.mjs --serve"
+    "docs:dev": "node apis/build.mjs --serve",
+    "dev": "oipage-cli serve -p 20000"
   },
   "repository": {
     "type": "git",

@@ -1,0 +1,59 @@
+<!--meta {"title": "ActionSheet 动作面板 · LL-UI 文档", "desc": "ActionSheet 的底部菜单、选项声明与取消事件。", "section": "components", "demos": true}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><span>反馈</span><span class="sep">/</span><span>ActionSheet 动作面板</span></div>
+<h1><em>Component</em>ActionSheet 动作面板</h1>
+<p class="lede">从底部升起的操作菜单。选项用原生 <code>option</code> 声明，选中后派 <code>input</code> / <code>change</code>，点遮罩或取消派 <code>cancel</code>。</p>
+<div class="badges"><span class="badge">v0.2.0</span><span class="badge hi">option 声明</span><span class="badge">value: on/off</span><span class="badge">Esc / 焦点归还</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">真实自定义元素 · 真实 src</span></div>
+  <div class="demo-body" data-demo="action-sheet"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-action-sheet id="sheet" title="选择操作" cancel-text="取消"&gt;
+    &lt;option value="edit" data-desc="改标题、封面与正文"&gt;编辑&lt;/option&gt;
+    &lt;option value="share"&gt;分享&lt;/option&gt;
+    &lt;option value="del" class="danger" data-desc="不可撤销"&gt;删除&lt;/option&gt;
+&lt;/ui-action-sheet&gt;</pre></div>
+</div>
+  <div class="code" style="margin-top:14px">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>sheet.value = "on";   <span class="c">// 打开</span>
+
+sheet.addEventListener("change", (e) =&gt; {
+    console.log(e.detail.value, e.detail.index, e.detail.label);
+});
+sheet.addEventListener("cancel", (e) =&gt; {
+    console.log("取消原因", e.detail.reason); <span class="c">// cancel / mask</span>
+});</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+  <tbody><tr><td>value</td><td><code>"on"</code> / <code>"off"</code></td><td><code>"off"</code></td><td>显隐状态：on 升起、off 收起。</td></tr><tr><td>title</td><td><code>string</code></td><td>—</td><td>顶部说明文案，空则不占位。</td></tr><tr><td>cancel-text</td><td><code>string</code></td><td><code>"取消"</code></td><td>取消按钮文案；给空字符串可整块隐藏。</td></tr><tr><td>mask-closable</td><td>布尔属性</td><td><code>true</code></td><td><code>"false"</code> 时点遮罩不关闭。</td></tr><tr><td>option</td><td>子元素</td><td>—</td><td>选项：<code>value</code> 决定事件值，<code>data-desc</code> 是副标题，<code>class="danger"</code> 变红，<code>disabled</code> 置灰。</td></tr><tr><td>input / change</td><td><code>CustomEvent</code></td><td>—</td><td>选中一项后同时派发，<code>detail = { value, index, label }</code>。</td></tr><tr><td>cancel</td><td><code>CustomEvent</code></td><td>—</td><td>取消、点遮罩或 Esc 时派发，<code>detail = { value: "off", reason }</code>。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul>
+    <li><b>选项是数据不是内容</b>：<code>option</code> 里的 HTML 会被当作纯文本渲染，想放图标请用 <code>data-desc</code> 之外的方案自己扩展。</li>
+    <li><b>选中后自动收起</b>：组件先把 <code>value</code> 改回 <code>off</code> 再派事件，所以监听里读到的值一定是最终的选中项。</li>
+    <li><b>焦点会还回去</b>：关闭后焦点回到打开前的元素，避免键盘用户的焦点丢进 body。</li>
+  </ul>
+</div>
+</section>
+
+{{componentPager}}

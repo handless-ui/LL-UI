@@ -1,0 +1,54 @@
+<!--meta {"title": "Card 卡片 · LL-UI 文档", "desc": "Card 卡片的标题、封面、底部操作区与整卡点击。", "section": "components", "demos": true}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><span>数据展示</span><span class="sep">/</span><span>Card 卡片</span></div>
+<h1><em>Component</em>Card 卡片</h1>
+<p class="lede">一个带标题、封面、正文和底部操作区的容器。没有 <code>value</code>，也不派事件；它只负责框住内容，剩下的交给你的子节点。</p>
+<div class="badges"><span class="badge">v0.2.0</span><span class="badge hi">title / cover / footer</span><span class="badge">shadow: 3 档</span><span class="badge">clickable</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">真实自定义元素 · 真实 src</span></div>
+  <div class="demo-body" data-demo="card"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-card title="发布说明" subtitle="v0.2.0 · 今天" extra="更多"&gt;
+    这版把布局类补齐了，顺手修了两个事件穿透的坑。
+    &lt;ui-button slot="footer" size="small"&gt;知道了&lt;/ui-button&gt;
+    &lt;ui-button slot="footer" size="small" type="primary"&gt;查看日志&lt;/ui-button&gt;
+&lt;/ui-card&gt;</pre></div>
+</div>
+  <div class="code" style="margin-top:14px">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre><span class="c">// 整卡点击：键盘 Enter / 空格 与鼠标同一条路径</span>
+card.clickable = true;
+card.addEventListener("click", () =&gt; openDetail());</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与插槽</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+  <tbody><tr><td>title</td><td><code>string</code></td><td>—</td><td>卡片标题，空则整块头部不显示。</td></tr><tr><td>subtitle</td><td><code>string</code></td><td>—</td><td>标题下一行的小字说明。</td></tr><tr><td>extra</td><td><code>string</code></td><td>—</td><td>右上角文本；也可改用 <code>slot="extra"</code> 放按钮或链接。</td></tr><tr><td>shadow</td><td><code>string</code></td><td><code>"hover"</code></td><td>always / hover / none，控制阴影出现时机。</td></tr><tr><td>bordered</td><td>布尔属性</td><td><code>true</code></td><td><code>bordered="false"</code> 去掉描边。</td></tr><tr><td>padding</td><td><code>string</code></td><td><code>"md"</code></td><td>md / sm / none；<code>none</code> 适合封面图或自定义排版。</td></tr><tr><td>clickable</td><td>布尔属性</td><td>—</td><td>整卡可点，自动补 <code>tabindex</code> 与 <code>role="button"</code>。</td></tr><tr><td>slot</td><td>插槽</td><td>—</td><td><code>cover</code> 封面图、<code>extra</code> 右上角、<code>footer</code> 底部操作区，默认插槽是正文。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul>
+    <li><b>没有 value</b>：卡片是无状态容器，所以不派 <code>input</code> / <code>change</code>；需要选中态请自己加类名或属性。</li>
+    <li><b>没有正文就收起来</b>：默认插槽为空时正文区不占位，卡片会变成只剩标题条，适合做纯信息块。</li>
+    <li><b>clickable 不拦内部按钮</b>：点击内部的 <code>ui-button</code> 也会冒泡到卡片；需要区分就判断 <code>event.target</code>。</li>
+  </ul>
+</div>
+</section>
+
+{{componentPager}}

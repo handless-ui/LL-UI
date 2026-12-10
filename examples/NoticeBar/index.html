@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LL-UI | NoticeBar 通知栏</title>
+<link rel="stylesheet" href="../assets/demo.css">
+<script type="importmap">{ "imports": { "oipage/": "../../node_modules/oipage/" } }</script>
+<script type="module" src="../../src/index.js"></script>
+</head>
+<body>
+<main class="shell">
+    <header class="pagehead">
+        <div class="crumb">Feedback · NoticeBar</div>
+        <h1>NoticeBar 通知栏</h1>
+        <p>四种语义色 + 滚动播报 + 关闭。文案可以直接写在标签里，也可以用 text 属性。</p>
+    </header>
+
+    <section class="panel">
+        <h2>通知示例</h2>
+        <p class="sub">closable · scrollable speed="16" · link-text</p>
+        <div class="stack">
+            <ui-notice-bar type="info" closable link-text="查看规则">
+                本周五 23:00 起进行计费系统升级，期间开票会延迟 30 分钟。
+            </ui-notice-bar>
+            <ui-notice-bar type="warning" scrollable speed="16"
+                text="这是一条很长的滚动通知：两份文案首尾相接做无缝循环，鼠标悬停时暂停，移开继续。"></ui-notice-bar>
+            <ui-notice-bar type="success" text="部署完成，本次发布 12 个提交。"></ui-notice-bar>
+            <ui-notice-bar type="danger" closable text="连接已断开，正在重试……"></ui-notice-bar>
+        </div>
+        <div class="readout" id="out">等待事件</div>
+    </section>
+</main>
+<script type="module">
+    const out = document.getElementById("out");
+    document.querySelectorAll("ui-notice-bar").forEach((bar) => {
+        bar.addEventListener("close", () => { out.textContent = "close · 有一条被关掉了"; });
+        bar.addEventListener("link", () => { out.textContent = "link · 点了查看规则"; });
+    });
+</script>
+</body>
+</html>

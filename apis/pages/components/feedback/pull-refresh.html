@@ -1,0 +1,53 @@
+<!--meta {"title": "PullRefresh 下拉刷新 · LL-UI 文档", "desc": "PullRefresh 的下拉手势、刷新事件与结束方式。", "section": "components", "demos": true}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><span>反馈</span><span class="sep">/</span><span>PullRefresh 下拉刷新</span></div>
+<h1><em>Component</em>PullRefresh 下拉刷新</h1>
+<p class="lede">把内容包起来，手指往下拉：超过阈值就派 <code>refresh</code>，组件进入刷新态停在那儿，什么时候结束由你调用 <code>end()</code> 决定。</p>
+<div class="badges"><span class="badge">v0.2.0</span><span class="badge hi">pointer 手势</span><span class="badge">阻尼</span><span class="badge">refreshing</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">按住面板往下拖，松手触发</span></div>
+  <div class="demo-body" data-demo="pull-refresh"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-pull-refresh id="pr"&gt;
+    &lt;div class="list"&gt;……随便什么内容……&lt;/div&gt;
+&lt;/ui-pull-refresh&gt;</pre></div>
+</div>
+  <div class="code" style="margin-top:14px">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>pr.addEventListener("refresh", async () =&gt; {
+    await fetch("/api/list");
+    pr.end();          <span class="c">// 数据回来再收起来</span>
+});</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+  <tbody><tr><td>refreshing</td><td>布尔属性</td><td>—</td><td>刷新态：内容下移、指示器旋转；组件触发时自己写，宿主可随时去掉。</td></tr><tr><td>disabled</td><td>布尔属性</td><td>—</td><td>禁用下拉手势。</td></tr><tr><td>end()</td><td>方法</td><td>—</td><td>结束刷新，等价于 <code>removeAttribute("refreshing")</code>。</td></tr><tr><td>refresh</td><td><code>CustomEvent</code></td><td>—</td><td>松手且位移超过 52px 时派发，<code>detail = { value: "on" }</code>。</td></tr><tr><td>data-scroll</td><td>宿主标记</td><td>—</td><td>给外层滚动容器加 <code>data-scroll</code>，内容滚离顶部时不会被误触发。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul>
+    <li><b>触发只看位移</b>：横滑、轻点都不会触发；纵向位移小于阈值时橡皮筋会自己弹回去。</li>
+    <li><b>不会自动结束</b>：派完 <code>refresh</code> 组件就停在刷新态，宿主忘了调 <code>end()</code> 就会一直转。</li>
+    <li><b>桌面端也能拖</b>：用的是 Pointer Events，鼠标按住往下拉同样有效，方便桌面调试。</li>
+  </ul>
+</div>
+</section>
+
+{{componentPager}}

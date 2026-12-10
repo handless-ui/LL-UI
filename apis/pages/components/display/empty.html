@@ -1,0 +1,54 @@
+<!--meta {"title": "Empty 空状态 · LL-UI 文档", "desc": "Empty 空状态的文案、尺寸与自定义插图用法。", "section": "components", "demos": true}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><span>数据展示</span><span class="sep">/</span><span>Empty 空状态</span></div>
+<h1><em>Component</em>Empty 空状态</h1>
+<p class="lede">没数据时的一块占位：自带一张线稿插图、一句主文案、可选的一行说明，塞个子节点还能换成自己的按钮或插画。</p>
+<div class="badges"><span class="badge">v0.2.0</span><span class="badge hi">text / desc</span><span class="badge">shadow DOM</span><span class="badge">可插槽替换</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">真实自定义元素 · 真实 src</span></div>
+  <div class="demo-body" data-demo="empty"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-empty&gt;&lt;/ui-empty&gt;
+&lt;ui-empty text="还没有优惠券" desc="关注店铺后会自动发到账上"&gt;&lt;/ui-empty&gt;
+&lt;ui-empty size="small" text="暂无搜索结果"&gt;&lt;/ui-empty&gt;
+&lt;ui-empty text="列表是空的"&gt;
+  &lt;ui-button type="primary" size="small"&gt;新建一条&lt;/ui-button&gt;
+&lt;/ui-empty&gt;</pre></div>
+</div>
+  <div class="code" style="margin-top:14px">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>const e = document.querySelector("ui-empty");
+e.text = "换个筛选条件试试";   <span class="c">// 文案跟着变，插图不动</span></pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+  <tbody><tr><td>text</td><td><code>string</code></td><td><code>"暂无数据"</code></td><td>主文案。</td></tr><tr><td>desc</td><td><code>string</code></td><td><code>""</code></td><td>补充说明，为空则不占位。</td></tr><tr><td>size</td><td><code>string</code></td><td>—</td><td><code>small</code> 时插图缩到 88px。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul>
+    <li><b>有子节点就换插图</b>：一旦塞了东西，自带的线稿图让位，子节点排在插图的位置（按钮建议放这里）。</li>
+    <li><b>文字仍然显示</b>：插槽接管插图，但 <code>text</code> 与 <code>desc</code> 照旧，方便「图 + 话 + 按钮」三段式。</li>
+    <li><b>插图是内联 SVG</b>：不依赖任何图片文件，也可以整段替换成自己的图标。</li>
+  </ul>
+</div>
+</section>
+
+{{componentPager}}

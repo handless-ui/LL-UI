@@ -1,0 +1,59 @@
+<!--meta {"title": "Radio 单选框 · LL-UI 文档", "desc": "Radio 单选框与 ui-radio-group 的分工、事件与受控用法。", "section": "components", "demos": true}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><span>表单</span><span class="sep">/</span><span>Radio 单选框</span></div>
+<h1><em>Component</em>Radio 单选框</h1>
+<p class="lede">两个标签：<code>&lt;ui-radio-group&gt;</code> 承载「当前选中哪个」，<code>&lt;ui-radio&gt;</code> 只负责「我是哪个选项」。事件只从 group 上发，宿主不用给每个选项绑监听。</p>
+<div class="badges"><span class="badge">v0.2.0</span><span class="badge hi">value: string</span><span class="badge">ui-radio-group</span><span class="badge">a11y ready</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="demo">
+  <div class="demo-head"><span class="dot"></span>LIVE PREVIEW<span class="right">真实自定义元素 · 真实 src</span></div>
+  <div class="demo-body" data-demo="radio"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>用法</h2></div>
+  <div class="prose" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-radio-group value="monthly"&gt;
+    &lt;ui-radio value="monthly"&gt;按月付费&lt;/ui-radio&gt;
+    &lt;ui-radio value="yearly"&gt;按年付费（省 20%）&lt;/ui-radio&gt;
+    &lt;ui-radio value="once" disabled&gt;买断（暂未开放）&lt;/ui-radio&gt;
+&lt;/ui-radio-group&gt;</pre></div>
+</div>
+  <div class="code" style="margin-top:14px">
+  <div class="code-head"><span class="file">main.js</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>const group = document.querySelector("ui-radio-group");
+
+group.addEventListener("change", e =&gt; {
+    console.log(e.detail.value);   <span class="c">// 选中那一项的 value</span>
+});
+
+group.setAttribute("value", "yearly");   <span class="c">// 外部切换，只同步界面</span></pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>名称</th><th>挂在</th><th>类型</th><th>说明</th></tr></thead>
+  <tbody><tr><td>value</td><td><code>ui-radio-group</code></td><td><code>string</code></td><td>当前选中项的 value；空表示一个都没选。</td></tr><tr><td>value</td><td><code>ui-radio</code></td><td><code>string</code></td><td>这个选项自己的标识值。</td></tr><tr><td>checked</td><td><code>ui-radio</code></td><td>布尔属性</td><td>由 group 统一写入，别手动维护——它只是状态的呈现。</td></tr><tr><td>disabled</td><td>两者都可</td><td>布尔属性</td><td>单选禁用，或整个组禁用。</td></tr><tr><td>input / change</td><td><code>ui-radio-group</code></td><td><code>CustomEvent</code></td><td>选中项变化时派发，<code>detail.value</code> 为新选中项的值。</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>注意事项</h2></div>
+  <div class="prose">
+  <ul>
+    <li><b>事件只在 group 上</b>：单个 <code>ui-radio</code> 的点击由 group 统一接管。直接给某个选项绑 <code>change</code> 收不到——这是有意为之，避免一个组里挂 N 个监听。</li>
+    <li><b>单独用也行</b>：不放进 group 时，<code>ui-radio</code> 点击会自己写 <code>checked</code> 并派发事件，适合做「只有一个选项」的开关式使用。</li>
+    <li><b>点击委托实现</b>：group 通过 <code>composedPath()</code> 判断点到了哪个 <code>ui-radio</code>，所以后插入的选项不用重新绑定。</li>
+    <li><b>方向键还没接</b>：目前只支持点击与 <code>Space</code> / <code>Enter</code>，<code>←→</code> 切换留给后续版本。</li>
+  </ul>
+</div>
+</section>
+
+{{componentPager}}

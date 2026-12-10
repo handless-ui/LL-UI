@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LL-UI · 组件示例</title>
+<link rel="stylesheet" href="./assets/demo.css">
+<script type="importmap">
+{ "imports": { "oipage/": "../../node_modules/oipage/" } }
+</script>
+<script type="module" src="../../src/index.js"></script>
+<style>
+    .hero { padding: 56px 0 8px; }
+    .hero .kicker { font: 600 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: #2563eb; }
+    .hero h1 { margin: 14px 0 10px; font-size: 34px; letter-spacing: -.02em; }
+    .hero p { margin: 0; max-width: 560px; color: var(--ink-2); font-size: 14px; line-height: 1.75; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(228px, 1fr)); gap: 14px; margin: 28px 0 10px; }
+    .card {
+        display: block; padding: 18px; border-radius: 14px; background: #fff;
+        border: 1px solid var(--line); box-shadow: 0 12px 26px -22px rgba(9, 24, 54, .5);
+        text-decoration: none; color: inherit; transition: transform .18s, box-shadow .18s, border-color .18s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(37, 99, 235, .3); box-shadow: 0 22px 40px -26px rgba(9, 24, 54, .55); }
+    .card .cat { font: 600 10.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #2563eb; }
+    .card h3 { margin: 9px 0 6px; font-size: 15px; letter-spacing: -.01em; }
+    .card p { margin: 0; font-size: 12.5px; line-height: 1.65; color: var(--ink-3); }
+    .card code { font-family: var(--mono); font-size: 11.5px; color: var(--ink-2); }
+    .foot { margin: 34px 0 0; padding: 18px 0 40px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--ink-3); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .foot a { color: #2563eb; text-decoration: none; }
+</style>
+</head>
+<body>
+<main class="shell">
+    <header class="hero">
+        <div class="kicker">LL-UI · Examples</div>
+        <h1>13 个整页示例，39 个标签都能跑</h1>
+        <p>这里是最小运行环境：真实 import、真实自定义元素、真实事件，想抄哪段直接看源码。其余组件的交互预览在文档站 §01「交互预览」里，同样是真实运行。</p>
+    </header>
+
+    <section class="grid">
+        <a class="card" href="./Switch/index.html"><span class="cat">表单</span><h3>Switch 开关</h3><p><code>value = "on" / "off"</code>，input + change 同步派发。</p></a>
+        <a class="card" href="./Popup/index.html"><span class="cat">反馈</span><h3>Popup 弹层</h3><p>全屏遮罩，只负责显隐，内容交给宿主。</p></a>
+        <a class="card" href="./Swiper/index.html"><span class="cat">媒体</span><h3>Swiper 轮播</h3><p>拖拽 + 自动播放，索引写在 value 上。</p></a>
+        <a class="card" href="./Upload/index.html"><span class="cat">表单</span><h3>Upload 上传</h3><p>点击 / 拖拽选文件，<code>select</code> 与 <code>remove</code> 事件。</p></a>
+        <a class="card" href="./ActionSheet/index.html"><span class="cat">反馈</span><h3>ActionSheet 动作面板</h3><p>底部菜单，<code>option</code> 声明选项，选中即收起。</p></a>
+        <a class="card" href="./NoticeBar/index.html"><span class="cat">反馈</span><h3>NoticeBar 通知栏</h3><p>四种语义色，长文案可滚动播报。</p></a>
+        <a class="card" href="./PullRefresh/index.html"><span class="cat">反馈</span><h3>PullRefresh 下拉刷新</h3><p>位移超过阈值派 <code>refresh</code>，由宿主结束。</p></a>
+        <a class="card" href="./Breadcrumb/index.html"><span class="cat">导航</span><h3>Breadcrumb 面包屑</h3><p>子节点即层级，末级自动弱化。</p></a>
+        <a class="card" href="./Pagination/index.html"><span class="cat">导航</span><h3>Pagination 分页</h3><p>页码折叠 + 精简模式，1 基页码。</p></a>
+        <a class="card" href="./Steps/index.html"><span class="cat">导航</span><h3>Steps 步骤条</h3><p>当前索引推三态，子项是 <code>ui-step</code>。</p></a>
+        <a class="card" href="./IndexBar/index.html"><span class="cat">导航</span><h3>IndexBar 索引栏</h3><p>右侧字母条，点键派 <code>select</code>。</p></a>
+        <a class="card" href="./ImagePreview/index.html"><span class="cat">媒体</span><h3>ImagePreview 图片预览</h3><p>按钮 / 方向键 / 横滑翻页，Esc 关闭。</p></a>
+        <a class="card" href="./Video/index.html"><span class="cat">媒体</span><h3>Video 视频</h3><p>包一层原生 video，补封面与比例。</p></a>
+    </section>
+
+    <footer class="foot">
+        <span>示例页需要从仓库根起一个静态服务器再访问（裸模块名要能被 import map 解析）。</span>
+        <a href="../docs/index.html">去看文档 →</a>
+    </footer>
+</main>
+</body>
+</html>
